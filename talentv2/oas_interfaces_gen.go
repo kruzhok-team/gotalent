@@ -13,12 +13,28 @@ type AdminCreateEventRes interface {
 	adminCreateEventRes()
 }
 
+type AdminCreateTeamPersonRes interface {
+	adminCreateTeamPersonRes()
+}
+
+type AdminCreateTeamRes interface {
+	adminCreateTeamRes()
+}
+
 type AdminUpdateEventLimitRes interface {
 	adminUpdateEventLimitRes()
 }
 
 type AdminUpdateEventRes interface {
 	adminUpdateEventRes()
+}
+
+type AdminUpdateTeamRes interface {
+	adminUpdateTeamRes()
+}
+
+type AuthorizeClientRes interface {
+	authorizeClientRes()
 }
 
 type CheckUserConsentRes interface {
@@ -131,6 +147,10 @@ type UpdateUserTeamPersonRes interface {
 
 type UpdateUserTeamRes interface {
 	updateUserTeamRes()
+}
+
+type ValidateAuthorizationRes interface {
+	validateAuthorizationRes()
 }
 
 type ValidateTeamContactRes interface {

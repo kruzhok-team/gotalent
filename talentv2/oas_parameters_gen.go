@@ -14,8 +14,64 @@ type AddEventDiplomaRoleParams struct {
 	RoleID int32
 }
 
+// AdminCountTeamsParams is parameters of AdminCountTeams operation.
+type AdminCountTeamsParams struct {
+	// Фильтр по идентификатору мероприятия.
+	EventID OptInt32 `json:",omitempty,omitzero"`
+	// Фильтр по идентификатору пользователя.
+	UserID OptInt32 `json:",omitempty,omitzero"`
+}
+
+// AdminCreateEventAchievementRolesParams is parameters of AdminCreateEventAchievementRoles operation.
+type AdminCreateEventAchievementRolesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// AdminCreateEventBrandsParams is parameters of AdminCreateEventBrands operation.
+type AdminCreateEventBrandsParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
 // AdminCreateEventLimitParams is parameters of AdminCreateEventLimit operation.
 type AdminCreateEventLimitParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// AdminCreateEventRoutesParams is parameters of AdminCreateEventRoutes operation.
+type AdminCreateEventRoutesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// AdminCreateTeamPersonParams is parameters of AdminCreateTeamPerson operation.
+type AdminCreateTeamPersonParams struct {
+	// ID команды.
+	TeamID int32
+}
+
+// AdminDeleteAchievementRoleParams is parameters of AdminDeleteAchievementRole operation.
+type AdminDeleteAchievementRoleParams struct {
+	// ID роли достижения.
+	AchievementRoleID int32
+}
+
+// AdminDeleteBrandParams is parameters of AdminDeleteBrand operation.
+type AdminDeleteBrandParams struct {
+	// ID бренда.
+	BrandID int32
+}
+
+// AdminDeleteEventAchievementRolesParams is parameters of AdminDeleteEventAchievementRoles operation.
+type AdminDeleteEventAchievementRolesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// AdminDeleteEventBrandsParams is parameters of AdminDeleteEventBrands operation.
+type AdminDeleteEventBrandsParams struct {
 	// ID мероприятия.
 	EventID int32
 }
@@ -24,6 +80,82 @@ type AdminCreateEventLimitParams struct {
 type AdminDeleteEventLimitParams struct {
 	// ID мероприятия.
 	EventID int32
+}
+
+// AdminDeleteEventRoutesParams is parameters of AdminDeleteEventRoutes operation.
+type AdminDeleteEventRoutesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// AdminDeleteRouteParams is parameters of AdminDeleteRoute operation.
+type AdminDeleteRouteParams struct {
+	RouteID int32
+}
+
+// AdminDeleteTeamParams is parameters of AdminDeleteTeam operation.
+type AdminDeleteTeamParams struct {
+	// ID команды.
+	TeamID int32
+}
+
+// AdminDeleteTeamPersonParams is parameters of AdminDeleteTeamPerson operation.
+type AdminDeleteTeamPersonParams struct {
+	// ID команды.
+	TeamID int32
+	// ID участника команды.
+	TeamPersonID int32
+}
+
+// AdminListTeamsParams is parameters of AdminListTeams operation.
+type AdminListTeamsParams struct {
+	// Пропуск объектов с идентификатором равном или менее
+	// указанного.
+	IDOffset OptInt32 `json:",omitempty,omitzero"`
+	// Максимум объектов возвращаемых в теле ответа.
+	Limit OptInt32 `json:",omitempty,omitzero"`
+	// Фильтрация по массиву идентификаторов.
+	ID []int32 `json:",omitempty"`
+	// Критерий сортировки результатов.
+	OrderBy OptAdminListTeamsOrderBy `json:",omitempty,omitzero"`
+	// Фильтр по идентификатору мероприятия.
+	EventID OptInt32 `json:",omitempty,omitzero"`
+	// Фильтр по идентификатору пользователя.
+	UserID OptInt32 `json:",omitempty,omitzero"`
+	// Включить в ответ заголовок X-Count.
+	XCount OptBool `json:",omitempty,omitzero"`
+}
+
+// AdminReadBrandCodeParams is parameters of AdminReadBrandCode operation.
+type AdminReadBrandCodeParams struct {
+	// ID бренда.
+	BrandID int32
+}
+
+// AdminReadTeamParams is parameters of AdminReadTeam operation.
+type AdminReadTeamParams struct {
+	// Включить в ответ массив участников команды.
+	Persons OptBool `json:",omitempty,omitzero"`
+	// ID команды.
+	TeamID int32
+}
+
+// AdminRenewBrandCodeParams is parameters of AdminRenewBrandCode operation.
+type AdminRenewBrandCodeParams struct {
+	// ID бренда.
+	BrandID int32
+}
+
+// AdminUpdateAchievementRoleParams is parameters of AdminUpdateAchievementRole operation.
+type AdminUpdateAchievementRoleParams struct {
+	// ID роли достижения.
+	AchievementRoleID int32
+}
+
+// AdminUpdateBrandParams is parameters of AdminUpdateBrand operation.
+type AdminUpdateBrandParams struct {
+	// ID бренда.
+	BrandID int32
 }
 
 // AdminUpdateEventParams is parameters of AdminUpdateEvent operation.
@@ -36,6 +168,17 @@ type AdminUpdateEventParams struct {
 type AdminUpdateEventLimitParams struct {
 	// ID мероприятия.
 	EventID int32
+}
+
+// AdminUpdateRouteParams is parameters of AdminUpdateRoute operation.
+type AdminUpdateRouteParams struct {
+	RouteID int32
+}
+
+// AdminUpdateTeamParams is parameters of AdminUpdateTeam operation.
+type AdminUpdateTeamParams struct {
+	// ID команды.
+	TeamID int32
 }
 
 // ArchiveEventRequestsFilesParams is parameters of ArchiveEventRequestsFiles operation.
@@ -91,6 +234,12 @@ type ConfirmSignupEmailParams struct {
 	Token string
 }
 
+// CountEventTeamsParams is parameters of CountEventTeams operation.
+type CountEventTeamsParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
 // CountEventsParams is parameters of CountEvents operation.
 type CountEventsParams struct {
 	// Фильтр по массиву идентификаторов мероприятий.
@@ -111,6 +260,18 @@ type CountEventsParams struct {
 	Format OptEventFormat `json:",omitempty,omitzero"`
 }
 
+// CreateEventAchievementRolesParams is parameters of CreateEventAchievementRoles operation.
+type CreateEventAchievementRolesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// CreateEventBrandsParams is parameters of CreateEventBrands operation.
+type CreateEventBrandsParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
 // CreateEventDeferredNotificationParams is parameters of CreateEventDeferredNotification operation.
 type CreateEventDeferredNotificationParams struct {
 	// ID мероприятия.
@@ -125,6 +286,12 @@ type CreateEventDiplomaSettingsParams struct {
 
 // CreateEventLimitParams is parameters of CreateEventLimit operation.
 type CreateEventLimitParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// CreateEventRoutesParams is parameters of CreateEventRoutes operation.
+type CreateEventRoutesParams struct {
 	// ID мероприятия.
 	EventID int32
 }
@@ -166,6 +333,18 @@ type CreateUserTeamPersonParams struct {
 	TeamID int32
 }
 
+// DeleteEventAchievementRolesParams is parameters of DeleteEventAchievementRoles operation.
+type DeleteEventAchievementRolesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// DeleteEventBrandsParams is parameters of DeleteEventBrands operation.
+type DeleteEventBrandsParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
 // DeleteEventDiplomaRoleParams is parameters of DeleteEventDiplomaRole operation.
 type DeleteEventDiplomaRoleParams struct {
 	// ID мероприятия.
@@ -178,6 +357,30 @@ type DeleteEventDiplomaRoleParams struct {
 type DeleteEventLimitParams struct {
 	// ID мероприятия.
 	EventID int32
+}
+
+// DeleteEventRoutesParams is parameters of DeleteEventRoutes operation.
+type DeleteEventRoutesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// DeleteEventTeamParams is parameters of DeleteEventTeam operation.
+type DeleteEventTeamParams struct {
+	// ID мероприятия.
+	EventID int32
+	// ID команды.
+	TeamID int32
+}
+
+// DeleteEventTeamPersonParams is parameters of DeleteEventTeamPerson operation.
+type DeleteEventTeamPersonParams struct {
+	// ID мероприятия.
+	EventID int32
+	// ID команды.
+	TeamID int32
+	// ID участника команды.
+	TeamPersonID int32
 }
 
 // DeleteFileReferenceParams is parameters of DeleteFileReference operation.
@@ -210,6 +413,14 @@ type DisconnectSocialAuthParams struct {
 	UID string
 }
 
+// EnterOrganizationBrandParams is parameters of EnterOrganizationBrand operation.
+type EnterOrganizationBrandParams struct {
+	// ID организации.
+	OrganizationID int32
+	// ID бренда.
+	BrandID int32
+}
+
 // EventDeferredNotificationTemplateIDParams is parameters of EventDeferredNotificationTemplateID operation.
 type EventDeferredNotificationTemplateIDParams struct {
 	Name string
@@ -233,6 +444,15 @@ type ExistsEventDeferredNotificationParams struct {
 	EventID int32
 }
 
+// InviteOrganizationBrandParams is parameters of InviteOrganizationBrand operation.
+type InviteOrganizationBrandParams struct {
+	// ID организации.
+	OrganizationID int32
+	// ID бренда.
+	BrandID int32
+	Code    string
+}
+
 // IsOrganizationAdminParams is parameters of IsOrganizationAdmin operation.
 type IsOrganizationAdminParams struct {
 	// ID организации.
@@ -251,6 +471,12 @@ type IsOrganizationAdminParams struct {
 type IsTeamOwnerParams struct {
 	// ID команды.
 	TeamID int32
+}
+
+// ListAchievementRolesParams is parameters of ListAchievementRoles operation.
+type ListAchievementRolesParams struct {
+	// Фильтрация по массиву идентификаторов.
+	ID []int32 `json:",omitempty"`
 }
 
 // ListAddAchievementEventsParams is parameters of ListAddAchievementEvents operation.
@@ -278,6 +504,23 @@ type ListAddAchievementEventsParams struct {
 	Region OptString `json:",omitempty,omitzero"`
 }
 
+// ListBrandUsingOrganizationsParams is parameters of ListBrandUsingOrganizations operation.
+type ListBrandUsingOrganizationsParams struct {
+	// ID бренда.
+	BrandID int32
+}
+
+// ListBrandsParams is parameters of ListBrands operation.
+type ListBrandsParams struct {
+	// Поиск брендов по названию.
+	Title OptString `json:",omitempty,omitzero"`
+	// Критерий сортировки брендов.
+	OrderBy OptBrandsOrderBy `json:",omitempty,omitzero"`
+	// Фильтрация по массиву идентификаторов.
+	ID    []int32  `json:",omitempty"`
+	Owner OptInt32 `json:",omitempty,omitzero"`
+}
+
 // ListCalendarEventsParams is parameters of ListCalendarEvents operation.
 type ListCalendarEventsParams struct {
 	// Кол-во объектов выборки для пропуска.
@@ -288,19 +531,16 @@ type ListCalendarEventsParams struct {
 	OrderBy OptListCalendarEventsOrderBy `json:",omitempty,omitzero"`
 }
 
+// ListEventAchievementRolesParams is parameters of ListEventAchievementRoles operation.
+type ListEventAchievementRolesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
 // ListEventBrandsParams is parameters of ListEventBrands operation.
 type ListEventBrandsParams struct {
-	// Фильтр по массиву идентификаторов мероприятий.
-	EventID []int32 `json:",omitempty"`
-	// Фильтр по массиву идентификаторов брендов.
-	BrandID []int32 `json:",omitempty"`
-	// Пропуск объектов с идентификатором равном или менее
-	// указанного.
-	IDOffset OptInt32 `json:",omitempty,omitzero"`
-	// Кол-во объектов выборки для пропуска.
-	Offset OptInt32 `json:",omitempty,omitzero"`
-	// Максимум объектов возвращаемых в теле ответа.
-	Limit OptInt32 `json:",omitempty,omitzero"`
+	// ID мероприятия.
+	EventID int32
 }
 
 // ListEventDiplomaSettingsParams is parameters of ListEventDiplomaSettings operation.
@@ -322,19 +562,46 @@ type ListEventFieldsParams struct {
 	EventID int32
 }
 
-// ListEventRoutesParams is parameters of ListEventRoutes operation.
-type ListEventRoutesParams struct {
-	// Фильтр по массиву идентификаторов мероприятий.
-	EventID []int32 `json:",omitempty"`
-	// Фильтр по массиву идентификаторов направлений.
-	RouteID []int32 `json:",omitempty"`
+// ListEventRequestsMetaParams is parameters of ListEventRequestsMeta operation.
+type ListEventRequestsMetaParams struct {
 	// Пропуск объектов с идентификатором равном или менее
 	// указанного.
 	IDOffset OptInt32 `json:",omitempty,omitzero"`
-	// Кол-во объектов выборки для пропуска.
-	Offset OptInt32 `json:",omitempty,omitzero"`
 	// Максимум объектов возвращаемых в теле ответа.
 	Limit OptInt32 `json:",omitempty,omitzero"`
+	// Фильтрация по массиву идентификаторов.
+	ID []int32 `json:",omitempty"`
+	// Фильтрация по ID мероприятия.
+	EventID OptInt32 `json:",omitempty,omitzero"`
+	// Фильтрация по ID команды.
+	TeamID OptInt32 `json:",omitempty,omitzero"`
+	// Фильтрация по ID пользователя.
+	UserID OptInt32 `json:",omitempty,omitzero"`
+	// Фильтрация по статусу заявки.
+	Status OptEventRequestStatus `json:",omitempty,omitzero"`
+	// Критерий сортировки результатов.
+	OrderBy OptListEventRequestsMetaOrderBy `json:",omitempty,omitzero"`
+}
+
+// ListEventRoutesParams is parameters of ListEventRoutes operation.
+type ListEventRoutesParams struct {
+	// ID мероприятия.
+	EventID int32
+}
+
+// ListEventTeamsParams is parameters of ListEventTeams operation.
+type ListEventTeamsParams struct {
+	// Пропуск объектов с идентификатором равном или менее
+	// указанного.
+	IDOffset OptInt32 `json:",omitempty,omitzero"`
+	// Максимум объектов возвращаемых в теле ответа.
+	Limit OptInt32 `json:",omitempty,omitzero"`
+	// Фильтрация по массиву идентификаторов.
+	ID []int32 `json:",omitempty"`
+	// Критерий сортировки результатов.
+	OrderBy OptListEventTeamsOrderBy `json:",omitempty,omitzero"`
+	// ID мероприятия.
+	EventID int32
 }
 
 // ListEventsParams is parameters of ListEvents operation.
@@ -365,6 +632,36 @@ type ListEventsParams struct {
 	OrderBy OptListEventsOrderBy `json:",omitempty,omitzero"`
 }
 
+// ListEventsBrandsParams is parameters of ListEventsBrands operation.
+type ListEventsBrandsParams struct {
+	// Фильтр по массиву идентификаторов мероприятий.
+	EventID []int32 `json:",omitempty"`
+	// Фильтр по массиву идентификаторов брендов.
+	BrandID []int32 `json:",omitempty"`
+	// Пропуск объектов с идентификатором равном или менее
+	// указанного.
+	IDOffset OptInt32 `json:",omitempty,omitzero"`
+	// Кол-во объектов выборки для пропуска.
+	Offset OptInt32 `json:",omitempty,omitzero"`
+	// Максимум объектов возвращаемых в теле ответа.
+	Limit OptInt32 `json:",omitempty,omitzero"`
+}
+
+// ListEventsRoutesParams is parameters of ListEventsRoutes operation.
+type ListEventsRoutesParams struct {
+	// Фильтр по массиву идентификаторов мероприятий.
+	EventID []int32 `json:",omitempty"`
+	// Фильтр по массиву идентификаторов направлений.
+	RouteID []int32 `json:",omitempty"`
+	// Пропуск объектов с идентификатором равном или менее
+	// указанного.
+	IDOffset OptInt32 `json:",omitempty,omitzero"`
+	// Кол-во объектов выборки для пропуска.
+	Offset OptInt32 `json:",omitempty,omitzero"`
+	// Максимум объектов возвращаемых в теле ответа.
+	Limit OptInt32 `json:",omitempty,omitzero"`
+}
+
 // ListFileMetaParams is parameters of ListFileMeta operation.
 type ListFileMetaParams struct {
 	// Чтение метаинформации конкретных файлов. Значения
@@ -389,6 +686,19 @@ type ListFileMetaParams struct {
 	Limit OptInt32 `json:",omitempty,omitzero"`
 	// Поле, по которому будет отсортирован список файлов.
 	OrderBy OptListFileMetaOrderBy `json:",omitempty,omitzero"`
+}
+
+// ListOrganizationBrandsParams is parameters of ListOrganizationBrands operation.
+type ListOrganizationBrandsParams struct {
+	// Поиск брендов по названию.
+	Title OptString `json:",omitempty,omitzero"`
+	// Критерий сортировки брендов.
+	OrderBy OptBrandsOrderBy `json:",omitempty,omitzero"`
+	// Включить в результаты только управляемые или в
+	// которые организация вступила.
+	Owned OptBool `json:",omitempty,omitzero"`
+	// ID организации.
+	OrganizationID int32
 }
 
 // ListOrganizationEventsParams is parameters of ListOrganizationEvents operation.
@@ -452,6 +762,12 @@ type ListOrganizationsParams struct {
 	OrderBy OptListOrganizationsOrderBy `json:",omitempty,omitzero"`
 }
 
+// ListRoutesParams is parameters of ListRoutes operation.
+type ListRoutesParams struct {
+	// Фильтрация по массиву идентификаторов.
+	ID []int32 `json:",omitempty"`
+}
+
 // ListSocialAuthsParams is parameters of ListSocialAuths operation.
 type ListSocialAuthsParams struct {
 	// Фильтрация по провайдеру авторизации.
@@ -485,7 +801,7 @@ type ListTeamsParams struct {
 	IDOffset OptInt32 `json:",omitempty,omitzero"`
 	// Максимум объектов возвращаемых в теле ответа.
 	Limit OptInt32 `json:",omitempty,omitzero"`
-	// Фильтрация по массиву идентификаторов команд.
+	// Фильтрация по массиву идентификаторов.
 	ID []int32 `json:",omitempty"`
 	// Критерий сортировки результатов.
 	OrderBy OptListTeamsOrderBy `json:",omitempty,omitzero"`
@@ -505,9 +821,9 @@ type ListUserTeamPersonsParams struct {
 	// Максимум объектов возвращаемых в теле ответа.
 	Limit OptInt32 `json:",omitempty,omitzero"`
 	// Статусы подтверждения капитаном.
-	OwnerAccepted []TeamPersonAccepted `json:",omitempty"`
+	OwnerAccepted []TeamPersonAcceptedFilter `json:",omitempty"`
 	// Статусы подтверждения участником.
-	UserAccepted []TeamPersonAccepted `json:",omitempty"`
+	UserAccepted []TeamPersonAcceptedFilter `json:",omitempty"`
 	// Критерий сортировки результатов.
 	OrderBy OptListUserTeamPersonsOrderBy `json:",omitempty,omitzero"`
 	// ID команды.
@@ -524,11 +840,17 @@ type ListUserTeamsParams struct {
 	// Фильтрация по мероприятию команды.
 	EventID OptInt32 `json:",omitempty,omitzero"`
 	// Статусы подтверждения капитаном.
-	OwnerAccepted []TeamPersonAccepted `json:",omitempty"`
+	OwnerAccepted []TeamPersonAcceptedFilter `json:",omitempty"`
 	// Статусы подтверждения участником.
-	UserAccepted []TeamPersonAccepted `json:",omitempty"`
+	UserAccepted []TeamPersonAcceptedFilter `json:",omitempty"`
 	// Критерий сортировки результатов.
 	OrderBy OptListUserTeamsOrderBy `json:",omitempty,omitzero"`
+}
+
+// ListUsersParams is parameters of ListUsers operation.
+type ListUsersParams struct {
+	// Идентификаторы пользователей.
+	ID []int32 `json:",omitempty"`
 }
 
 // LoginSocialAuthParams is parameters of LoginSocialAuth operation.
@@ -546,6 +868,24 @@ type PatchMutationLockParams struct {
 	ObjectNamespace string
 	// Ключ объекта зависящего от блокируемых файлов.
 	ObjectKey string
+}
+
+// ReadAchievementRoleParams is parameters of ReadAchievementRole operation.
+type ReadAchievementRoleParams struct {
+	// ID роли достижения.
+	AchievementRoleID int32
+}
+
+// ReadAuthenticatedUserParams is parameters of ReadAuthenticatedUser operation.
+type ReadAuthenticatedUserParams struct {
+	// Вернуть в ответе полный набор свойств.
+	Extend OptBool `json:",omitempty,omitzero"`
+}
+
+// ReadBrandParams is parameters of ReadBrand operation.
+type ReadBrandParams struct {
+	// ID бренда.
+	BrandID int32
 }
 
 // ReadEventParams is parameters of ReadEvent operation.
@@ -608,10 +948,29 @@ type ReadGeoDataParams struct {
 	GeodataID int32
 }
 
+// ReadOrganizationParams is parameters of ReadOrganization operation.
+type ReadOrganizationParams struct {
+	// ID организации.
+	OrganizationID int32
+}
+
+// ReadOrganizationBrandCodeParams is parameters of ReadOrganizationBrandCode operation.
+type ReadOrganizationBrandCodeParams struct {
+	// ID организации.
+	OrganizationID int32
+	// ID бренда.
+	BrandID int32
+}
+
 // ReadPersonParams is parameters of ReadPerson operation.
 type ReadPersonParams struct {
 	// ID персоны.
 	PersonID int32
+}
+
+// ReadRouteParams is parameters of ReadRoute operation.
+type ReadRouteParams struct {
+	RouteID int32
 }
 
 // ReadTeamParams is parameters of ReadTeam operation.
@@ -620,6 +979,12 @@ type ReadTeamParams struct {
 	Persons OptBool `json:",omitempty,omitzero"`
 	// ID команды.
 	TeamID int32
+}
+
+// ReadTeamAssignmentFieldParams is parameters of ReadTeamAssignmentField operation.
+type ReadTeamAssignmentFieldParams struct {
+	EventRequestID int32
+	FieldName      string
 }
 
 // ReadUserTeamParams is parameters of ReadUserTeam operation.
@@ -633,6 +998,14 @@ type ReadUserTeamParams struct {
 // RegionNameParams is parameters of RegionName operation.
 type RegionNameParams struct {
 	Fias uuid.UUID
+}
+
+// RenewOrganizationBrandCodeParams is parameters of RenewOrganizationBrandCode operation.
+type RenewOrganizationBrandCodeParams struct {
+	// ID организации.
+	OrganizationID int32
+	// ID бренда.
+	BrandID int32
 }
 
 // SignupParams is parameters of Signup operation.
@@ -697,20 +1070,18 @@ type UpdateEventTeamParams struct {
 	TeamID int32
 }
 
-// UpdateEventTeamPersonParams is parameters of UpdateEventTeamPerson operation.
-type UpdateEventTeamPersonParams struct {
-	// ID мероприятия.
-	EventID int32
-	// ID команды.
-	TeamID int32
-	// ID участника команды.
-	TeamPersonID int32
-}
-
 // UpdateFileMetaParams is parameters of UpdateFileMeta operation.
 type UpdateFileMetaParams struct {
 	// ID файла.
 	FileID uuid.UUID
+}
+
+// UpdateOrganizationBrandParams is parameters of UpdateOrganizationBrand operation.
+type UpdateOrganizationBrandParams struct {
+	// ID организации.
+	OrganizationID int32
+	// ID бренда.
+	BrandID int32
 }
 
 // UpdateOwnerTeamPersonParams is parameters of UpdateOwnerTeamPerson operation.
@@ -737,13 +1108,4 @@ type UpdateUserTeamPersonParams struct {
 type UploadFileParams struct {
 	// ID файла.
 	FileID uuid.UUID
-}
-
-// ValidateAuthorizationParams is parameters of ValidateAuthorization operation.
-type ValidateAuthorizationParams struct {
-	ResponseType string
-	RedirectURI  string
-	ClientID     string
-	Scope        OptString `json:",omitempty,omitzero"`
-	AutoRenew    OptBool   `json:",omitempty,omitzero"`
 }

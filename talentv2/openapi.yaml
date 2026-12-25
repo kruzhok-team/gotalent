@@ -2,7 +2,7 @@
 openapi: 3.1.0
 info:
   title: Talent API v2
-  version: '0.13-minor'
+  version: '0.16'
   contact:
     email: talent@kruzhok.org
 servers:
@@ -12,11 +12,186 @@ servers:
     description: Development Server
 
 paths:
+  /admin/achievement-roles:
+    post:
+      operationId: AdminCreateAchievementRole
+      summary: Создание роли достижений
+      security: [TalentOAuth: [admin:achievementroles-write]]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AchievementRoleCreate'}
+      tags: [achievement-roles-admin]
+      responses:
+        '201':
+          $ref: '#/components/responses/AchievementRole'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/achievement-roles/{achievement_role_id}:
+    parameters:
+      - $ref: '#/components/parameters/achievement_role_id'
+    patch:
+      operationId: AdminUpdateAchievementRole
+      summary: Обновление роли достижений
+      security: [TalentOAuth: [admin:achievementroles-write]]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AchievementRoleUpdate'}
+      tags: [achievement-roles-admin]
+      responses:
+        '200':
+          $ref: '#/components/responses/AchievementRole'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: AdminDeleteAchievementRole
+      summary: Удаление роли достижений
+      security: [TalentOAuth: [admin:achievementroles-write]]
+      tags: [achievement-roles-admin]
+      responses:
+        '204':
+          description: Роль достижения удалена
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/brands:
+    post:
+      operationId: AdminCreateBrand
+      summary: Создание бренда
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`422`</nobr> | Бренд с таким названием уже существует |
+        | <nobr>`422`</nobr> | Указанная в качестве владельца организация не найдена |
+        | <nobr>`422`</nobr> | Указанная в качестве владельца организация не подтверждена |
+      security: [TalentOAuth: [admin:brands-write]]
+      tags: [brands-admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AdminBrandCreate'}
+      responses:
+        '201':
+          $ref: '#/components/responses/Brand'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/brands/{brand_id}:
+    parameters:
+      - $ref: '#/components/parameters/brand_id'
+    patch:
+      operationId: AdminUpdateBrand
+      summary: Обновление бренда
+      security: [TalentOAuth: [admin:brands-write]]
+      tags: [brands-admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AdminBrandUpdate'}
+      responses:
+        '200':
+          $ref: '#/components/responses/Brand'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: AdminDeleteBrand
+      summary: Удаление бренда
+      security: [TalentOAuth: [admin:brands-write]]
+      tags: [brands-admin]
+      responses:
+        '204':
+          description: Удалено
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/brands/{brand_id}/invite/code:
+    parameters:
+      - $ref: '#/components/parameters/brand_id'
+    get:
+      operationId: AdminReadBrandCode
+      summary: Чтение кода приглашения
+      security: [TalentOAuth: [admin:brands-read]]
+      tags: [brands-admin]
+      responses:
+        '200':
+          description: Код вступления в бренд
+          content: {application/json: {schema: {type: string}}}
+        default:
+          $ref: '#/components/responses/Error'
+    patch:
+      operationId: AdminRenewBrandCode
+      summary: Генерация нового кода приглашения
+      security: [TalentOAuth: [admin:brands-write]]
+      tags: [brands-admin]
+      responses:
+        '200':
+          description: Обновленный код вступления в бренд
+          content: {application/json: {schema: {type: string}}}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/routes:
+    post:
+      operationId: AdminCreateRoute
+      summary: Создание направления
+      security: [TalentOAuth: [admin:routes-write]]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouteCreate'}
+      tags: [routes-admin]
+      responses:
+        '201':
+          $ref: '#/components/responses/Route'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/routes/{route_id}:
+    parameters:
+      - {name: route_id, in: path, required: true, schema: {type: integer, format: int32}}
+    patch:
+      operationId: AdminUpdateRoute
+      summary: Обновление направления
+      security: [TalentOAuth: [admin:routes-write]]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouteUpdate'}
+      tags: [routes-admin]
+      responses:
+        '200':
+          $ref: '#/components/responses/Route'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: AdminDeleteRoute
+      summary: Удаление направления
+      security: [TalentOAuth: [admin:routes-write]]
+      tags: [routes-admin]
+      responses:
+        '204':
+          description: Удалено
+        default:
+          $ref: '#/components/responses/Error'
+
   /admin/events:
     post:
       operationId: AdminCreateEvent
       summary: Создание мероприятия
-      description: Создание мероприятия администратором платформы.
+      description: |-
+        Создание мероприятия администратором платформы.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
       security: [TalentOAuth: [admin:events-write]]
       tags: [events-admin]
       requestBody:
@@ -31,10 +206,6 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
 
   /admin/events/{event_id}:
     parameters:
@@ -42,7 +213,13 @@ paths:
     patch:
       operationId: AdminUpdateEvent
       summary: Обновление мероприятия
-      description: Обновление мероприятия администратором платформы.
+      description: |-
+        Обновление мероприятия администратором платформы.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
       security: [TalentOAuth: [admin:events-write]]
       tags: [events-admin]
       requestBody:
@@ -57,11 +234,58 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
+
+  /admin/events/{event_id}/achievement-roles:
+    parameters:
+      - $ref: '#/components/parameters/event_id'
+    post:
+      operationId: AdminCreateEventAchievementRoles
+      summary: Добавление ролей достижений в мероприятие
+      security: [TalentOAuth: [admin:events-write]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [achievement-roles-admin]
+      responses:
+        '201':
+          $ref: '#/components/responses/EventAchievementRoles'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: AdminDeleteEventAchievementRoles
+      summary: Удаление ролей достижений из мероприятия
+      security: [TalentOAuth: [admin:events-write]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [achievement-roles-admin]
+      responses:
+        '204':
+          description: Роли удалены
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/events/{event_id}/brands:
+    parameters:
+      - $ref: '#/components/parameters/event_id'
+    post:
+      operationId: AdminCreateEventBrands
+      summary: Добавление брендов в мероприятие
+      security: [TalentOAuth: [admin:events-write]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [brands-admin]
+      responses:
+        '201':
+          $ref: '#/components/responses/EventBrands'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: AdminDeleteEventBrands
+      summary: Удаление брендов из мероприятия
+      security: [TalentOAuth: [admin:events-write]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [brands-admin]
+      responses:
+        '204':
+          description: Бренды удалены
+        default:
+          $ref: '#/components/responses/Error'
 
   /admin/events/{event_id}/limit:
     parameters:
@@ -69,7 +293,14 @@ paths:
     post:
       operationId: AdminCreateEventLimit
       summary: Создание ограничений мероприятия
-      description: Создание ограничений мероприятия администратором платформы.
+      description: |-
+        Создание ограничений мероприятия администратором платформы.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`409`</nobr> | Ограничения для мероприятия уже созданы |
       security: [TalentOAuth: [admin:events-write]]
       tags: [events-admin]
       requestBody: {$ref: '#/components/requestBodies/EventLimit'}
@@ -80,16 +311,17 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`409`</nobr> | Ограничения для мероприятия уже созданы |
     patch:
       operationId: AdminUpdateEventLimit
       summary: Обновление ограничений мероприятия
-      description: Обновление ограничений мероприятия администратором платформы.
+      description: |-
+        Обновление ограничений мероприятия администратором платформы.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Ограничения мероприятия не найдены |
       security: [TalentOAuth: [admin:events-write]]
       tags: [events-admin]
       requestBody: {$ref: '#/components/requestBodies/EventLimit'}
@@ -100,16 +332,17 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Ограничения мероприятия не найдены |
     delete:
       operationId: AdminDeleteEventLimit
       summary: Удаление ограничений мероприятия
-      description: Удаление ограничений мероприятия администратором платформы.
+      description: |-
+        Удаление ограничений мероприятия администратором платформы.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Ограничения мероприятия не найдены |
       security: [TalentOAuth: [admin:events-write]]
       tags: [events-admin]
       responses:
@@ -117,12 +350,225 @@ paths:
           description: Ограничения мероприятия удалены
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Ограничения мероприятия не найдены |
+
+  /admin/events/{event_id}/routes:
+    parameters:
+      - $ref: '#/components/parameters/event_id'
+    post:
+      operationId: AdminCreateEventRoutes
+      summary: Добавление направлений в мероприятие
+      security: [TalentOAuth: [admin:events-write]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [routes-admin]
+      responses:
+        '201':
+          $ref: '#/components/responses/EventRoutes'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: AdminDeleteEventRoutes
+      summary: Удаление направлений из мероприятия
+      security: [TalentOAuth: [admin:events-write]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [routes-admin]
+      responses:
+        '204':
+          description: Направления удалены
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/teams:
+    head:
+      operationId: AdminCountTeams
+      summary: Счетчик команд
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+      security: [TalentOAuth: [admin:teams-read]]
+      tags: [teams-admin]
+      parameters:
+        - $ref: '#/components/parameters/event_id_query'
+        - $ref: '#/components/parameters/user_id'
+      responses:
+        '200':
+          description: OK
+          headers: {X-Count: {required: true, schema: {type: integer, format: int64}}}
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: AdminListTeams
+      summary: Список команд
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+      security: [TalentOAuth: [admin:teams-read]]
+      tags: [teams-admin]
+      parameters:
+        - $ref: '#/components/parameters/id_offset_32'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/id32_array'
+        - name: order_by
+          in: query
+          description: Критерий сортировки результатов.
+          schema: {type: string, default: 'id_asc', enum: [id_asc, id_desc]}
+        - $ref: '#/components/parameters/event_id_query'
+        - $ref: '#/components/parameters/user_id'
+        - $ref: '#/components/parameters/x_count'
+      responses:
+        '200':
+          description: Ok
+          headers:
+            X-Count: {$ref: '#/components/headers/X-Count-Opt'}
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/TeamPublicWithPersonCounters'}}
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: AdminCreateTeam
+      summary: Создание команды
+      description: |-
+        > Административная привилегия клиента не поддерживается
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+      security: [TalentOAuth: [admin:teams-write]]
+      tags: [teams-admin]
+      requestBody:
+        required: true
+        content:
+          application/json: {schema: {$ref: '#/components/schemas/AdminTeamCreate'}}
+      responses:
+        '201':
+          $ref: '#/components/responses/TeamPrivate'
+        '422':
+          $ref: '#/components/responses/ValidationErrors'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/teams/{team_id}:
+    parameters:
+      - $ref: '#/components/parameters/team_id'
+    get:
+      operationId: AdminReadTeam
+      summary: Чтение команды
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Команда не найдена |
+      security: [TalentOAuth: [admin:teams-read]]
+      tags: [teams-admin]
+      parameters:
+        - {name: persons, in: query, schema: {type: boolean},
+           description: Включить в ответ массив участников команды}
+      responses:
+        '200':
+          $ref: '#/components/responses/TeamPrivateWithPersons'
+        default:
+          $ref: '#/components/responses/Error'
+    patch:
+      operationId: AdminUpdateTeam
+      summary: Обновление команды
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`409`</nobr> | У назначаемого капитаном пользователя уже имеется команда на мероприятии |
+        | <nobr>`409`</nobr> | Команда с таким названием уже имеется на мероприятии |
+      security: [TalentOAuth: [admin:teams-write]]
+      tags: [teams-admin]
+      requestBody:
+        required: true
+        content:
+          application/json: {schema: {$ref: '#/components/schemas/AdminTeamUpdate'}}
+      responses:
+        '200':
+          $ref: '#/components/responses/TeamPrivate'
+        '422':
+          $ref: '#/components/responses/ValidationErrors'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: AdminDeleteTeam
+      summary: Удаление команды
+      description: |-
+        > Административная привилегия клиента не поддерживается
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Команда не найдена |
+      security: [TalentOAuth: [admin:teams-write]]
+      tags: [teams-admin]
+      responses:
+        '204':
+          description: Команда удалена
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/teams/{team_id}/persons:
+    parameters:
+      - $ref: '#/components/parameters/team_id'
+    post:
+      operationId: AdminCreateTeamPerson
+      summary: Добавление участника в команду
+      description: |-
+        Добавление в команду участника администратором платформы.
+
+        Участник создается сразу в подтержденном статусе.
+        Если запись с таким пользователем уже существует, то она переводится в статус подтвержденной.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`409`</nobr> | У добавляемого пользователя уже имеется команда на мероприятии |
+        | <nobr>`422`</nobr> | Невалидный идентификатор пользователя |
+      security: [TalentOAuth: [admin:teams-write]]
+      tags: [teams-admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id]
+              properties: {user_id: {type: integer, format: int32}}
+      responses:
+        '201':
+          $ref: '#/components/responses/TeamPerson'
+        '422':
+          $ref: '#/components/responses/ValidationErrors'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /admin/teams/{team_id}/persons/{team_person_id}:
+    parameters:
+      - $ref: '#/components/parameters/team_id'
+      - $ref: '#/components/parameters/team_person_id'
+    delete:
+      operationId: AdminDeleteTeamPerson
+      summary: Удаление участника из команды
+      description: |-
+        Удаление записи из команды не зависимо от статуса ее участия в команде.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором платформы |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`404`</nobr> | Участник команды не найден |
+      security: [TalentOAuth: [admin:teams-write]]
+      tags: [teams-admin]
+      responses:
+        '204':
+          description: Запись удалена
+        default:
+          $ref: '#/components/responses/Error'
 
   /auth/login/{provider}:
     parameters:
@@ -167,13 +613,8 @@ paths:
   /auth/complete/{provider}:
     parameters:
       - $ref: '#/components/parameters/social_auth_provider'
-      - name: state
-        in: query
-        required: true
-        schema: {type: string}
-      - name: csrf_state
-        in: cookie
-        schema: {type: string}
+      - {name: state, in: query, required: true, schema: {type: string}}
+      - {name: csrf_state, in: cookie, schema: {type: string}}
     get:
       operationId: CompleteSocialAuth
       summary: Завершение авторизации
@@ -204,6 +645,11 @@ paths:
         Удаление авторизации возможно только если это не единственный оставшийся у пользователя способ аутентификации под своей учетной записью.
 
         Не допускается параллельная обработка запросов на удаление, в случае появления такой гонки, будет возвращен 409 ответ.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Удаляемая авторизация является единственным способом аутентификации для пользователя |
+        | <nobr>`409`</nobr> | Конфликт с конкурирующим запросом внесения изменений в учетные данные пользователя |
       security: [TalentOAuth: [user]]
       tags: [social-auths]
       responses:
@@ -211,11 +657,6 @@ paths:
           description: Данные об авторизации успешно удалены
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Удаляемая авторизация является единственным способом аутентификации для пользователя |
-            | <nobr>`409`</nobr> | Конфликт с конкурирующим запросом внесения изменений в учетные данные пользователя |
 
   /auth/signup:
     get:
@@ -242,6 +683,10 @@ paths:
     post:
       operationId: Signup
       summary: Регистрация пользователя
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`409`</nobr> | Конфликт вызванный гонкой регистрации с одинаковыми учетными данными |
       tags: [user-signup]
       parameters:
         - {name: partial_token, in: query, schema: {type: string, format: uuid}}
@@ -264,10 +709,6 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`409`</nobr> | Конфликт вызванный гонкой регистрации с одинаковыми учетными данными |
 
   /auth/confirm-email/{uid}/{token}:
     parameters:
@@ -276,6 +717,10 @@ paths:
     post:
       operationId: ConfirmSignupEmail
       summary: Завершение регистрации пользователя подтверждением почты
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`409`</nobr> | Конфликт вызванный гонкой регистрации с одинаковыми учетными данными |
       tags: [user-signup]
       responses:
         '201':
@@ -286,23 +731,24 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`409`</nobr> | Конфликт вызванный гонкой регистрации с одинаковыми учетными данными |
 
   /files:
     get:
       operationId: ListFileMeta
       summary: Список файлов
       description: |-
-        #### Неаутентифицированный запрос публичных файлов
+        ##### Неаутентифицированный запрос публичных файлов
 
         Допускается запрос без аутентификации при соблюдении условий:
           - присутствуют значения параметра `file_id`
           - параметр `is_public` отсутствует либо содержит `true`
 
         При несоблюдении какого-либо из условий, возвращается `401` ответ.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`401`</nobr> | Для запроса без file_id необходимо пройти аутентификацию |
+        | <nobr>`401`</nobr> | Для запроса приватных файлов требуется пройти аутентификацию |
       tags: [generic-files]
       security: [TalentOAuth: [files:read], {}]
       parameters:
@@ -358,14 +804,14 @@ paths:
               schema: {type: array, items: {$ref: '#/components/schemas/FileMeta'}}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`401`</nobr> | Для запроса без file_id необходимо пройти аутентификацию |
-            | <nobr>`401`</nobr> | Для запроса приватных файлов требуется пройти аутентификацию |
     post:
       operationId: CreateFileMeta
       summary: Создание файла
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`413`</nobr> | Размер файла превышает допустимый лимит |
+        | <nobr>`422`</nobr> | Некорректный content_type |
       tags: [generic-files]
       security: [TalentOAuth: [files]]
       requestBody:
@@ -411,11 +857,6 @@ paths:
                   - $ref: '#/components/schemas/FilePresignedRequest'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`413`</nobr> | Размер файла превышает допустимый лимит |
-            | <nobr>`422`</nobr> | Некорректный content_type |
 
   /files/{file_id}:
     get:
@@ -428,6 +869,12 @@ paths:
         Чтение приватного файла требует прохождения авторизации.
         Аутентифицированный пользователь должен быть владельцем файла.
         Токен должен иметь скоуп `files:read`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`401`</nobr> | Для запроса приватного файла требуется пройти аутентификацию |
+        | <nobr>`403`</nobr> | Приватный файл не принадлежит аутентифицированному пользователю |
+        | <nobr>`404`</nobr> | Файл не найден |
       tags: [generic-files]
       security: [TalentOAuth: [], {}]
       parameters:
@@ -447,18 +894,19 @@ paths:
               schema: {type: string, format: uri}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`401`</nobr> | Для запроса приватного файла требуется пройти аутентификацию |
-            | <nobr>`403`</nobr> | Приватный файл не принадлежит аутентифицированному пользователю |
-            | <nobr>`404`</nobr> | Файл не найден |
     put:
       operationId: UploadFile
       summary: Создание запроса на загрузку файла
       description: |-
         Позволяет повторно получить ссылку на загрузку того же файла или сформировать
         ссылку для загрузки новой версии файла (того же типа, но другого размера).
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
+        | <nobr>`404`</nobr> | Файл не найден |
+        | <nobr>`413`</nobr> | Размер файла с остальными файлами пользователя превышают допустимый лимит |
+        | <nobr>`422`</nobr> | Файл заблокирован и недоступен для изменения |
       tags: [generic-files]
       security: [TalentOAuth: [files]]
       requestBody:
@@ -478,13 +926,6 @@ paths:
               schema: {$ref: '#/components/schemas/FilePresignedRequest'}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
-            | <nobr>`404`</nobr> | Файл не найден |
-            | <nobr>`413`</nobr> | Размер файла с остальными файлами пользователя превышают допустимый лимит |
-            | <nobr>`422`</nobr> | Файл заблокирован и недоступен для изменения |
     parameters:
       - name: file_id
         in: path
@@ -500,6 +941,12 @@ paths:
         Чтение приватного файла требует прохождения авторизации.
         Аутентифицированный пользователь должен быть владельцем файла.
         Токен должен иметь скоуп `files:read`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`401`</nobr> | Для запроса приватного файла требуется пройти аутентификацию |
+        | <nobr>`403`</nobr> | Приватный файл не принадлежит аутентифицированному пользователю |
+        | <nobr>`404`</nobr> | Файл не найден |
       tags: [generic-files]
       security: [TalentOAuth: [], {}]
       responses:
@@ -510,15 +957,14 @@ paths:
               schema: {$ref: '#/components/schemas/FileMeta'}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`401`</nobr> | Для запроса приватного файла требуется пройти аутентификацию |
-            | <nobr>`403`</nobr> | Приватный файл не принадлежит аутентифицированному пользователю |
-            | <nobr>`404`</nobr> | Файл не найден |
     patch:
       operationId: UpdateFileMeta
       summary: Обновление информации о файле
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
+        | <nobr>`404`</nobr> | Файл не найден |
       tags: [generic-files]
       security: [TalentOAuth: [files]]
       requestBody:
@@ -537,11 +983,6 @@ paths:
               schema: {$ref: '#/components/schemas/FileMeta'}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
-            | <nobr>`404`</nobr> | Файл не найден |
     parameters:
       - name: file_id
         in: path
@@ -555,6 +996,11 @@ paths:
     post:
       operationId: ConfirmFileUpload
       summary: Подтверждение загрузки файла
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
+        | <nobr>`404`</nobr> | Файл не найден |
       tags: [generic-files]
       security: [TalentOAuth: [files]]
       responses:
@@ -565,11 +1011,6 @@ paths:
               schema: {$ref: '#/components/schemas/FileMeta'}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
-            | <nobr>`404`</nobr> | Файл не найден |
     parameters:
       - name: file_id
         in: path
@@ -581,6 +1022,12 @@ paths:
     put:
       operationId: CreateFileReference
       summary: Добавление ссылки на файл
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
+        | <nobr>`404`</nobr> | Файл не найден |
+        | <nobr>`409`</nobr> | Связь файла с объектом уже существует |
       tags: [generic-files]
       security: [TalentOAuth: [files]]
       responses:
@@ -591,15 +1038,15 @@ paths:
               schema: {$ref: '#/components/schemas/FileReference'}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
-            | <nobr>`404`</nobr> | Файл не найден |
-            | <nobr>`409`</nobr> | Связь файла с объектом уже существует |
     delete:
       operationId: DeleteFileReference
       summary: Удаление ссылки на файл
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
+        | <nobr>`404`</nobr> | Файл не найден |
+        | <nobr>`404`</nobr> | Ссылка не найдена |
       tags: [generic-files]
       security: [TalentOAuth: [files]]
       responses:
@@ -607,12 +1054,6 @@ paths:
           description: Ссылка на файл удалена
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Файл не принадлежит аутентифицированному пользователю |
-            | <nobr>`404`</nobr> | Файл не найден |
-            | <nobr>`404`</nobr> | Ссылка не найдена |
     parameters:
       - name: file_id
         in: path
@@ -624,6 +1065,85 @@ paths:
         required: true
         description: ID связанного объекта
         schema: {type: string, maxLength: 36}
+
+  /achievement-roles:
+    get:
+      operationId: ListAchievementRoles
+      summary: Список ролей достижений
+      tags: [achievement-roles]
+      parameters:
+        - $ref: '#/components/parameters/id32_array'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/AchievementRole'}}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /achievement-roles/{achievement_role_id}:
+    parameters:
+      - $ref: '#/components/parameters/achievement_role_id'
+    get:
+      operationId: ReadAchievementRole
+      summary: Чтение роли достижений
+      tags: [achievement-roles]
+      responses:
+        '200':
+          $ref: '#/components/responses/AchievementRole'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /brands:
+    get:
+      operationId: ListBrands
+      summary: Список брендов
+      tags: [brands]
+      parameters:
+        - $ref: '#/components/parameters/brands_title'
+        - $ref: '#/components/parameters/brands_order_by'
+        - $ref: '#/components/parameters/id32_array'
+        - name: owner
+          in: query
+          schema: {type: integer, format: int32}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Brand'}}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /brands/{brand_id}:
+    parameters:
+      - $ref: '#/components/parameters/brand_id'
+    get:
+      operationId: ReadBrand
+      summary: Чтение бренда
+      tags: [brands]
+      responses:
+        '200':
+          $ref: '#/components/responses/Brand'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /brands/{brand_id}/used_by:
+    parameters:
+      - $ref: '#/components/parameters/brand_id'
+    get:
+      operationId: ListBrandUsingOrganizations
+      summary: Список организаций, использующих бренд
+      tags: [brands]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/OrganizationMeta'}}
+        default:
+          $ref: '#/components/responses/Error'
 
   /events:
     head:
@@ -665,6 +1185,10 @@ paths:
         При явном указании `order_by`, его значение должно соответствовать требованиям:
           - с параметром `id_offset` допускается только `order_by=id_asc`
           - вариант `order_by=relevant` доступен только при указании параметра `search`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`422`</nobr> | Параметр id_offset недопустим с указанным значением order_by |
       tags: [events-lists]
       parameters:
         - $ref: '#/components/parameters/event_ids'
@@ -691,10 +1215,6 @@ paths:
           $ref: '#/components/responses/ListEvents'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`422`</nobr> | Параметр id_offset недопустим с указанным значением order_by |
     post:
       operationId: CreateEvent
       summary: Создание мероприятия
@@ -704,6 +1224,10 @@ paths:
         При полном отсутствии в запросе массива `achievement_roles`,
         мероприятию назначаются роли достижений по-умолчанию.
         Пустой же массив приведет к созданию мероприятия без ролей.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
       security: [TalentOAuth: [events]]
       tags: [events-organization]
       requestBody:
@@ -718,10 +1242,6 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
 
   /events/addachievement:
     get:
@@ -818,6 +1338,10 @@ paths:
       description: |-
         По умолчанию возвращаются только метаданные.
         Для получения полного набора свойств используйте параметр `extend`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
       parameters:
         - name: extend
           in: query
@@ -834,14 +1358,16 @@ paths:
                   - $ref: '#/components/schemas/Event'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
     patch:
       operationId: UpdateEvent
       summary: Обновление мероприятия
-      description: Обновление мероприятия администратором организации.
+      description: |-
+        Обновление мероприятия администратором организации.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
       security: [TalentOAuth: [events]]
       tags: [events-organization]
       requestBody:
@@ -856,11 +1382,76 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
+
+  /events/{event_id}/achievement-roles:
+    parameters:
+      - $ref: '#/components/parameters/event_id'
+    get:
+      operationId: ListEventAchievementRoles
+      summary: Список ролей достижений мероприятия
+      tags: [achievement-roles]
+      responses:
+        '200':
+          $ref: '#/components/responses/EventAchievementRoles'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: CreateEventAchievementRoles
+      summary: Добавление ролей достижений в мероприятие
+      security: [TalentOAuth: [events]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [achievement-roles-organization]
+      responses:
+        '201':
+          $ref: '#/components/responses/EventAchievementRoles'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: DeleteEventAchievementRoles
+      summary: Удаление ролей достижений из мероприятия
+      security: [TalentOAuth: [events]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [achievement-roles-organization]
+      responses:
+        '204':
+          description: Роли удалены
+        default:
+          $ref: '#/components/responses/Error'
+
+  /events/{event_id}/brands:
+    parameters:
+      - $ref: '#/components/parameters/event_id'
+    get:
+      operationId: ListEventBrands
+      summary: Список брендов мероприятия
+      tags: [brands]
+      responses:
+        '200':
+          $ref: '#/components/responses/EventBrands'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: CreateEventBrands
+      summary: Добавление брендов в мероприятие
+      security: [TalentOAuth: [events]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [brands-organization]
+      responses:
+        '201':
+          $ref: '#/components/responses/EventBrands'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: DeleteEventBrands
+      summary: Удаление брендов из мероприятия
+      security: [TalentOAuth: [events]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [brands-organization]
+      responses:
+        '204':
+          description: Бренды удалены
+        default:
+          $ref: '#/components/responses/Error'
 
   /events/{event_id}/deferred-notification:
     parameters:
@@ -879,6 +1470,11 @@ paths:
     get:
       operationId: ReadEventDeferredNotification
       summary: Чтение отложенного уведомления
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Уведомление не найдено |
       tags: [events-deferred-notification]
       security:
         - TalentOAuth: [events:read]
@@ -887,14 +1483,15 @@ paths:
           $ref: '#/components/responses/EventDeferredNotification'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Уведомление не найдено |
     post:
       operationId: CreateEventDeferredNotification
       summary: Создание отложенного уведомления
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`409`</nobr> | Уведомление для мероприятия уже существует |
       tags: [events-deferred-notification]
       security:
         - TalentOAuth: [events]
@@ -905,18 +1502,19 @@ paths:
           $ref: '#/components/responses/EventDeferredNotification'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`409`</nobr> | Уведомление для мероприятия уже существует |
     patch:
       operationId: UpdateEventDeferredNotification
       summary: Изменение отложенного уведомления
       description: |-
         Если уведомление уже существует и оно находится в статусе `canceled`,
         оно будет переведено в статус `pending`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Уведомление доступное для обновления не найдено |
+        | <nobr>`409`</nobr> | Уведомление заблокировано выполнением его отправки |
       tags: [events-deferred-notification]
       security:
         - TalentOAuth: [events]
@@ -927,13 +1525,6 @@ paths:
           $ref: '#/components/responses/EventDeferredNotification'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Уведомление доступное для обновления не найдено |
-            | <nobr>`409`</nobr> | Уведомление заблокировано выполнением его отправки |
     delete:
       operationId: CancelEventDeferredNotification
       summary: Отмена запланированного уведомления
@@ -941,6 +1532,13 @@ paths:
         Перевод уведомления из статуса `pending` в статус `canceled`.
 
         Если уведомление в статусе `pending` не найдено, будет возвращен `404` ответ.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Уведомление доступное для отмены не найдено |
+        | <nobr>`409`</nobr> | Уведомление заблокировано выполнением его отправки |
       tags: [events-deferred-notification]
       security:
         - TalentOAuth: [events]
@@ -949,18 +1547,17 @@ paths:
           $ref: '#/components/responses/EventDeferredNotification'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Уведомление доступное для отмены не найдено |
-            | <nobr>`409`</nobr> | Уведомление заблокировано выполнением его отправки |
 
   /events/{event_id}/diploma-role/{role_id}:
     put:
       operationId: AddEventDiplomaRole
       summary: Добавление роли для диплома мероприятия
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Роль не найдена |
       tags:
         - events-diploma-settings
       security:
@@ -972,12 +1569,6 @@ paths:
           description: Роль для выдачи дипломов уже добавлена в мероприятие
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Роль не найдена |
     delete:
       operationId: DeleteEventDiplomaRole
       summary: Удаление роли для диплома мероприятия
@@ -1002,6 +1593,10 @@ paths:
     get:
       operationId: ReadEventDiplomaSettings
       summary: Чтение настроек дипломов мероприятия
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
       tags:
         - events-diploma-settings
       security:
@@ -1017,13 +1612,15 @@ paths:
           description: Настройки дипломов для мероприятия отсутствуют
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
     post:
       operationId: CreateEventDiplomaSettings
       summary: Создание настроек дипломов мероприятия
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`409`</nobr> | Настройки дипломов для мероприятия уже существуют |
       tags:
         - events-diploma-settings
       security:
@@ -1057,15 +1654,15 @@ paths:
               schema: {$ref: '#/components/schemas/EventDiplomaSettings'}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`409`</nobr> | Настройки дипломов для мероприятия уже существуют |
     patch:
       operationId: UpdateEventDiplomaSettings
       summary: Обновление настроек дипломов мероприятия
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Настройки дипломов не найдены |
       tags:
         - events-diploma-settings
       security:
@@ -1097,12 +1694,6 @@ paths:
                 $ref: '#/components/schemas/EventDiplomaSettings'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Настройки дипломов не найдены |
     parameters:
       - $ref: '#/components/parameters/event_id'
 
@@ -1131,22 +1722,30 @@ paths:
     get:
       operationId: ReadEventLimit
       summary: Чтение ограничений мероприятия
-      description: Публичное чтение ограничений мероприятия.
+      description: |-
+        Публичное чтение ограничений мероприятия.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | У мероприятия отсутствуют ограничения |
       tags: [events]
       responses:
         '200':
           $ref: '#/components/responses/EventLimit'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | У мероприятия отсутствуют ограничения |
     post:
       operationId: CreateEventLimit
       summary: Создание ограничений мероприятия
-      description: Создание ограничений мероприятия администратором его организации.
+      description: |-
+        Создание ограничений мероприятия администратором его организации.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации мероприятия |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`409`</nobr> | Ограничения для мероприятия уже созданы |
       security: [TalentOAuth: [events]]
       tags: [events-organization]
       requestBody: {$ref: '#/components/requestBodies/EventLimit'}
@@ -1157,16 +1756,17 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации мероприятия |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`409`</nobr> | Ограничения для мероприятия уже созданы |
     patch:
       operationId: UpdateEventLimit
       summary: Обновление ограничений мероприятия
-      description: Обновление ограничений мероприятия администратором его организации.
+      description: |-
+        Обновление ограничений мероприятия администратором его организации.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации мероприятия |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Ограничения мероприятия не найдены |
       security: [TalentOAuth: [events]]
       tags: [events-organization]
       requestBody: {$ref: '#/components/requestBodies/EventLimit'}
@@ -1177,16 +1777,17 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации мероприятия |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Ограничения мероприятия не найдены |
     delete:
       operationId: DeleteEventLimit
       summary: Удаление ограничений мероприятия
-      description: Удаление ограничений мероприятия администратором его организации.
+      description: |-
+        Удаление ограничений мероприятия администратором его организации.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации мероприятия |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Ограничения мероприятия не найдены |
       security: [TalentOAuth: [events]]
       tags: [events-organization]
       responses:
@@ -1194,12 +1795,41 @@ paths:
           description: Ограничения мероприятия удалены
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации мероприятия |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Ограничения мероприятия не найдены |
+
+  /events/{event_id}/routes:
+    parameters:
+      - $ref: '#/components/parameters/event_id'
+    get:
+      operationId: ListEventRoutes
+      summary: Список направлений мероприятия
+      tags: [routes]
+      responses:
+        '200':
+          $ref: '#/components/responses/EventRoutes'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: CreateEventRoutes
+      summary: Добавление направлений в мероприятие
+      security: [TalentOAuth: [events]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [routes-organization]
+      responses:
+        '201':
+          $ref: '#/components/responses/EventRoutes'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: DeleteEventRoutes
+      summary: Удаление направлений из мероприятия
+      security: [TalentOAuth: [events]]
+      requestBody: {$ref: '#/components/requestBodies/ID32Array'}
+      tags: [routes-organization]
+      responses:
+        '204':
+          description: Направления удалены
+        default:
+          $ref: '#/components/responses/Error'
 
   /events/{event_id}/requests-files:
     parameters:
@@ -1207,7 +1837,14 @@ paths:
     get:
       operationId: ArchiveEventRequestsFiles
       summary: Скачивание архива файлов из заявок на мероприятие.
-      description: 'Обязательно нужно указать один из параметров: `field_id` или `request_id`.'
+      description: |-
+        Обязательно нужно указать один из параметров: `field_id` или `request_id`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации мероприятия |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`422`</nobr> | Обязателен для указания параметр field_id или request_id |
       security: [TalentOAuth: [events]]
       tags: [events-organization]
       parameters:
@@ -1227,12 +1864,6 @@ paths:
                 format: binary
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации мероприятия |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`422`</nobr> | Обязателен для указания параметр field_id или request_id |
 
   /events/{event_id}/signup:
     parameters:
@@ -1241,7 +1872,7 @@ paths:
       operationId: EventSignup
       summary: Создание заявки на мероприятие
       description: |-
-        #### Аутентификация
+        ##### Аутентификация
 
         При выполнении запроса с аутентификацией,
         заявка создается для пользователя, с которым связан токен.
@@ -1250,6 +1881,11 @@ paths:
         в аутентифицированном запросе будут использованы для его обновления.
 
         Параметр `email` недопускается в аутентифицированных запросах.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Доступ к мероприятию ограничен |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
       security: [TalentOAuth: [event-requests], {}]
       tags: [events-signup]
       parameters:
@@ -1272,21 +1908,46 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Доступ к мероприятию ограничен |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
 
   /events/{event_id}/teams:
     parameters:
       - $ref: '#/components/parameters/event_id'
+    head:
+      operationId: CountEventTeams
+      summary: Счетчик команд на мероприятии
+      security: [TalentOAuth: [events:read]]
+      tags: [teams-organization]
+      responses:
+        '200':
+          description: OK
+          headers: {X-Count: {required: true, schema: {type: integer, format: int64}}}
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: ListEventTeams
+      summary: Список команд на мероприятии
+      security: [TalentOAuth: [events:read]]
+      tags: [teams-organization]
+      parameters:
+        - $ref: '#/components/parameters/id_offset_32'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/id32_array'
+        - name: order_by
+          in: query
+          description: Критерий сортировки результатов.
+          schema: {type: string, default: 'id_asc', enum: [id_asc, id_desc]}
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/TeamPublicWithPersonsCount'}}
+        default:
+          $ref: '#/components/responses/Error'
     post:
       operationId: CreateEventTeam
       summary: Создание команды
-      description: |-
-        Администратор организации создает команду на мероприятие.
-        В качестве капитана команды и участников указываются пользователи, имеющие заявку на это мероприятие.
+      description: Администратор организации создает команду на мероприятие.
       security: [TalentOAuth: [events]]
       tags: [teams-organization]
       requestBody:
@@ -1310,7 +1971,15 @@ paths:
       summary: Чтение команды
       description: |-
         Команда на мероприятие для администратора его организации.
-        Включает проверку наличия актуального соглашения с организацией.
+
+        Включает проверку наличия актуального соглашения с организацией,
+        при запросе участников команды от владельца организации.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Команда не найдена |
       security: [TalentOAuth: [events:read]]
       tags: [teams-organization]
       parameters:
@@ -1321,16 +1990,20 @@ paths:
           $ref: '#/components/responses/TeamPrivateWithPersons'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Команда не найдена |
     patch:
       operationId: UpdateEventTeam
       summary: Обновление команды
-      description: Обновление свойств команды администратором организатора мероприятия.
+      description: |-
+        Обновление свойств команды администратором организатора мероприятия.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`403`</nobr> | Команда не связана с мероприятием |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`409`</nobr> | У назначаемого капитаном пользователя уже имеется команда на мероприятии |
+        | <nobr>`409`</nobr> | Команда с таким названием уже имеется на мероприятии |
       security: [TalentOAuth: [events]]
       tags: [teams-organization]
       requestBody:
@@ -1344,14 +2017,27 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Команда не найдена |
-            | <nobr>`409`</nobr> | У назначаемого капитаном пользователя уже имеется команда на мероприятии |
-            | <nobr>`409`</nobr> | Команда с таким названием уже имеется на мероприятии |
+    delete:
+      operationId: DeleteEventTeam
+      summary: Удаление команды
+      description: |-
+        Удаление команды администратором организатора мероприятия.
+
+        Команда удаляется не смотря на наличие в ней участников.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`403`</nobr> | Команда не связана с мероприятием |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Команда не найдена |
+      security: [TalentOAuth: [teams]]
+      tags: [teams-organization]
+      responses:
+        '204':
+          description: Команда удалена
+        default:
+          $ref: '#/components/responses/Error'
 
   /events/{event_id}/teams/{team_id}/persons:
     parameters:
@@ -1360,7 +2046,19 @@ paths:
     post:
       operationId: CreateEventTeamPerson
       summary: Добавление участника в команду
-      description: Добавление в команду участника мероприятия администратором организации.
+      description: |-
+        Добавление в команду участника мероприятия администратором организации.
+        Участник создается сразу в подтержденном статусе.
+        Если запись с таким пользователем уже существует, то она переводится в статус подтвержденной.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`403`</nobr> | Команда не связана с мероприятием |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`409`</nobr> | У добавляемого пользователя уже имеется команда на мероприятии |
+        | <nobr>`422`</nobr> | Невалидный идентификатор пользователя |
       security: [TalentOAuth: [events]]
       tags: [teams-organization]
       requestBody:
@@ -1378,44 +2076,32 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Команда не найдена |
-            | <nobr>`409`</nobr> | У добавляемого пользователя уже имеется команда на мероприятии |
-            | <nobr>`422`</nobr> | Невалидный идентификатор пользователя |
 
   /events/{event_id}/teams/{team_id}/persons/{team_person_id}:
     parameters:
       - $ref: '#/components/parameters/event_id'
       - $ref: '#/components/parameters/team_id'
       - $ref: '#/components/parameters/team_person_id'
-    patch:
-      operationId: UpdateEventTeamPerson
-      summary: Обновление участника команды
-      description: Изменение статуса участника команды администратором организации мероприятия.
-      security: [TalentOAuth: [teams]]
+    delete:
+      operationId: DeleteEventTeamPerson
+      summary: Удаление участника из команды
+      description: |-
+        Удаление записи из команды не зависимо от статуса ее участия в команде.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`403`</nobr> | Команда не связана с мероприятием |
+        | <nobr>`404`</nobr> | Мероприятие не найдено |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`404`</nobr> | Участник команды не найден |
+      security: [TalentOAuth: [events]]
       tags: [teams-organization]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: {$ref: '#/components/schemas/OrganizationTeamPersonUpdate'}
       responses:
-        '200':
-          $ref: '#/components/responses/TeamPerson'
+        '204':
+          description: Запись удалена
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`404`</nobr> | Мероприятие не найдено |
-            | <nobr>`404`</nobr> | Команда не найдена |
-            | <nobr>`404`</nobr> | Участник команды не найден |
-            | <nobr>`409`</nobr> | У подтверждаемого пользователя уже имеется команда на мероприятии |
 
   /events/confirm-signup/{event_request_id}/{token}:
     parameters:
@@ -1427,6 +2113,10 @@ paths:
       description: |-
         Для предварительной валидации запроса, без подтверждения заявки,
         нужно указать параметр `dry_run=true`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Заявка для подтверждения не найдена |
       tags: [events-signup]
       parameters:
         - {name: dry_run, in: query, schema: {type: boolean},
@@ -1468,10 +2158,6 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | Заявка для подтверждения не найдена |
 
   /events/diploma-settings:
     get:
@@ -1507,6 +2193,58 @@ paths:
         default:
           $ref: '#/components/responses/Error'
 
+  /events/requests:
+    get:
+      operationId: ListEventRequestsMeta
+      summary: Список мета-данных заявок
+      description: |-
+        Обобщенный список заявок на мероприятия.
+
+        Требуется указать по меньшей мере один из параметров:
+          - `event_id`
+          - `team_id`
+          - `user_id`
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`400`</nobr> | Отсутствует один из обязательных параметров |
+      security: [TalentOAuth: []]
+      tags: [events-signup]
+      parameters:
+        - $ref: '#/components/parameters/id_offset_32'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/id32_array_limited'
+        - name: event_id
+          in: query
+          description: Фильтрация по ID мероприятия.
+          schema: {type: integer, format: int32}
+        - name: team_id
+          in: query
+          description: Фильтрация по ID команды.
+          schema: {type: integer, format: int32}
+        - name: user_id
+          in: query
+          description: Фильтрация по ID пользователя.
+          schema: {type: integer, format: int32}
+        - name: status
+          in: query
+          description: Фильтрация по статусу заявки.
+          schema: {$ref: '#/components/schemas/EventRequestStatus'}
+        - name: order_by
+          in: query
+          description: Критерий сортировки результатов.
+          schema: {type: string, default: id_desc, enum: [id_asc, id_desc]}
+      responses:
+        '200':
+          description: Список найденных заявок
+          headers:
+            X-Count: {$ref: '#/components/headers/X-Count'}
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/EventRequestMeta'}}
+        default:
+          $ref: '#/components/responses/Error'
+
   /events/requests/{event_request_id}:
     parameters:
       - {name: event_request_id, in: path, required: true, schema: {type: integer, format: int32}}
@@ -1514,23 +2252,31 @@ paths:
     get:
       operationId: ReadEventRequest
       summary: Чтение заявки на мероприятие
-      security: [TalentOAuth: [event-requests]]
+      security: [TalentOAuth: [event-requests:read]]
       tags: [events-signup]
-      description: Ответ дополняется значениями заполненных в заявке полей при указании параметра `fields=true`.
+      description: |-
+        Ответ дополняется значениями заполненных в заявке полей при указании параметра `fields=true`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Заявка не принадлежит пользователю |
+        | <nobr>`404`</nobr> | Заявка не найдена |
       responses:
         '200':
-          $ref: '#/components/responses/EventRequest'
+          $ref: '#/components/responses/EventRequestWithFields'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Заявка не принадлежит пользователю |
-            | <nobr>`404`</nobr> | Заявка не найдена |
     patch:
       operationId: UpdateEventRequest
       summary: Обновление заявки на мероприятие
-      description: Ответ дополняется значениями заполненных в заявке полей при указании параметра `fields=true`.
+      description: |-
+        Ответ дополняется значениями заполненных в заявке полей при указании параметра `fields=true`.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Заявка не принадлежит пользователю |
+        | <nobr>`403`</nobr> | Заявка в статусе подтвержденной |
+        | <nobr>`404`</nobr> | Заявка не найдена |
       security: [TalentOAuth: [event-requests]]
       tags: [events-signup]
       requestBody:
@@ -1540,21 +2286,37 @@ paths:
             schema: {$ref: '#/components/schemas/EventSignupUpdate'}
       responses:
         '200':
-          $ref: '#/components/responses/EventRequest'
+          $ref: '#/components/responses/EventRequestWithFields'
         '422':
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Заявка не принадлежит пользователю |
-            | <nobr>`403`</nobr> | Заявка в статусе подтвержденной |
-            | <nobr>`404`</nobr> | Заявка не найдена |
+
+  /events/requests/{event_request_id}/team-assignment-fields/{field_name}:
+    parameters:
+      - {name: event_request_id, in: path, required: true, schema: {type: integer, format: int32}}
+      - {name: field_name, in: path, required: true, schema: {type: string}}
+    get:
+      operationId: ReadTeamAssignmentField
+      summary: Чтение значения поля командного распределения
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Не найдены заявка или значение поля |
+      security: [TalentOAuth: []]
+      tags: [events-signup]
+      responses:
+        '200':
+          description: Значение поля
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TeamAssignmentField'}
+        default:
+          $ref: '#/components/responses/Error'
 
   /event-brands:
     get:
-      operationId: ListEventBrands
+      operationId: ListEventsBrands
       summary: Список брендированных мероприятий
       tags: [events-lists]
       parameters:
@@ -1565,7 +2327,12 @@ paths:
         - $ref: '#/components/parameters/limit'
       responses:
         '200':
-          $ref: '#/components/responses/ListEventBrands'
+          description: OK
+          headers:
+            X-Count: {$ref: '#/components/headers/X-Count'}
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/EventBrand'}}
         default:
           $ref: '#/components/responses/Error'
 
@@ -1580,6 +2347,10 @@ paths:
     get:
       operationId: EventDeferredNotificationTemplateID
       summary: Идентификатор шаблона отложенного уведомления
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Шаблон уведомления не найден |
       tags: [events-deferred-notification]
       responses:
         '200':
@@ -1590,14 +2361,10 @@ paths:
                 $ref: '#/components/schemas/EventDeferredNotificationTemplateID'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | Шаблон уведомления не найден |
 
   /event-routes:
     get:
-      operationId: ListEventRoutes
+      operationId: ListEventsRoutes
       summary: Список направлений мероприятий
       tags: [events-routes]
       parameters:
@@ -1626,6 +2393,10 @@ paths:
       description: |-
         Все свойства, кроме отмеченных как `nullable`,
         могут содержать пустые строки в значениях.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Геоданные не найдены |
       tags: [geodata]
       responses:
         '200':
@@ -1634,10 +2405,6 @@ paths:
             application/json: {schema: {$ref: '#/components/schemas/GeoData'}}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | Геоданные не найдены |
 
   /geo/fias/city/{fias}:
     parameters:
@@ -1645,6 +2412,10 @@ paths:
     get:
       operationId: CityName
       summary: Название города по ФИАС ID
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | ФИАС не найден |
       tags: [geodata]
       responses:
         '200':
@@ -1659,10 +2430,6 @@ paths:
                   region_fias: {type: string, format: uuid}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | ФИАС не найден |
 
   /geo/fias/region/{fias}:
     parameters:
@@ -1670,6 +2437,10 @@ paths:
     get:
       operationId: RegionName
       summary: Название региона по ФИАС ID
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | ФИАС не найден |
       tags: [geodata]
       responses:
         '200':
@@ -1682,10 +2453,6 @@ paths:
                 properties: {name: {type: string}}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | ФИАС не найден |
 
   /geo/suggest/{field}:
     get:
@@ -1744,6 +2511,11 @@ paths:
         После создания, состояние можно декактивировать и активировать обратно.
 
         > Неактивная блокировка равнозначна ее отсутствию.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | У клиента отсутствует доступ на изменение блокировки |
+        | <nobr>`404`</nobr> | Блокировка не найдена |
       tags: [mutation-locks]
       security:
         - ClientCredentials: []
@@ -1753,14 +2525,14 @@ paths:
           $ref: '#/components/responses/MutationLockPatched'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | У клиента отсутствует доступ на изменение блокировки |
-            | <nobr>`404`</nobr> | Блокировка не найдена |
     delete:
       operationId: DeleteMutationLock
       summary: Удаление блокировки
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | У клиента отсутствует доступ на изменение блокировки |
+        | <nobr>`404`</nobr> | Блокировка не найдена |
       tags: [mutation-locks]
       security:
         - ClientCredentials: []
@@ -1769,34 +2541,28 @@ paths:
           description: Блокировка удалена
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | У клиента отсутствует доступ на изменение блокировки |
-            | <nobr>`404`</nobr> | Блокировка не найдена |
 
   /oauth/authorize:
     get:
-      # TODO: Cache-Control: no-store, no-cache, must-revalidate; Pragma: no-cache; Expires: 0
       operationId: ValidateAuthorization
       summary: Валидация авторизационных параметров
       security: [TalentOAuth: []]
       tags: [oauth]
-      parameters:
-        - {name: response_type, in: query, required: true, schema: {type: string}}
-        - {name: redirect_uri, in: query, required: true, schema: {type: string}}
-        - {name: client_id, in: query, required: true, schema: {type: string}}
-        - {name: scope, in: query, schema: {type: string}}
-        - {name: auto_renew, in: query, schema: {type: boolean}}
       responses:
-        '200':
-          description: Ok
+        '200': {description: Ok}
+        '4XX': {$ref: '#/components/responses/OAuthError'}
         default:
           $ref: '#/components/responses/Error'
     post:
       operationId: AuthorizeClient
       summary: Авторизация клиента
-      description: Пользователь авторизует доступ клиента к ресурсам пользователя
+      description: |-
+        Пользователь авторизует доступ клиента к ресурсам пользователя.
+
+        [RFC 6749](https://www.rfc-editor.org/info/rfc6749/#section-4.1.1)
+
+        При наличии ошибки, в зависимости от ее причины,
+        она может быть возвращена и как `400` и как `302` ответ.
       security: [TalentOAuth: []]
       tags: [oauth]
       responses:
@@ -1804,6 +2570,29 @@ paths:
           description: Ok
           headers:
             Location: {required: true, schema: {type: string}}
+        '4XX': {$ref: '#/components/responses/OAuthError'}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /oauth/introspect:
+    post:
+      operationId: IntrospectToken
+      summary: Интроспекция токена
+      description: |-
+        Запрос информации о состоянии токена.
+
+        Реализация отличается от [RFC7662](https://www.rfc-editor.org/info/rfc7662/) возможностью проверки авторизационного токена.
+
+        В стандартном режиме передается тело запроса в формате `application/x-www-form-urlencoded`.
+        В этом теле обязательно дожен быть указан параметр `token`.
+
+        В альтернативном режиме тело запроса не передается вовсе, заголовок `Content-Type` отсутствует.
+        Проверяется токен использованный для авторизации запроса, тот, что указан в заголовке `Authorization`.
+        Следовательно, если запрос прошел авторизацию, то токен в ответе всегда будет иметь активный статус.
+      security: [TalentOAuth: []]
+      tags: [oauth]
+      responses:
+        '200': {$ref: '#/components/responses/OAuthToken'}
         default:
           $ref: '#/components/responses/Error'
 
@@ -1819,13 +2608,31 @@ paths:
           - `application/x-www-form-urlencoded`
 
         Реализованные гранты:
-          - [client_credentials](https://tools.ietf.org/html/rfc6749#section-4.4)
+          - [authorization_code](https://www.rfc-editor.org/info/rfc6749/#section-4.1)
+          - [authorization_code + PKCE](https://www.rfc-editor.org/info/rfc7636/)
+          - [client_credentials](https://www.rfc-editor.org/info/rfc6749/#section-4.4)
+          - [refresh_token](https://www.rfc-editor.org/info/rfc6749/#section-6)
 
-        Скоупы, указанные в мета-данных сервера, не поддерживаются грантом `client_credentials`.
+        ##### Особенности реализации `client_credentials`
+
+        - Не поддерживаются скоупы.
+        - Не возвращается `refresh_token`, только `access_token`.
       tags: [oauth]
       responses:
         '200': {$ref: '#/components/responses/IssueTokenSuccess'}
-        '4XX': {$ref: '#/components/responses/IssueTokenError'}
+        '4XX': {$ref: '#/components/responses/OAuthError'}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /oauth/logout:
+    post:
+      operationId: LogoutAuthenticatedUser
+      summary: Логаут пользователя
+      security: [TalentOAuth: []]
+      tags: [user-authenticated]
+      responses:
+        '204':
+          description: Ok
         default:
           $ref: '#/components/responses/Error'
 
@@ -1851,6 +2658,11 @@ paths:
       description: |-
         > Запрос необходимо выполнять от ментора или владельца организации,
         > указываемой в свойстве `organization_id` тела запроса.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является администратором организации |
+        | <nobr>`409`</nobr> | Тематика уже добавлена в организацию |
       security: [TalentOAuth: [events]]
       tags: [organization-subjects]
       requestBody:
@@ -1868,16 +2680,15 @@ paths:
                 $ref: '#/components/schemas/OrganizationSubject'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является администратором организации |
-            | <nobr>`409`</nobr> | Тематика уже добавлена в организацию |
 
   /organizations:
     get:
       operationId: ListOrganizations
       summary: Список организаций
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`422`</nobr> | Параметр id_offset недопустим с указанным значением order_by |
       tags: [organizations]
       parameters:
         - $ref: '#/components/parameters/organization_ids'
@@ -1899,10 +2710,129 @@ paths:
           $ref: '#/components/responses/ListOrganizations'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`422`</nobr> | Параметр id_offset недопустим с указанным значением order_by |
+
+  /organizations/{organization_id}:
+    parameters:
+      - $ref: '#/components/parameters/organization_id'
+    get:
+      operationId: ReadOrganization
+      summary: Чтение организации
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Организация не найдена |
+      tags: [organizations]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OrganizationMeta'}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /organizations/{organization_id}/brands:
+    parameters:
+      - $ref: '#/components/parameters/organization_id'
+    get:
+      operationId: ListOrganizationBrands
+      summary: Бренды организации
+      description: Список брендов, как управляемых организацией, так и в которые она вступила.
+      security: [TalentOAuth: [events:read]]
+      tags: [brands-organization]
+      parameters:
+        - $ref: '#/components/parameters/brands_title'
+        - $ref: '#/components/parameters/brands_order_by'
+        - name: owned
+          in: query
+          description: Включить в результаты только управляемые или в которые организация вступила.
+          schema: {type: boolean}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Brand'}}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /organizations/{organization_id}/brands/{brand_id}:
+    parameters:
+      - $ref: '#/components/parameters/organization_id'
+      - $ref: '#/components/parameters/brand_id'
+    patch:
+      operationId: UpdateOrganizationBrand
+      summary: Обновление бренда
+      security: [TalentOAuth: [events]]
+      tags: [brands-organization]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/OrganizationBrandUpdate'}
+      responses:
+        '200':
+          $ref: '#/components/responses/Brand'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /organizations/{organization_id}/brands/{brand_id}/enter:
+    parameters:
+      - $ref: '#/components/parameters/organization_id'
+      - $ref: '#/components/parameters/brand_id'
+    post:
+      operationId: EnterOrganizationBrand
+      summary: Вступление организации в публичный бренд
+      security: [TalentOAuth: [events]]
+      tags: [brands-organization]
+      responses:
+        '204':
+          description: Организация успешно вступила в бренд
+        default:
+          $ref: '#/components/responses/Error'
+
+  /organizations/{organization_id}/brands/{brand_id}/invite:
+    parameters:
+      - $ref: '#/components/parameters/organization_id'
+      - $ref: '#/components/parameters/brand_id'
+      - {name: code, in: query, required: true, schema: {type: string, minLength: 1, maxLength: 15}}
+    post:
+      operationId: InviteOrganizationBrand
+      summary: Вступление организации в бренд по приглашению
+      security: [TalentOAuth: [events]]
+      tags: [brands-organization]
+      responses:
+        '204':
+          description: Организация успешно вступила в бренд
+        default:
+          $ref: '#/components/responses/Error'
+
+  /organizations/{organization_id}/brands/{brand_id}/invite/code:
+    parameters:
+      - $ref: '#/components/parameters/organization_id'
+      - $ref: '#/components/parameters/brand_id'
+    get:
+      operationId: ReadOrganizationBrandCode
+      summary: Чтение кода приглашения
+      security: [TalentOAuth: [events:read]]
+      tags: [brands-organization]
+      responses:
+        '200':
+          description: Код вступления в бренд
+          content: {application/json: {schema: {type: string}}}
+        default:
+          $ref: '#/components/responses/Error'
+    patch:
+      operationId: RenewOrganizationBrandCode
+      summary: Генерация нового кода приглашения
+      security: [TalentOAuth: [events]]
+      tags: [brands-organization]
+      responses:
+        '200':
+          description: Обновленный код вступления в бренд
+          content: {application/json: {schema: {type: string}}}
+        default:
+          $ref: '#/components/responses/Error'
 
   /organizations/{organization_id}/is-admin:
     post:
@@ -1942,7 +2872,12 @@ paths:
     get:
       operationId: ReadPerson
       summary: Чтение персоны
-      description: Чтение персоны, опционально ассоциированной с пользователем.
+      description: |-
+        Чтение персоны, опционально ассоциированной с пользователем.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Персона не найдена |
       tags: [persons]
       responses:
         '200':
@@ -1960,10 +2895,35 @@ paths:
                     description: TalentID пользователя, которому принадлежит персона.
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | Персона не найдена |
+
+  /routes:
+    get:
+      operationId: ListRoutes
+      summary: Список направлений
+      tags: [routes]
+      parameters:
+        - $ref: '#/components/parameters/id32_array'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Route'}}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /routes/{route_id}:
+    parameters:
+      - {name: route_id, in: path, required: true, schema: {type: integer, format: int32}}
+    get:
+      operationId: ReadRoute
+      summary: Чтение направления
+      tags: [routes]
+      responses:
+        '200':
+          $ref: '#/components/responses/Route'
+        default:
+          $ref: '#/components/responses/Error'
 
   /social-auths/{talent_id}:
     parameters:
@@ -1971,6 +2931,11 @@ paths:
     get:
       operationId: ListSocialAuths
       summary: Список авторизаций пользователя в соц. сетях
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Аутентифицированный пользователь не соответствует параметру talent_id |
+        | <nobr>`403`</nobr> | У клиента отсутствуют привилегии для совершения запроса |
       security:
         - TalentOAuth: [user:read]
         - ClientCredentials: []
@@ -1994,11 +2959,6 @@ paths:
               schema: {type: array, items: {$ref: '#/components/schemas/SocialAuth'}}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Аутентифицированный пользователь не соответствует параметру talent_id |
-            | <nobr>`403`</nobr> | У клиента отсутствуют привилегии для совершения запроса |
 
   /subjects:
     get:
@@ -2023,11 +2983,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/id_offset_32'
         - $ref: '#/components/parameters/limit'
-        - name: id
-          in: query
-          explode: false
-          description: Фильтрация по массиву идентификаторов команд.
-          schema: {type: array, minItems: 1, maxItems: 100, items: {type: integer, format: int32}}
+        - $ref: '#/components/parameters/id32_array_limited'
         - name: order_by
           in: query
           description: Критерий сортировки результатов.
@@ -2051,6 +3007,10 @@ paths:
         Чтение публичных свойств команды.
 
         Опциональный массив `persons` включает в себя только подтвержденных участников.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`404`</nobr> | Команда не найдена |
       security: [TalentOAuth: [], {}]
       tags: [teams]
       parameters:
@@ -2064,10 +3024,6 @@ paths:
               schema: {$ref: '#/components/schemas/TeamPublicWithPersons'}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`404`</nobr> | Команда не найдена |
 
   /teams/contact-validate:
     post:
@@ -2085,6 +3041,66 @@ paths:
           x-summary: Ссылка прошла валидацию
         '422':
           description: Ссылка не прошла валидацию
+        default:
+          $ref: '#/components/responses/Error'
+
+  /users:
+    get:
+      operationId: ListUsers
+      summary: Список пользователей
+      security: [TalentOAuth: []]
+      tags: [users]
+      parameters:
+        - name: id
+          in: query
+          explode: false
+          required: true
+          description: Идентификаторы пользователей.
+          schema: {type: array, minItems: 1, maxItems: 100, items: {type: integer, format: int32}}
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/UserPublicInfo'}}
+        default:
+          $ref: '#/components/responses/Error'
+
+  /users/me:
+    get:
+      operationId: ReadAuthenticatedUser
+      summary: Чтение персональных данных
+      security: [TalentOAuth: []]
+      tags: [user-authenticated]
+      parameters:
+        - name: extend
+          in: query
+          description: Вернуть в ответе полный набор свойств.
+          schema: {type: boolean, default: false}
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/UserInfo'
+                  - $ref: '#/components/schemas/User'
+        default:
+          $ref: '#/components/responses/Error'
+
+  /users/me/is-valid:
+    get:
+      operationId: UserIsValid
+      summary: Заполнены ли основные данные пользователя
+      security: [TalentOAuth: []]
+      tags: [user-authenticated]
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema: {type: boolean}
         default:
           $ref: '#/components/responses/Error'
 
@@ -2109,12 +3125,12 @@ paths:
           in: query
           description: Статусы подтверждения капитаном.
           explode: false
-          schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonAccepted'}}
+          schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonAcceptedFilter'}}
         - name: user_accepted
           in: query
           description: Статусы подтверждения участником.
           explode: false
-          schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonAccepted'}}
+          schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonAcceptedFilter'}}
         - name: order_by
           in: query
           description: Критерий сортировки результатов.
@@ -2140,6 +3156,19 @@ paths:
       description: |-
         Создание команды от аутентифицированного пользователя.
         Пользователь становится и ее капитаном и ее первым участником.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Мероприятие завершено |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`409`</nobr> | У пользователя уже имеется команда на мероприятии |
+        | <nobr>`409`</nobr> | Команда с таким названием уже имеется на мероприятии |
+        | <nobr>`422`</nobr> | Невалидный идентификатор мероприятия |
+        | <nobr>`422`</nobr> | Невалидная контактная ссылка |
+        | <nobr>`422`</nobr> | Невалидное название команды |
+        | <nobr>`422`</nobr> | Мероприятие не допускает командного участия |
+        | <nobr>`422`</nobr> | Мероприятие не допускает управления параметром `assignment_participation` |
+        | <nobr>`422`</nobr> | Название команды уже занято на мероприятии |
       security: [TalentOAuth: [teams]]
       tags: [teams-user]
       requestBody:
@@ -2153,19 +3182,6 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Мероприятие завершено |
-            | <nobr>`404`</nobr> | Команда не найдена |
-            | <nobr>`409`</nobr> | У пользователя уже имеется команда на мероприятии |
-            | <nobr>`409`</nobr> | Команда с таким названием уже имеется на мероприятии |
-            | <nobr>`422`</nobr> | Невалидный идентификатор мероприятия |
-            | <nobr>`422`</nobr> | Невалидная контактная ссылка |
-            | <nobr>`422`</nobr> | Невалидное название команды |
-            | <nobr>`422`</nobr> | Мероприятие не допускает командного участия |
-            | <nobr>`422`</nobr> | Мероприятие не допускает управления параметром `assignment_participation` |
-            | <nobr>`422`</nobr> | Название команды уже занято на мероприятии |
 
   /users/me/teams/{team_id}:
     parameters:
@@ -2177,6 +3193,11 @@ paths:
         Чтение команды ее участником или капитаном.
 
         Опциональный массив `persons` включает в себя только подтвержденных участников.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является ни участником, ни капитаном команды |
+        | <nobr>`404`</nobr> | Команда не найдена |
       security: [TalentOAuth: [teams:read]]
       tags: [teams-user]
       parameters:
@@ -2187,15 +3208,19 @@ paths:
           $ref: '#/components/responses/TeamPrivateWithPersons'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является ни участником, ни капитаном команды |
-            | <nobr>`404`</nobr> | Команда не найдена |
     patch:
       operationId: UpdateUserTeam
       summary: Обновление команды
-      description: Обновление свойств команды ее капитаном.
+      description: |-
+        Обновление свойств команды ее капитаном.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
+        | <nobr>`403`</nobr> | Мероприятие завершено |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`409`</nobr> | У пользователя уже имеется команда на мероприятии |
+        | <nobr>`409`</nobr> | Команда с таким названием уже имеется на мероприятии |
       security: [TalentOAuth: [teams]]
       tags: [teams-user]
       requestBody:
@@ -2209,14 +3234,6 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
-            | <nobr>`403`</nobr> | Мероприятие завершено |
-            | <nobr>`404`</nobr> | Команда не найдена |
-            | <nobr>`409`</nobr> | У пользователя уже имеется команда на мероприятии |
-            | <nobr>`409`</nobr> | Команда с таким названием уже имеется на мероприятии |
     delete:
       operationId: DeleteUserTeam
       summary: Удаление команды
@@ -2224,6 +3241,13 @@ paths:
         Удаление команды ее капитаном.
 
         К удалению доступны только команды не содержащие других, помимо капитана, участников.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
+        | <nobr>`403`</nobr> | Мероприятие завершено |
+        | <nobr>`403`</nobr> | В команде имеются участники |
+        | <nobr>`404`</nobr> | Команда не найдена |
       security: [TalentOAuth: [teams]]
       tags: [teams-user]
       responses:
@@ -2231,13 +3255,6 @@ paths:
           description: Команда удалена
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
-            | <nobr>`403`</nobr> | Мероприятие завершено |
-            | <nobr>`403`</nobr> | В команде имеются участники |
-            | <nobr>`404`</nobr> | Команда не найдена |
 
   /users/me/teams/{team_id}/is-owner:
     parameters:
@@ -2245,7 +3262,13 @@ paths:
     post:
       operationId: IsTeamOwner
       summary: Статус капитана в команде
-      description: Является ли пользователь капитаном указанной команды.
+      description: |-
+        Является ли пользователь капитаном указанной команды.
+
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
+        | <nobr>`404`</nobr> | Команда не найдена |
       security: [TalentOAuth: [teams:read]]
       tags: [teams-user]
       responses:
@@ -2253,11 +3276,6 @@ paths:
           description: Пользователь является капитаном команды
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
-            | <nobr>`404`</nobr> | Команда не найдена |
 
   /users/me/teams/{team_id}/persons:
     parameters:
@@ -2272,6 +3290,11 @@ paths:
           - приглашения в команду от капитана
           - запросы на вступление от участников
           - отклоненные (какой-либо из сторон) участия
+
+        | Код   | Описание |
+        | ----- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является ни капитаном ни участником команды |
+        | <nobr>`404`</nobr> | Команда не найдена |
       security: [TalentOAuth: [teams]]
       tags: [teams-user]
       parameters:
@@ -2281,12 +3304,12 @@ paths:
           in: query
           description: Статусы подтверждения капитаном.
           explode: false
-          schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonAccepted'}}
+          schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonAcceptedFilter'}}
         - name: user_accepted
           in: query
           description: Статусы подтверждения участником.
           explode: false
-          schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonAccepted'}}
+          schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonAcceptedFilter'}}
         - name: order_by
           in: query
           description: Критерий сортировки результатов.
@@ -2299,11 +3322,6 @@ paths:
               schema: {type: array, items: {$ref: '#/components/schemas/TeamPersonWithUser'}}
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код   | Описание |
-            | ----- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является ни капитаном ни участником команды |
-            | <nobr>`404`</nobr> | Команда не найдена |
     post:
       operationId: CreateUserTeamPerson
       summary: Добавление участника в команду
@@ -2318,6 +3336,19 @@ paths:
 
           - на запрос от капитана, может вернуться участник, отклонивший свое участие
           - на запрос от самого участника, может вернуться уже имеющаяся заявка на участие, отклоненная капитаном.
+
+        | Код   | Описание |
+        | ----- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
+        | <nobr>`403`</nobr> | Мероприятие команды завершено |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`409`</nobr> | У добавляемого пользователя уже имеется команда на мероприятии |
+        | <nobr>`422`</nobr> | Указан невалидный ID пользователя |
+        | <nobr>`422`</nobr> | Указан неправильный инвайт-код |
+        | <nobr>`422`</nobr> | У добавляемого пользователя отсутствует заявка на мероприятие команды |
+        | <nobr>`422`</nobr> | Достижение допустимого количества участников команды |
+        | <nobr>`422`</nobr> | Достижение допустимого количества приглашений в команду |
+        | <nobr>`422`</nobr> | Достижение допустимого количества запросов в команды для пользователя |
       security: [TalentOAuth: [teams]]
       tags: [teams-user]
       requestBody:
@@ -2337,19 +3368,6 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код   | Описание |
-            | ----- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
-            | <nobr>`403`</nobr> | Мероприятие команды завершено |
-            | <nobr>`404`</nobr> | Команда не найдена |
-            | <nobr>`409`</nobr> | У добавляемого пользователя уже имеется команда на мероприятии |
-            | <nobr>`422`</nobr> | Указан невалидный ID пользователя |
-            | <nobr>`422`</nobr> | Указан неправильный инвайт-код |
-            | <nobr>`422`</nobr> | У добавляемого пользователя отсутствует заявка на мероприятие команды |
-            | <nobr>`422`</nobr> | Достижение допустимого количества участников команды |
-            | <nobr>`422`</nobr> | Достижение допустимого количества приглашений в команду |
-            | <nobr>`422`</nobr> | Достижение допустимого количества запросов в команды для пользователя |
 
   /users/me/teams/{team_id}/persons/me:
     parameters:
@@ -2357,7 +3375,19 @@ paths:
     patch:
       operationId: UpdateUserTeamPerson
       summary: Обновление своего участия в команде
-      description: Изменение статуса участия в команде от ее участника.
+      description: |-
+        Изменение статуса участия в команде от ее участника.
+
+        | Код   | Описание |
+        | ----- | -------- |
+        | <nobr>`403`</nobr> | Мероприятие команды завершено |
+        | <nobr>`403`</nobr> | Отклонение участия пользователя являющегося капитаном команды |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`404`</nobr> | Пользователь не является участником команды |
+        | <nobr>`409`</nobr> | У пользователя уже имеется команда на мероприятии |
+        | <nobr>`422`</nobr> | У пользователя отсутствует заявка на мероприятие команды |
+        | <nobr>`422`</nobr> | Достижение допустимого количества участников команды |
+        | <nobr>`422`</nobr> | Достижение допустимого количества запросов в команды для пользователя |
       security: [TalentOAuth: [teams]]
       tags: [teams-user]
       requestBody:
@@ -2372,17 +3402,6 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код   | Описание |
-            | ----- | -------- |
-            | <nobr>`403`</nobr> | Мероприятие команды завершено |
-            | <nobr>`403`</nobr> | Отклонение участия пользователя являющегося капитаном команды |
-            | <nobr>`404`</nobr> | Команда не найдена |
-            | <nobr>`404`</nobr> | Пользователь не является участником команды |
-            | <nobr>`409`</nobr> | У пользователя уже имеется команда на мероприятии |
-            | <nobr>`422`</nobr> | У пользователя отсутствует заявка на мероприятие команды |
-            | <nobr>`422`</nobr> | Достижение допустимого количества участников команды |
-            | <nobr>`422`</nobr> | Достижение допустимого количества запросов в команды для пользователя |
 
   /users/me/teams/{team_id}/persons/{team_person_id}:
     parameters:
@@ -2391,7 +3410,20 @@ paths:
     patch:
       operationId: UpdateOwnerTeamPerson
       summary: Обновление участника команды
-      description: Изменение статуса участника команды ее капитаном.
+      description: |-
+        Изменение статуса участника команды ее капитаном.
+
+        | Код   | Описание |
+        | ----- | -------- |
+        | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
+        | <nobr>`403`</nobr> | Мероприятие команды завершено |
+        | <nobr>`403`</nobr> | Отклонение участия пользователя являющегося капитаном команды |
+        | <nobr>`404`</nobr> | Команда не найдена |
+        | <nobr>`404`</nobr> | Не найден участник команды |
+        | <nobr>`409`</nobr> | У пользователя уже имеется команда на мероприятии |
+        | <nobr>`422`</nobr> | У пользователя отсутствует заявка на мероприятие команды |
+        | <nobr>`422`</nobr> | Достижение допустимого количества участников команды |
+        | <nobr>`422`</nobr> | Достижение допустимого количества приглашений в команду |
       security: [TalentOAuth: [teams]]
       tags: [teams-user]
       requestBody:
@@ -2406,18 +3438,26 @@ paths:
           $ref: '#/components/responses/ValidationErrors'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код   | Описание |
-            | ----- | -------- |
-            | <nobr>`403`</nobr> | Пользователь не является капитаном команды |
-            | <nobr>`403`</nobr> | Мероприятие команды завершено |
-            | <nobr>`403`</nobr> | Отклонение участия пользователя являющегося капитаном команды |
-            | <nobr>`404`</nobr> | Команда не найдена |
-            | <nobr>`404`</nobr> | Не найден участник команды |
-            | <nobr>`409`</nobr> | У пользователя уже имеется команда на мероприятии |
-            | <nobr>`422`</nobr> | У пользователя отсутствует заявка на мероприятие команды |
-            | <nobr>`422`</nobr> | Достижение допустимого количества участников команды |
-            | <nobr>`422`</nobr> | Достижение допустимого количества приглашений в команду |
+
+  /users/me/password-expires-in:
+    get:
+      operationId: UserPasswordExpiresIn
+      summary: Количество дней до смены пароля
+      description: |-
+        Количество оставшихся дней до рекомендуемой даты смены пароля.
+
+        Если пользователь еще ни разу не устанавливал пароль,
+        то ответ включает заголовок `X-Password-Unset: true`
+      security: [TalentOAuth: []]
+      tags: [user-authenticated]
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema: {type: integer}
+        default:
+          $ref: '#/components/responses/Error'
 
   /users/{talent_id}/consents:
     parameters:
@@ -2425,6 +3465,10 @@ paths:
     get:
       operationId: ListUserConsents
       summary: Список согласий пользователя
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Аутентифицированный пользователь не соответствует параметру talent_id |
       security: [TalentOAuth: [user:read]]
       tags: [user-consents]
       responses:
@@ -2432,10 +3476,6 @@ paths:
           $ref: '#/components/responses/ListUserConsents'
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Аутентифицированный пользователь не соответствует параметру talent_id |
 
   /users/{talent_id}/consents/{kind}:
     parameters:
@@ -2444,6 +3484,10 @@ paths:
     head:
       operationId: CheckUserConsent
       summary: Проверка наличия согласия пользователя
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Аутентифицированный пользователь не соответствует параметру talent_id |
       security: [TalentOAuth: [user:read]]
       tags: [user-consents]
       responses:
@@ -2453,13 +3497,13 @@ paths:
           description: Согласие отсутствует
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Аутентифицированный пользователь не соответствует параметру talent_id |
     post:
       operationId: SubmitUserConsent
       summary: Фиксация согласия пользователя
+      description: |-
+        | Код | Описание |
+        | --- | -------- |
+        | <nobr>`403`</nobr> | Аутентифицированный пользователь не соответствует параметру talent_id |
       security: [TalentOAuth: [user]]
       tags: [user-consents]
       responses:
@@ -2469,10 +3513,6 @@ paths:
           description: Согласие уже было дано ранее
         default:
           $ref: '#/components/responses/Error'
-          description: |-
-            | Код | Описание |
-            | --- | -------- |
-            | <nobr>`403`</nobr> | Аутентифицированный пользователь не соответствует параметру talent_id |
 
 components:
   schemas:
@@ -2750,9 +3790,7 @@ components:
         alt_title:
           <<: *eventAltTitle
           maxLength: 180
-        url:
-          <<: *eventURL
-          format: uri
+        url: *eventURL
         type_id: *eventTypeID
         description:
           <<: *eventDescription
@@ -2781,6 +3819,7 @@ components:
       properties:
         achievement_roles: {type: array, items: {type: integer, format: int32}}
         brands: {type: array, items: {type: integer, format: int32}}
+        routes: {type: array, items: {type: integer, format: int32}}
 
     eventUpdate:
       type: object
@@ -3128,26 +4167,6 @@ components:
         - vocational
         - secondary
 
-    EventAchievementRole:
-      type: object
-      required:
-        - id
-        - name
-      properties:
-        id: {type: integer, format: int32}
-        name: {type: string}
-
-    EventBrand:
-      type: object
-      required:
-        - id
-        - event_id
-        - brand_id
-      properties:
-        id: {type: integer, format: int32}
-        event_id: *eventID
-        brand_id: {type: integer, format: int32}
-
     EventDeferredNotification:
       title: Отложенное уведомление для участников мероприятия
       type: object
@@ -3321,13 +4340,41 @@ components:
         vk_uid: {type: string}
         yandex_uid: {type: string}
 
-    EventRoute:
+    EventRequestMeta:
       type: object
-      required: [id, event_id, route_id]
+      required:
+        - id
+        - created_at
+        - updated_at
+        - event_id
+        - team_id
+        - user_id
+        - status
+        - removed
       properties:
         id: {type: integer, format: int32}
-        event_id: *eventID
-        route_id: {type: integer, format: int32}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+        event_id: {type: integer, format: int32}
+        team_id: {type: integer, format: int32, nullable: true}
+        user_id: {type: integer, format: int32, nullable: true}
+        status: {type: integer, format: int32}
+        removed: {type: boolean}
+
+    EventRequestStatus:
+      type: integer
+      format: int32
+      enum:
+        - -2
+        - -1
+        - 0
+        - 1
+      description: Статус заявки на мероприятие
+      x-enumDescriptions:
+        -2: Отклонена пользователем
+        -1: Отклонена модератором
+        0: Ожидает модерации
+        1: Согласована модератором
 
     EventSignup:
       type: object
@@ -3354,8 +4401,27 @@ components:
         vk_uid: {type: string, title: ID пользователя VK}
         telegram_id: {type: integer, format: int64, title: UID Telegram}
         kaggle_username: {type: string, maxLength: 255, title: Имя пользователя Kaggle аккаунта}
-        # team_assignment_fields
         fields: {$ref: '#/components/schemas/EventSignupFields'}
+        team_assignment_fields:
+          type: object
+          maxProperties: 3
+          additionalProperties: {$ref: '#/components/schemas/TeamAssignmentField'}
+
+    TeamAssignmentField:
+      type: object
+      required: [type, value]
+      properties:
+        type: {$ref: '#/components/schemas/TeamAssignmentType'}
+        value: {type: number}
+
+    TeamAssignmentType:
+      type: string
+      enum:
+        - exact
+        - approximate
+      x-enumDescriptions:
+        exact: Участников необходимо группировать в команды по точному совпадению.
+        approximate: Участников необходимо группировать в команды по приблизительному совпадению.
 
     EventSignupFields:
       type: object
@@ -3389,6 +4455,111 @@ components:
             phone: {type: string}
             last_name: {type: string}
             first_name: {type: string}
+
+    AchievementRole:
+      type: object
+      required: [id, name]
+      properties:
+        id: {type: integer, format: int32}
+        name: {type: string}
+
+    AchievementRoleCreate:
+      allOf:
+        - $ref: '#/components/schemas/AchievementRoleUpdate'
+      type: object
+      required: [name]
+
+    AchievementRoleUpdate:
+      type: object
+      properties:
+        name: {type: string}
+
+    EventAchievementRole:
+      type: object
+      required: [event_id, role_id, involvement_status]
+      properties:
+        event_id: *eventID
+        role_id: {type: integer, format: int32, description: ID роли.}
+        involvement_status: {type: string}
+
+    Brand:
+      type: object
+      required:
+        - id
+        - owner_id
+        - public_entrance
+        - title
+        - slug
+        - logo
+        - url
+        - events_count
+        - description
+      properties:
+        id: {type: integer, format: int32}
+        owner_id: {type: integer, format: int32, nullable: true}
+        public_entrance: {type: boolean}
+        title: {type: string}
+        slug: {type: string}
+        logo: {type: string}
+        url: {type: string}
+        events_count: {type: integer, format: int32}
+        description: {type: string}
+
+    AdminBrandCreate:
+      allOf:
+        - $ref: '#/components/schemas/AdminBrandUpdate'
+      type: object
+      required: [title]
+
+    AdminBrandUpdate:
+      allOf:
+        - $ref: '#/components/schemas/OrganizationBrandUpdate'
+        - type: object
+          properties:
+            owner_id: {type: integer, format: int32, nullable: true}
+
+    OrganizationBrandUpdate:
+      type: object
+      properties:
+        public_entrance: {type: boolean}
+        title: {type: string, minLength: 1}
+        slug: {type: string}
+        logo: {type: string}
+        url: {type: string}
+        description: {type: string}
+
+    EventBrand:
+      type: object
+      required: [event_id, brand_id]
+      properties:
+        event_id: *eventID
+        brand_id: {type: integer, format: int32}
+
+    Route:
+      x-ogen-name: TalentRoute
+      type: object
+      required: [id, title]
+      properties:
+        id: {type: integer, format: int32}
+        title: {type: string}
+
+    RouteCreate:
+      allOf:
+        - $ref: '#/components/schemas/RouteUpdate'
+      type: object
+      required: [title]
+
+    RouteUpdate:
+      type: object
+      properties:
+        title: {type: string, minLength: 1}
+
+    EventRoute:
+      type: object
+      required: [event_id, route_id]
+      properties:
+        event_id: *eventID
+        route_id: {type: integer, format: int32}
 
     DiplomaTemplate:
       type: string
@@ -3751,6 +4922,27 @@ components:
           properties:
             persons: {type: array, items: {$ref: '#/components/schemas/TeamPersonWithUser'}}
 
+    TeamPublicWithPersonsCount:
+      title: Команда с количеством подтвержденных участников
+      allOf:
+        - {$ref: '#/components/schemas/TeamPublic'}
+        - type: object
+          required: [persons_count]
+          properties:
+            persons_count: {type: integer, format: int64}
+
+    TeamPublicWithPersonCounters:
+      title: Команда с счетчиками персон
+      allOf:
+        - {$ref: '#/components/schemas/TeamPublic'}
+        - type: object
+          required: [persons_count, invites_count, requests_count, team_persons_count]
+          properties:
+            persons_count: {type: integer, format: int64}
+            invites_count: {type: integer, format: int64}
+            requests_count: {type: integer, format: int64}
+            team_persons_count: {type: integer, format: int64}
+
     TeamPrivate:
       allOf:
         - $ref: '#/components/schemas/TeamPublic'
@@ -3793,9 +4985,7 @@ components:
       allOf:
         - $ref: '#/components/schemas/OrganizationTeamUpdate'
       type: object
-      required: [event_id, owner_id, title]
-      properties:
-        event_id: *teamEventID
+      required: [owner_id, title]
 
     OrganizationTeamUpdate:
       type: object
@@ -3856,6 +5046,18 @@ components:
         a: Подтверждено.
         r: Отклонено.
 
+    TeamPersonAcceptedFilter:
+      title: Статус подтверждения участия в команде
+      type: string
+      enum:
+        - "-"
+        - a
+        - r
+      x-enumDescriptions:
+        "-": Значение не указано.
+        a: Подтверждено.
+        r: Отклонено.
+
     TeamPersonAcceptValue:
       title: Подтверждение или отклонение участия в команде
       type: string
@@ -3898,12 +5100,6 @@ components:
                 middle_name: {type: string}
                 public_page: {type: boolean}
 
-    OrganizationTeamPersonUpdate:
-      type: object
-      properties:
-        owner_accepted: {$ref: '#/components/schemas/TeamPersonAcceptValue'}
-        user_accepted: {$ref: '#/components/schemas/TeamPersonAcceptApprove'}
-
     OwnerTeamPersonCreate:
       title: Добавление участника от капитана
       type: object
@@ -3913,7 +5109,8 @@ components:
     UserTeamPersonCreate:
       title: Запрос на добавление в участники
       type: object
-      properties: {invite_code: {type: string, minLength: 10, maxLength: 10}}
+      required: [invite_code]
+      properties: {invite_code: {type: string, minLength: 10, maxLength: 10, nullable: true}}
 
     OwnerTeamPersonUpdate:
       title: Изменение капитаном команды
@@ -3927,11 +5124,89 @@ components:
       required: [user_accepted]
       properties: {user_accepted: {$ref: '#/components/schemas/TeamPersonAcceptValue'}}
 
-    UUIDs:
-      type: array
-      items:
-        type: string
-        format: uuid
+    User:
+      type: object
+      required:
+        - id
+        - is_valid
+        - is_superuser
+        - email
+        - phone
+        - phone_confirmed
+        - last_name
+        - first_name
+        - sex
+        - adult_confirmed
+        - adult_confirm_comment
+        - last_login
+        - date_joined
+        - geo_data_id
+        - current_education_id
+        - grade
+        - first_grade_year
+        - public_page_enabled
+        - status_text
+        - about
+      properties:
+        id: &userID {type: integer, format: int32, description: TalentID}
+        is_valid: {type: boolean, description: Заполнены ли все необходимые для полной регистрации поля}
+        is_superuser: &userIsSuperuser {type: boolean, description: Статус администратора в старой системе прав}
+        email: &userEmail {type: string, description: Email}
+        snils: {type: string, description: СНИЛС}
+        phone: &userPhone {type: string, description: Номер телефона}
+        phone_confirmed: &userPhoneConfirmed {type: boolean, description: Подтвержден ли номер телефона}
+        last_name: &userLastName {type: string, description: Фамилия}
+        first_name: &userFirstName {type: string, description: Имя}
+        middle_name: &userMiddleName {type: string, description: Отчество}
+        no_middle_name: &userNoMiddleName {type: boolean, description: Отсутствие отчества}
+        avatar: &userAvatar {type: string, nullable: true, description: URL аватара}
+        sex: {$ref: '#/components/schemas/UserSexRead'}
+        birthday: {type: string, format: date, nullable: true, description: Дата рождения}
+        adult_confirmed: {type: string, enum: ["", u, a], description: Статус подтверждения родителей}
+        is_adult_confirm_intruder: {type: boolean, description: Является нарушителем наличия согласия от родителей}
+        last_login: {type: string, format: date-time, description: Последний вход}
+        date_joined: {type: string, format: date-time, description: Дата регистрации}
+        geo_data_id: *geoDataRefID
+        current_education_id: {type: integer, format: int32, nullable: true, description: Идентификатор текущего образования}
+        grade: {type: integer, format: int16, nullable: true, description: Текущий класс/курс}
+        first_grade_year: {type: integer, format: int32, nullable: true, description: Год начала учебы в первом классе}
+        public_page_enabled: {type: boolean, description: Доступность публичной страницы}
+        status_text: {type: string, description: Статус для публичной страницы}
+        about: {type: string, description: Описание для публичной страницы}
+
+    UserInfo:
+      type: object
+      required:
+        - id
+        - is_superuser
+        - email
+        - phone
+        - phone_confirmed
+        - last_name
+        - first_name
+      properties:
+        id: *userID
+        is_superuser: *userIsSuperuser
+        email: *userEmail
+        phone: *userPhone
+        phone_confirmed: *userPhoneConfirmed
+        last_name: *userLastName
+        first_name: *userFirstName
+        middle_name: *userMiddleName
+        no_middle_name: *userNoMiddleName
+        avatar: *userAvatar
+
+    UserPublicInfo:
+      type: object
+      required: [id, last_name, first_name, public_page]
+      properties:
+        id: {type: integer, format: int32}
+        avatar: {type: string, nullable: true}
+        last_name: {type: string}
+        first_name: {type: string}
+        middle_name: {type: string}
+        public_page: {type: boolean}
+
     UserConsentKind:
       type: string
       enum:
@@ -3942,6 +5217,18 @@ components:
       type: string
       title: Пол
       enum: [m, w]
+
+    UserSexRead:
+      type: string
+      title: Пол
+      enum: [m, w]
+      nullable: true
+
+    UUIDs:
+      type: array
+      items:
+        type: string
+        format: uuid
 
   requestBodies:
     EventLimit:
@@ -3978,6 +5265,16 @@ components:
       content:
         application/json:
           schema: {$ref: '#/components/schemas/EventSignup'}
+
+    ID32Array:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: array
+            items: {type: integer, format: int32, minimum: 1}
+            minItems: 1
+            maxItems: 50
 
     MutationLockCreate:
       required: true
@@ -4044,8 +5341,26 @@ components:
               refresh_token: {type: string}
               scope: {type: string}
 
-    IssueTokenError:
-      description: Ошибка получения токена
+    OAuthToken:
+      description: Информация о токене
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [active, scope, exp, iat]
+            properties:
+              active: {type: boolean, description: Статус активности токена}
+              scope: {type: string, description: Авторизованный скоуп}
+              exp: {type: integer, format: int64, description: POSIX-время устаревания токена}
+              iat: {type: integer, format: int64, description: POSIX-время выпуска токена}
+              sub: {type: integer, format: int32, description: TalentID пользователя}
+
+    OAuthError:
+      description: |-
+        Ошибка OAuth2 запроса:
+
+          - [В запросе авторизации по гранту authorization_code](https://www.rfc-editor.org/info/rfc6749/#section-4.1.2.1)
+          - [В запросе получения токена доступа](https://www.rfc-editor.org/info/rfc6749/#section-5.2)
       content:
         application/json:
           schema:
@@ -4102,13 +5417,43 @@ components:
     EventLimit:
       description: Ограничения мероприятие
       content: {application/json: {schema: {$ref: '#/components/schemas/EventLimit'}}}
-    ListEventBrands:
+
+    AchievementRole:
+      description: Роль достижения
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/AchievementRole'}
+
+    EventAchievementRoles:
       description: OK
-      headers:
-        X-Count: {$ref: '#/components/headers/X-Count'}
+      content:
+        application/json:
+          schema: {type: array, items: {$ref: '#/components/schemas/EventAchievementRole'}}
+
+    Brand:
+      description: Бренд
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Brand'}
+
+    EventBrands:
+      description: OK
       content:
         application/json:
           schema: {type: array, items: {$ref: '#/components/schemas/EventBrand'}}
+
+    Route:
+      description: OK
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Route'}
+
+    EventRoutes:
+      description: OK
+      content:
+        application/json:
+          schema: {type: array, items: {$ref: '#/components/schemas/EventRoute'}}
+
     EventDeferredNotification:
       description: Отложенное уведомление
       content:
@@ -4161,7 +5506,7 @@ components:
             items:
               $ref: '#/components/schemas/OrganizationSubject'
 
-    EventRequest:
+    EventRequestWithFields:
       description: Заявка на мероприятие
       content:
         application/json:
@@ -4240,17 +5585,48 @@ components:
       in: query
       schema: {type: integer, format: int32, default: 100, minimum: 1, maximum: 200}
       description: Максимум объектов возвращаемых в теле ответа.
+    achievement_role_id:
+      name: achievement_role_id
+      in: path
+      required: true
+      schema: {type: integer, format: int32, minimum: 1}
+      description: ID роли достижения.
     achievements_order_by:
       name: order_by
       in: query
       schema: {type: string, default: id_desc, enum: [id_asc, id_desc]}
       description: Сортировка списка достижений.
+    brand_id:
+      name: brand_id
+      in: path
+      required: true
+      schema: {type: integer, format: int32, minimum: 1}
+      description: ID бренда.
     brand_ids:
       name: brand_id
       in: query
       explode: false
       schema: {type: array, items: {type: integer, format: int32, minimum: 1}}
       description: Фильтр по массиву идентификаторов брендов.
+    brands_order_by:
+      name: order_by
+      in: query
+      description: Критерий сортировки брендов.
+      schema:
+        type: string
+        default: id_desc
+        enum:
+          - id_asc
+          - id_desc
+          - title_asc
+          - title_desc
+          - events_count_asc
+          - events_count_desc
+    brands_title:
+      name: title
+      in: query
+      description: Поиск брендов по названию.
+      schema: {type: string, minLength: 2, maxLength: 20}
     competency_ids:
       name: competency_id
       in: query
@@ -4263,6 +5639,11 @@ components:
       required: true
       schema: {type: integer, format: int32, minimum: 1}
       description: ID мероприятия
+    event_id_query:
+      name: event_id
+      in: query
+      description: Фильтр по идентификатору мероприятия.
+      schema: {type: integer, format: int32, minimum: 1}
     event_ids:
       name: event_id
       in: query
@@ -4389,10 +5770,36 @@ components:
       in: path
       required: true
       schema: {$ref: '#/components/schemas/UserConsentKind'}
+    user_id:
+      name: user_id
+      in: query
+      description: Фильтр по идентификатору пользователя.
+      schema: {type: integer, format: int32, minimum: 1}
+    id32_array:
+      name: id
+      in: query
+      explode: false
+      description: Фильтрация по массиву идентификаторов.
+      schema: {type: array, items: {type: integer, format: int32}}
+    id32_array_limited:
+      name: id
+      in: query
+      explode: false
+      description: Фильтрация по массиву идентификаторов.
+      schema: {type: array, minItems: 1, maxItems: 100, items: {type: integer, format: int32}}
+    x_count:
+      name: x_count
+      in: query
+      description: Включить в ответ заголовок X-Count
+      schema: {type: boolean}
 
   headers:
     X-Count:
       required: true
+      description: Общее количество объектов, входящих в выборку без учета пагинации.
+      schema: {type: integer, format: int64}
+
+    X-Count-Opt:
       description: Общее количество объектов, входящих в выборку без учета пагинации.
       schema: {type: integer, format: int64}
 
@@ -4415,23 +5822,20 @@ components:
 
 tags:
   - name: auth
-    x-displayName: Аутентификация
+    x-displayName: Аутентификация и авторизация
     description: |-
-      ## TalentOAuth
+      Аутентификация выполняется токеном провайдера TalentOAuth.
+      Токен передается в заголовке `Authorization: Bearer`.
 
-      Аутентификация токеном TalentOAuth пользователем Таланта.
-      Передается в заголовке `Authorization: Bearer` в формате JWT.
-
-      При использовании этой аутентификации,
-      авторизация сервисом выполняется в отношении пользователя,
-      авторизовавшего переданный токен.
+      Если грант, с которым получен токен, не `client_credentials`,
+      то авторизация сервисом выполняется в отношении пользователя,
+      авторизовавшего токен клиенту.
 
       Для получения токена нужно воспользоваться [API OAuth2 провайдера](#tag/oauth).
 
-      ## ClientCredentials
-
-      Аутентификация учетными данными OAuth2 клиента TalentOAuth.
-      В качестве `username` используется `client_id`, а в `password` - `client_secret`.
+      Для некоторых операций объявлена поддержка аутентификации учетными данными клиента.
+      В схеме API это отражено как схема безопасности `ClientCredentials`.
+      Учетные данные принимаются в формате Basic Auth, где в качестве `username` используется `client_id`, а в `password` - `client_secret`.
 
   - name: errors
     x-displayName: Ответы 4xx и 5xx
@@ -4442,8 +5846,7 @@ tags:
 
       В схеме операций - это ответ `default`.
 
-      Возможные причины возврата 4xx ответа перечислены в таблице,
-      находящейся в описании к стандартному ответу `default` операции.
+      Возможные причины возврата 4xx ответа перечислены в таблице в описании операции.
 
   - name: events-deferred-notification
     x-displayName: Отложенные уведомления
@@ -4463,14 +5866,56 @@ tags:
 
   - name: events-organization
     x-displayName: Организация мероприятий
-    description: Операции управления мероприятиями от администратора их организатора.
+    description: |-
+      Операции управления мероприятиями от администратора их организатора.
+
+      Операции для связанных с мероприятием сущеностей, доступные от администратора организации.
+        - [Чтение ролей достижений](#tag/achievement-roles)
+        - [Управление ролями достижений мероприятии](#tag/achievement-roles-organization)
+        - [Чтение брендов](#tag/brands)
+        - [Управление брендами мероприятия](#tag/brands-organization)
+        - [Чтение направлений](#tag/routes)
+        - [Управление направлениями мероприятия](#tag/routes-organization)
 
   - name: events-signup
     x-displayName: Участие в мероприятиях
     description: Операции регистрации на мероприятия и последующего редактирования созданных пользователем заявок.
 
-  - name: events-routes
-    x-displayName: Направления мероприятий
+  - name: achievement-roles
+    x-displayName: Чтение ролей достижений
+    description: Публичные операции чтения ролей достижений и их связей с мероприятиями.
+
+  - name: achievement-roles-admin
+    x-displayName: Администрирование ролей достижений
+    description: Операции управления ролями достижений от администратора платформы Талант.
+
+  - name: achievement-roles-organization
+    x-displayName: Управление ролями на мероприятии
+    description: Операции управления ролями достижений на мероприятии от организатора мероприятия.
+
+  - name: brands
+    x-displayName: Чтение брендов
+    description: Публичные операции чтения брендов и их связей с мероприятиями.
+
+  - name: brands-admin
+    x-displayName: Администрирование брендов
+    description: Операции управления брендами от администратора платформы Талант.
+
+  - name: brands-organization
+    x-displayName: Управление брендами мероприятия
+    description: Операции управления брендами мероприятия от его организатора.
+
+  - name: routes
+    x-displayName: Чтение направлений
+    description: Публичные операции чтения направлений и их связей с мероприятиями.
+
+  - name: routes-admin
+    x-displayName: Администрирование брендов
+    description: Операции управления направлениями от администратора платформы Талант.
+
+  - name: routes-organization
+    x-displayName: Управление направлениями мероприятия
+    description: Операции управления направлениями мероприятия от его организатора.
 
   - name: events-diploma-settings
     x-displayName: Настройки дипломов для мероприятий
@@ -4525,10 +5970,10 @@ tags:
     x-displayName: OAuth2 провайдер
     description: |-
       Реализация авторизационного сервера OAuth2.
-      [RFC6749](https://tools.ietf.org/html/rfc6749)
-      [RFC7636](https://tools.ietf.org/html/rfc7636)
+      [OAuth2 RFC6749](https://www.rfc-editor.org/info/rfc6749/)
+      [OAuth PKCE RFC7636](https://www.rfc-editor.org/info/rfc7636/)
 
-      Мета-данные авторизационного сервера согласно [RFC8414](https://tools.ietf.org/html/rfc8414):
+      Мета-данные авторизационного сервера согласно [RFC8414](https://www.rfc-editor.org/info/rfc8414/):
 
       [https://talent.kruzhok.org/v2/.well-known/oauth-authorization-server](https://talent.kruzhok.org/v2/.well-known/oauth-authorization-server)
 
@@ -4574,6 +6019,13 @@ tags:
     x-displayName: Команды пользователя
     description: Операции для участников и капитанов команд.
 
+  - name: users
+    x-displayName: Чтение пользователей
+    description: Публичные операции чтения пользователей.
+
+  - name: user-authenticated
+    x-displayName: Аутентифицированный пользователь
+
   - name: user-signup
     x-displayName: Регистрация пользователя
 
@@ -4606,12 +6058,31 @@ x-tagGroups:
       - events-organization
       - events-admin
 
-      - events-routes
       - events-deferred-notification
       - events-diploma-settings
 
+  - name: Роли достижений
+    tags:
+      - achievement-roles
+      - achievement-roles-organization
+      - achievement-roles-admin
+
+  - name: Бренды мероприятий
+    tags:
+      - brands
+      - brands-organization
+      - brands-admin
+
+  - name: Направления мероприятий
+    tags:
+      - routes
+      - routes-organization
+      - routes-admin
+
   - name: Пользователи
     tags:
+      - users
+      - user-authenticated
       - persons
       - social-auths
       - user-signup

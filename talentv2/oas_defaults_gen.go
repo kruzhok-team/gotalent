@@ -3,6 +3,22 @@
 package talentv2
 
 // setDefaults set default value of fields.
+func (s *AdminTeamCreate) setDefaults() {
+	{
+		val := bool(true)
+		s.AssignmentParticipation.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *AdminTeamUpdate) setDefaults() {
+	{
+		val := bool(true)
+		s.AssignmentParticipation.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *CreateEventDiplomaSettingsReq) setDefaults() {
 	{
 		val := bool(false)
@@ -95,7 +111,23 @@ func (s *TeamPublic) setDefaults() {
 }
 
 // setDefaults set default value of fields.
+func (s *TeamPublicWithPersonCounters) setDefaults() {
+	{
+		val := bool(true)
+		s.AssignmentParticipation = val
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *TeamPublicWithPersons) setDefaults() {
+	{
+		val := bool(true)
+		s.AssignmentParticipation = val
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *TeamPublicWithPersonsCount) setDefaults() {
 	{
 		val := bool(true)
 		s.AssignmentParticipation = val

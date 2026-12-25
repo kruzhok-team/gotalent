@@ -52,20 +52,95 @@ var operationRolesTalentOAuth = map[string][]string{
 	AddEventDiplomaRoleOperation: []string{
 		"events",
 	},
+	AdminCountTeamsOperation: []string{
+		"admin:teams-read",
+	},
+	AdminCreateAchievementRoleOperation: []string{
+		"admin:achievementroles-write",
+	},
+	AdminCreateBrandOperation: []string{
+		"admin:brands-write",
+	},
 	AdminCreateEventOperation: []string{
+		"admin:events-write",
+	},
+	AdminCreateEventAchievementRolesOperation: []string{
+		"admin:events-write",
+	},
+	AdminCreateEventBrandsOperation: []string{
 		"admin:events-write",
 	},
 	AdminCreateEventLimitOperation: []string{
 		"admin:events-write",
 	},
+	AdminCreateEventRoutesOperation: []string{
+		"admin:events-write",
+	},
+	AdminCreateRouteOperation: []string{
+		"admin:routes-write",
+	},
+	AdminCreateTeamOperation: []string{
+		"admin:teams-write",
+	},
+	AdminCreateTeamPersonOperation: []string{
+		"admin:teams-write",
+	},
+	AdminDeleteAchievementRoleOperation: []string{
+		"admin:achievementroles-write",
+	},
+	AdminDeleteBrandOperation: []string{
+		"admin:brands-write",
+	},
+	AdminDeleteEventAchievementRolesOperation: []string{
+		"admin:events-write",
+	},
+	AdminDeleteEventBrandsOperation: []string{
+		"admin:events-write",
+	},
 	AdminDeleteEventLimitOperation: []string{
 		"admin:events-write",
+	},
+	AdminDeleteEventRoutesOperation: []string{
+		"admin:events-write",
+	},
+	AdminDeleteRouteOperation: []string{
+		"admin:routes-write",
+	},
+	AdminDeleteTeamOperation: []string{
+		"admin:teams-write",
+	},
+	AdminDeleteTeamPersonOperation: []string{
+		"admin:teams-write",
+	},
+	AdminListTeamsOperation: []string{
+		"admin:teams-read",
+	},
+	AdminReadBrandCodeOperation: []string{
+		"admin:brands-read",
+	},
+	AdminReadTeamOperation: []string{
+		"admin:teams-read",
+	},
+	AdminRenewBrandCodeOperation: []string{
+		"admin:brands-write",
+	},
+	AdminUpdateAchievementRoleOperation: []string{
+		"admin:achievementroles-write",
+	},
+	AdminUpdateBrandOperation: []string{
+		"admin:brands-write",
 	},
 	AdminUpdateEventOperation: []string{
 		"admin:events-write",
 	},
 	AdminUpdateEventLimitOperation: []string{
 		"admin:events-write",
+	},
+	AdminUpdateRouteOperation: []string{
+		"admin:routes-write",
+	},
+	AdminUpdateTeamOperation: []string{
+		"admin:teams-write",
 	},
 	ArchiveEventRequestsFilesOperation: []string{
 		"events",
@@ -80,7 +155,16 @@ var operationRolesTalentOAuth = map[string][]string{
 	ConfirmFileUploadOperation: []string{
 		"files",
 	},
+	CountEventTeamsOperation: []string{
+		"events:read",
+	},
 	CreateEventOperation: []string{
+		"events",
+	},
+	CreateEventAchievementRolesOperation: []string{
+		"events",
+	},
+	CreateEventBrandsOperation: []string{
 		"events",
 	},
 	CreateEventDeferredNotificationOperation: []string{
@@ -90,6 +174,9 @@ var operationRolesTalentOAuth = map[string][]string{
 		"events",
 	},
 	CreateEventLimitOperation: []string{
+		"events",
+	},
+	CreateEventRoutesOperation: []string{
 		"events",
 	},
 	CreateEventTeamOperation: []string{
@@ -116,10 +203,25 @@ var operationRolesTalentOAuth = map[string][]string{
 	CreateUserTeamPersonOperation: []string{
 		"teams",
 	},
+	DeleteEventAchievementRolesOperation: []string{
+		"events",
+	},
+	DeleteEventBrandsOperation: []string{
+		"events",
+	},
 	DeleteEventDiplomaRoleOperation: []string{
 		"events",
 	},
 	DeleteEventLimitOperation: []string{
+		"events",
+	},
+	DeleteEventRoutesOperation: []string{
+		"events",
+	},
+	DeleteEventTeamOperation: []string{
+		"teams",
+	},
+	DeleteEventTeamPersonOperation: []string{
 		"events",
 	},
 	DeleteFileReferenceOperation: []string{
@@ -131,8 +233,15 @@ var operationRolesTalentOAuth = map[string][]string{
 	DisconnectSocialAuthOperation: []string{
 		"user",
 	},
+	EnterOrganizationBrandOperation: []string{
+		"events",
+	},
 	EventSignupOperation: []string{
 		"event-requests",
+	},
+	IntrospectTokenOperation: []string{},
+	InviteOrganizationBrandOperation: []string{
+		"events",
 	},
 	IsOrganizationAdminOperation: []string{},
 	IsTeamOwnerOperation: []string{
@@ -141,8 +250,15 @@ var operationRolesTalentOAuth = map[string][]string{
 	ListEventDiplomaSettingsOperation: []string{
 		"events:read",
 	},
+	ListEventRequestsMetaOperation: []string{},
+	ListEventTeamsOperation: []string{
+		"events:read",
+	},
 	ListFileMetaOperation: []string{
 		"files:read",
+	},
+	ListOrganizationBrandsOperation: []string{
+		"events:read",
 	},
 	ListSocialAuthsOperation: []string{
 		"user:read",
@@ -157,6 +273,9 @@ var operationRolesTalentOAuth = map[string][]string{
 	ListUserTeamsOperation: []string{
 		"teams:read",
 	},
+	ListUsersOperation:               []string{},
+	LogoutAuthenticatedUserOperation: []string{},
+	ReadAuthenticatedUserOperation:   []string{},
 	ReadEventDeferredNotificationOperation: []string{
 		"events:read",
 	},
@@ -164,16 +283,23 @@ var operationRolesTalentOAuth = map[string][]string{
 		"events:read",
 	},
 	ReadEventRequestOperation: []string{
-		"event-requests",
+		"event-requests:read",
 	},
 	ReadEventTeamOperation: []string{
 		"events:read",
 	},
 	ReadFileOperation:     []string{},
 	ReadFileMetaOperation: []string{},
-	ReadTeamOperation:     []string{},
+	ReadOrganizationBrandCodeOperation: []string{
+		"events:read",
+	},
+	ReadTeamOperation:                []string{},
+	ReadTeamAssignmentFieldOperation: []string{},
 	ReadUserTeamOperation: []string{
 		"teams:read",
+	},
+	RenewOrganizationBrandCodeOperation: []string{
+		"events",
 	},
 	SubmitUserConsentOperation: []string{
 		"user",
@@ -196,11 +322,11 @@ var operationRolesTalentOAuth = map[string][]string{
 	UpdateEventTeamOperation: []string{
 		"events",
 	},
-	UpdateEventTeamPersonOperation: []string{
-		"teams",
-	},
 	UpdateFileMetaOperation: []string{
 		"files",
+	},
+	UpdateOrganizationBrandOperation: []string{
+		"events",
 	},
 	UpdateOwnerTeamPersonOperation: []string{
 		"teams",
@@ -214,6 +340,8 @@ var operationRolesTalentOAuth = map[string][]string{
 	UploadFileOperation: []string{
 		"files",
 	},
+	UserIsValidOperation:           []string{},
+	UserPasswordExpiresInOperation: []string{},
 	ValidateAuthorizationOperation: []string{},
 }
 

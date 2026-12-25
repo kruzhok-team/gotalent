@@ -16,6 +16,63 @@ func (s *ErrorStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
 }
 
+// Ref: #/components/schemas/AchievementRole
+type AchievementRole struct {
+	ID   int32  `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *AchievementRole) GetID() int32 {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *AchievementRole) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *AchievementRole) SetID(val int32) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *AchievementRole) SetName(val string) {
+	s.Name = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/AchievementRoleCreate
+type AchievementRoleCreate struct {
+	Name string `json:"name"`
+}
+
+// GetName returns the value of Name.
+func (s *AchievementRoleCreate) GetName() string {
+	return s.Name
+}
+
+// SetName sets the value of Name.
+func (s *AchievementRoleCreate) SetName(val string) {
+	s.Name = val
+}
+
+// Ref: #/components/schemas/AchievementRoleUpdate
+type AchievementRoleUpdate struct {
+	Name OptString `json:"name"`
+}
+
+// GetName returns the value of Name.
+func (s *AchievementRoleUpdate) GetName() OptString {
+	return s.Name
+}
+
+// SetName sets the value of Name.
+func (s *AchievementRoleUpdate) SetName(val OptString) {
+	s.Name = val
+}
+
 // Ref: #/components/schemas/AddAchievementEvent
 type AddAchievementEvent struct {
 	// ID мероприятия.
@@ -101,8 +158,225 @@ type AddEventDiplomaRoleNoContent struct{}
 
 func (*AddEventDiplomaRoleNoContent) addEventDiplomaRoleRes() {}
 
+// Merged schema.
+// Ref: #/components/schemas/AdminBrandCreate
+type AdminBrandCreate struct {
+	PublicEntrance OptBool     `json:"public_entrance"`
+	Title          string      `json:"title"`
+	Slug           OptString   `json:"slug"`
+	Logo           OptString   `json:"logo"`
+	URL            OptString   `json:"url"`
+	Description    OptString   `json:"description"`
+	OwnerID        OptNilInt32 `json:"owner_id"`
+}
+
+// GetPublicEntrance returns the value of PublicEntrance.
+func (s *AdminBrandCreate) GetPublicEntrance() OptBool {
+	return s.PublicEntrance
+}
+
+// GetTitle returns the value of Title.
+func (s *AdminBrandCreate) GetTitle() string {
+	return s.Title
+}
+
+// GetSlug returns the value of Slug.
+func (s *AdminBrandCreate) GetSlug() OptString {
+	return s.Slug
+}
+
+// GetLogo returns the value of Logo.
+func (s *AdminBrandCreate) GetLogo() OptString {
+	return s.Logo
+}
+
+// GetURL returns the value of URL.
+func (s *AdminBrandCreate) GetURL() OptString {
+	return s.URL
+}
+
+// GetDescription returns the value of Description.
+func (s *AdminBrandCreate) GetDescription() OptString {
+	return s.Description
+}
+
+// GetOwnerID returns the value of OwnerID.
+func (s *AdminBrandCreate) GetOwnerID() OptNilInt32 {
+	return s.OwnerID
+}
+
+// SetPublicEntrance sets the value of PublicEntrance.
+func (s *AdminBrandCreate) SetPublicEntrance(val OptBool) {
+	s.PublicEntrance = val
+}
+
+// SetTitle sets the value of Title.
+func (s *AdminBrandCreate) SetTitle(val string) {
+	s.Title = val
+}
+
+// SetSlug sets the value of Slug.
+func (s *AdminBrandCreate) SetSlug(val OptString) {
+	s.Slug = val
+}
+
+// SetLogo sets the value of Logo.
+func (s *AdminBrandCreate) SetLogo(val OptString) {
+	s.Logo = val
+}
+
+// SetURL sets the value of URL.
+func (s *AdminBrandCreate) SetURL(val OptString) {
+	s.URL = val
+}
+
+// SetDescription sets the value of Description.
+func (s *AdminBrandCreate) SetDescription(val OptString) {
+	s.Description = val
+}
+
+// SetOwnerID sets the value of OwnerID.
+func (s *AdminBrandCreate) SetOwnerID(val OptNilInt32) {
+	s.OwnerID = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/AdminBrandUpdate
+type AdminBrandUpdate struct {
+	PublicEntrance OptBool     `json:"public_entrance"`
+	Title          OptString   `json:"title"`
+	Slug           OptString   `json:"slug"`
+	Logo           OptString   `json:"logo"`
+	URL            OptString   `json:"url"`
+	Description    OptString   `json:"description"`
+	OwnerID        OptNilInt32 `json:"owner_id"`
+}
+
+// GetPublicEntrance returns the value of PublicEntrance.
+func (s *AdminBrandUpdate) GetPublicEntrance() OptBool {
+	return s.PublicEntrance
+}
+
+// GetTitle returns the value of Title.
+func (s *AdminBrandUpdate) GetTitle() OptString {
+	return s.Title
+}
+
+// GetSlug returns the value of Slug.
+func (s *AdminBrandUpdate) GetSlug() OptString {
+	return s.Slug
+}
+
+// GetLogo returns the value of Logo.
+func (s *AdminBrandUpdate) GetLogo() OptString {
+	return s.Logo
+}
+
+// GetURL returns the value of URL.
+func (s *AdminBrandUpdate) GetURL() OptString {
+	return s.URL
+}
+
+// GetDescription returns the value of Description.
+func (s *AdminBrandUpdate) GetDescription() OptString {
+	return s.Description
+}
+
+// GetOwnerID returns the value of OwnerID.
+func (s *AdminBrandUpdate) GetOwnerID() OptNilInt32 {
+	return s.OwnerID
+}
+
+// SetPublicEntrance sets the value of PublicEntrance.
+func (s *AdminBrandUpdate) SetPublicEntrance(val OptBool) {
+	s.PublicEntrance = val
+}
+
+// SetTitle sets the value of Title.
+func (s *AdminBrandUpdate) SetTitle(val OptString) {
+	s.Title = val
+}
+
+// SetSlug sets the value of Slug.
+func (s *AdminBrandUpdate) SetSlug(val OptString) {
+	s.Slug = val
+}
+
+// SetLogo sets the value of Logo.
+func (s *AdminBrandUpdate) SetLogo(val OptString) {
+	s.Logo = val
+}
+
+// SetURL sets the value of URL.
+func (s *AdminBrandUpdate) SetURL(val OptString) {
+	s.URL = val
+}
+
+// SetDescription sets the value of Description.
+func (s *AdminBrandUpdate) SetDescription(val OptString) {
+	s.Description = val
+}
+
+// SetOwnerID sets the value of OwnerID.
+func (s *AdminBrandUpdate) SetOwnerID(val OptNilInt32) {
+	s.OwnerID = val
+}
+
+// AdminCountTeamsOK is response for AdminCountTeams operation.
+type AdminCountTeamsOK struct {
+	XCount int64
+}
+
+// GetXCount returns the value of XCount.
+func (s *AdminCountTeamsOK) GetXCount() int64 {
+	return s.XCount
+}
+
+// SetXCount sets the value of XCount.
+func (s *AdminCountTeamsOK) SetXCount(val int64) {
+	s.XCount = val
+}
+
+type AdminCreateTeamPersonReq struct {
+	UserID int32 `json:"user_id"`
+}
+
+// GetUserID returns the value of UserID.
+func (s *AdminCreateTeamPersonReq) GetUserID() int32 {
+	return s.UserID
+}
+
+// SetUserID sets the value of UserID.
+func (s *AdminCreateTeamPersonReq) SetUserID(val int32) {
+	s.UserID = val
+}
+
+// AdminDeleteAchievementRoleNoContent is response for AdminDeleteAchievementRole operation.
+type AdminDeleteAchievementRoleNoContent struct{}
+
+// AdminDeleteBrandNoContent is response for AdminDeleteBrand operation.
+type AdminDeleteBrandNoContent struct{}
+
+// AdminDeleteEventAchievementRolesNoContent is response for AdminDeleteEventAchievementRoles operation.
+type AdminDeleteEventAchievementRolesNoContent struct{}
+
+// AdminDeleteEventBrandsNoContent is response for AdminDeleteEventBrands operation.
+type AdminDeleteEventBrandsNoContent struct{}
+
 // AdminDeleteEventLimitNoContent is response for AdminDeleteEventLimit operation.
 type AdminDeleteEventLimitNoContent struct{}
+
+// AdminDeleteEventRoutesNoContent is response for AdminDeleteEventRoutes operation.
+type AdminDeleteEventRoutesNoContent struct{}
+
+// AdminDeleteRouteNoContent is response for AdminDeleteRoute operation.
+type AdminDeleteRouteNoContent struct{}
+
+// AdminDeleteTeamNoContent is response for AdminDeleteTeam operation.
+type AdminDeleteTeamNoContent struct{}
+
+// AdminDeleteTeamPersonNoContent is response for AdminDeleteTeamPerson operation.
+type AdminDeleteTeamPersonNoContent struct{}
 
 // Merged schema.
 // Ref: #/components/schemas/AdminEventCreate
@@ -154,7 +428,7 @@ type AdminEventCreate struct {
 	// Альтернативное название мероприятия.
 	AltTitle OptString `json:"alt_title"`
 	// Адрес online мероприятия.
-	URL OptURI `json:"url"`
+	URL OptString `json:"url"`
 	// Идентификатор типа мероприятия.
 	TypeID OptNilInt32 `json:"type_id"`
 	// Описание мероприятия.
@@ -176,6 +450,7 @@ type AdminEventCreate struct {
 	TeamCreateNotification OptBool   `json:"team_create_notification"`
 	AchievementRoles       []int32   `json:"achievement_roles"`
 	Brands                 []int32   `json:"brands"`
+	Routes                 []int32   `json:"routes"`
 }
 
 // GetOrganizationID returns the value of OrganizationID.
@@ -299,7 +574,7 @@ func (s *AdminEventCreate) GetAltTitle() OptString {
 }
 
 // GetURL returns the value of URL.
-func (s *AdminEventCreate) GetURL() OptURI {
+func (s *AdminEventCreate) GetURL() OptString {
 	return s.URL
 }
 
@@ -361,6 +636,11 @@ func (s *AdminEventCreate) GetAchievementRoles() []int32 {
 // GetBrands returns the value of Brands.
 func (s *AdminEventCreate) GetBrands() []int32 {
 	return s.Brands
+}
+
+// GetRoutes returns the value of Routes.
+func (s *AdminEventCreate) GetRoutes() []int32 {
+	return s.Routes
 }
 
 // SetOrganizationID sets the value of OrganizationID.
@@ -484,7 +764,7 @@ func (s *AdminEventCreate) SetAltTitle(val OptString) {
 }
 
 // SetURL sets the value of URL.
-func (s *AdminEventCreate) SetURL(val OptURI) {
+func (s *AdminEventCreate) SetURL(val OptString) {
 	s.URL = val
 }
 
@@ -548,6 +828,11 @@ func (s *AdminEventCreate) SetBrands(val []int32) {
 	s.Brands = val
 }
 
+// SetRoutes sets the value of Routes.
+func (s *AdminEventCreate) SetRoutes(val []int32) {
+	s.Routes = val
+}
+
 // Merged schema.
 // Ref: #/components/schemas/AdminEventUpdate
 type AdminEventUpdate struct {
@@ -598,7 +883,7 @@ type AdminEventUpdate struct {
 	// Альтернативное название мероприятия.
 	AltTitle OptString `json:"alt_title"`
 	// Адрес online мероприятия.
-	URL OptURI `json:"url"`
+	URL OptString `json:"url"`
 	// Идентификатор типа мероприятия.
 	TypeID OptNilInt32 `json:"type_id"`
 	// Описание мероприятия.
@@ -745,7 +1030,7 @@ func (s *AdminEventUpdate) GetAltTitle() OptString {
 }
 
 // GetURL returns the value of URL.
-func (s *AdminEventUpdate) GetURL() OptURI {
+func (s *AdminEventUpdate) GetURL() OptString {
 	return s.URL
 }
 
@@ -930,7 +1215,7 @@ func (s *AdminEventUpdate) SetAltTitle(val OptString) {
 }
 
 // SetURL sets the value of URL.
-func (s *AdminEventUpdate) SetURL(val OptURI) {
+func (s *AdminEventUpdate) SetURL(val OptString) {
 	s.URL = val
 }
 
@@ -994,6 +1279,248 @@ func (s *AdminEventUpdate) SetCancellationReason(val OptString) {
 	s.CancellationReason = val
 }
 
+// AdminListTeamsOKHeaders wraps []TeamPublicWithPersonCounters with response headers.
+type AdminListTeamsOKHeaders struct {
+	XCount   OptInt64
+	Response []TeamPublicWithPersonCounters
+}
+
+// GetXCount returns the value of XCount.
+func (s *AdminListTeamsOKHeaders) GetXCount() OptInt64 {
+	return s.XCount
+}
+
+// GetResponse returns the value of Response.
+func (s *AdminListTeamsOKHeaders) GetResponse() []TeamPublicWithPersonCounters {
+	return s.Response
+}
+
+// SetXCount sets the value of XCount.
+func (s *AdminListTeamsOKHeaders) SetXCount(val OptInt64) {
+	s.XCount = val
+}
+
+// SetResponse sets the value of Response.
+func (s *AdminListTeamsOKHeaders) SetResponse(val []TeamPublicWithPersonCounters) {
+	s.Response = val
+}
+
+type AdminListTeamsOrderBy string
+
+const (
+	AdminListTeamsOrderByIDAsc  AdminListTeamsOrderBy = "id_asc"
+	AdminListTeamsOrderByIDDesc AdminListTeamsOrderBy = "id_desc"
+)
+
+// AllValues returns all AdminListTeamsOrderBy values.
+func (AdminListTeamsOrderBy) AllValues() []AdminListTeamsOrderBy {
+	return []AdminListTeamsOrderBy{
+		AdminListTeamsOrderByIDAsc,
+		AdminListTeamsOrderByIDDesc,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AdminListTeamsOrderBy) MarshalText() ([]byte, error) {
+	switch s {
+	case AdminListTeamsOrderByIDAsc:
+		return []byte(s), nil
+	case AdminListTeamsOrderByIDDesc:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AdminListTeamsOrderBy) UnmarshalText(data []byte) error {
+	switch AdminListTeamsOrderBy(data) {
+	case AdminListTeamsOrderByIDAsc:
+		*s = AdminListTeamsOrderByIDAsc
+		return nil
+	case AdminListTeamsOrderByIDDesc:
+		*s = AdminListTeamsOrderByIDDesc
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Merged schema.
+// Ref: #/components/schemas/AdminTeamCreate
+type AdminTeamCreate struct {
+	// ID мероприятия команды.
+	EventID int32 `json:"event_id"`
+	// ID проекта команды.
+	ProjectID OptNilInt32 `json:"project_id"`
+	// TalentID капитана команды.
+	OwnerID int32 `json:"owner_id"`
+	// Название команды.
+	Title string `json:"title"`
+	// Описание команды.
+	Description OptString `json:"description"`
+	// Команда участвует в автораспределении.
+	AssignmentParticipation OptBool            `json:"assignment_participation"`
+	ContactLink             OptTeamContactLink `json:"contact_link"`
+}
+
+// GetEventID returns the value of EventID.
+func (s *AdminTeamCreate) GetEventID() int32 {
+	return s.EventID
+}
+
+// GetProjectID returns the value of ProjectID.
+func (s *AdminTeamCreate) GetProjectID() OptNilInt32 {
+	return s.ProjectID
+}
+
+// GetOwnerID returns the value of OwnerID.
+func (s *AdminTeamCreate) GetOwnerID() int32 {
+	return s.OwnerID
+}
+
+// GetTitle returns the value of Title.
+func (s *AdminTeamCreate) GetTitle() string {
+	return s.Title
+}
+
+// GetDescription returns the value of Description.
+func (s *AdminTeamCreate) GetDescription() OptString {
+	return s.Description
+}
+
+// GetAssignmentParticipation returns the value of AssignmentParticipation.
+func (s *AdminTeamCreate) GetAssignmentParticipation() OptBool {
+	return s.AssignmentParticipation
+}
+
+// GetContactLink returns the value of ContactLink.
+func (s *AdminTeamCreate) GetContactLink() OptTeamContactLink {
+	return s.ContactLink
+}
+
+// SetEventID sets the value of EventID.
+func (s *AdminTeamCreate) SetEventID(val int32) {
+	s.EventID = val
+}
+
+// SetProjectID sets the value of ProjectID.
+func (s *AdminTeamCreate) SetProjectID(val OptNilInt32) {
+	s.ProjectID = val
+}
+
+// SetOwnerID sets the value of OwnerID.
+func (s *AdminTeamCreate) SetOwnerID(val int32) {
+	s.OwnerID = val
+}
+
+// SetTitle sets the value of Title.
+func (s *AdminTeamCreate) SetTitle(val string) {
+	s.Title = val
+}
+
+// SetDescription sets the value of Description.
+func (s *AdminTeamCreate) SetDescription(val OptString) {
+	s.Description = val
+}
+
+// SetAssignmentParticipation sets the value of AssignmentParticipation.
+func (s *AdminTeamCreate) SetAssignmentParticipation(val OptBool) {
+	s.AssignmentParticipation = val
+}
+
+// SetContactLink sets the value of ContactLink.
+func (s *AdminTeamCreate) SetContactLink(val OptTeamContactLink) {
+	s.ContactLink = val
+}
+
+// Ref: #/components/schemas/AdminTeamUpdate
+type AdminTeamUpdate struct {
+	// ID мероприятия команды.
+	EventID OptInt32 `json:"event_id"`
+	// ID проекта команды.
+	ProjectID OptNilInt32 `json:"project_id"`
+	// TalentID капитана команды.
+	OwnerID OptInt32 `json:"owner_id"`
+	// Название команды.
+	Title OptString `json:"title"`
+	// Описание команды.
+	Description OptString `json:"description"`
+	// Команда участвует в автораспределении.
+	AssignmentParticipation OptBool            `json:"assignment_participation"`
+	ContactLink             OptTeamContactLink `json:"contact_link"`
+}
+
+// GetEventID returns the value of EventID.
+func (s *AdminTeamUpdate) GetEventID() OptInt32 {
+	return s.EventID
+}
+
+// GetProjectID returns the value of ProjectID.
+func (s *AdminTeamUpdate) GetProjectID() OptNilInt32 {
+	return s.ProjectID
+}
+
+// GetOwnerID returns the value of OwnerID.
+func (s *AdminTeamUpdate) GetOwnerID() OptInt32 {
+	return s.OwnerID
+}
+
+// GetTitle returns the value of Title.
+func (s *AdminTeamUpdate) GetTitle() OptString {
+	return s.Title
+}
+
+// GetDescription returns the value of Description.
+func (s *AdminTeamUpdate) GetDescription() OptString {
+	return s.Description
+}
+
+// GetAssignmentParticipation returns the value of AssignmentParticipation.
+func (s *AdminTeamUpdate) GetAssignmentParticipation() OptBool {
+	return s.AssignmentParticipation
+}
+
+// GetContactLink returns the value of ContactLink.
+func (s *AdminTeamUpdate) GetContactLink() OptTeamContactLink {
+	return s.ContactLink
+}
+
+// SetEventID sets the value of EventID.
+func (s *AdminTeamUpdate) SetEventID(val OptInt32) {
+	s.EventID = val
+}
+
+// SetProjectID sets the value of ProjectID.
+func (s *AdminTeamUpdate) SetProjectID(val OptNilInt32) {
+	s.ProjectID = val
+}
+
+// SetOwnerID sets the value of OwnerID.
+func (s *AdminTeamUpdate) SetOwnerID(val OptInt32) {
+	s.OwnerID = val
+}
+
+// SetTitle sets the value of Title.
+func (s *AdminTeamUpdate) SetTitle(val OptString) {
+	s.Title = val
+}
+
+// SetDescription sets the value of Description.
+func (s *AdminTeamUpdate) SetDescription(val OptString) {
+	s.Description = val
+}
+
+// SetAssignmentParticipation sets the value of AssignmentParticipation.
+func (s *AdminTeamUpdate) SetAssignmentParticipation(val OptBool) {
+	s.AssignmentParticipation = val
+}
+
+// SetContactLink sets the value of ContactLink.
+func (s *AdminTeamUpdate) SetContactLink(val OptTeamContactLink) {
+	s.ContactLink = val
+}
+
 type ArchiveEventRequestsFilesOK struct {
 	Data io.Reader
 }
@@ -1047,6 +1574,180 @@ func (s *AuthorizeClientFound) GetLocation() string {
 // SetLocation sets the value of Location.
 func (s *AuthorizeClientFound) SetLocation(val string) {
 	s.Location = val
+}
+
+func (*AuthorizeClientFound) authorizeClientRes() {}
+
+// Ref: #/components/schemas/Brand
+type Brand struct {
+	ID             int32    `json:"id"`
+	OwnerID        NilInt32 `json:"owner_id"`
+	PublicEntrance bool     `json:"public_entrance"`
+	Title          string   `json:"title"`
+	Slug           string   `json:"slug"`
+	Logo           string   `json:"logo"`
+	URL            string   `json:"url"`
+	EventsCount    int32    `json:"events_count"`
+	Description    string   `json:"description"`
+}
+
+// GetID returns the value of ID.
+func (s *Brand) GetID() int32 {
+	return s.ID
+}
+
+// GetOwnerID returns the value of OwnerID.
+func (s *Brand) GetOwnerID() NilInt32 {
+	return s.OwnerID
+}
+
+// GetPublicEntrance returns the value of PublicEntrance.
+func (s *Brand) GetPublicEntrance() bool {
+	return s.PublicEntrance
+}
+
+// GetTitle returns the value of Title.
+func (s *Brand) GetTitle() string {
+	return s.Title
+}
+
+// GetSlug returns the value of Slug.
+func (s *Brand) GetSlug() string {
+	return s.Slug
+}
+
+// GetLogo returns the value of Logo.
+func (s *Brand) GetLogo() string {
+	return s.Logo
+}
+
+// GetURL returns the value of URL.
+func (s *Brand) GetURL() string {
+	return s.URL
+}
+
+// GetEventsCount returns the value of EventsCount.
+func (s *Brand) GetEventsCount() int32 {
+	return s.EventsCount
+}
+
+// GetDescription returns the value of Description.
+func (s *Brand) GetDescription() string {
+	return s.Description
+}
+
+// SetID sets the value of ID.
+func (s *Brand) SetID(val int32) {
+	s.ID = val
+}
+
+// SetOwnerID sets the value of OwnerID.
+func (s *Brand) SetOwnerID(val NilInt32) {
+	s.OwnerID = val
+}
+
+// SetPublicEntrance sets the value of PublicEntrance.
+func (s *Brand) SetPublicEntrance(val bool) {
+	s.PublicEntrance = val
+}
+
+// SetTitle sets the value of Title.
+func (s *Brand) SetTitle(val string) {
+	s.Title = val
+}
+
+// SetSlug sets the value of Slug.
+func (s *Brand) SetSlug(val string) {
+	s.Slug = val
+}
+
+// SetLogo sets the value of Logo.
+func (s *Brand) SetLogo(val string) {
+	s.Logo = val
+}
+
+// SetURL sets the value of URL.
+func (s *Brand) SetURL(val string) {
+	s.URL = val
+}
+
+// SetEventsCount sets the value of EventsCount.
+func (s *Brand) SetEventsCount(val int32) {
+	s.EventsCount = val
+}
+
+// SetDescription sets the value of Description.
+func (s *Brand) SetDescription(val string) {
+	s.Description = val
+}
+
+type BrandsOrderBy string
+
+const (
+	BrandsOrderByIDAsc           BrandsOrderBy = "id_asc"
+	BrandsOrderByIDDesc          BrandsOrderBy = "id_desc"
+	BrandsOrderByTitleAsc        BrandsOrderBy = "title_asc"
+	BrandsOrderByTitleDesc       BrandsOrderBy = "title_desc"
+	BrandsOrderByEventsCountAsc  BrandsOrderBy = "events_count_asc"
+	BrandsOrderByEventsCountDesc BrandsOrderBy = "events_count_desc"
+)
+
+// AllValues returns all BrandsOrderBy values.
+func (BrandsOrderBy) AllValues() []BrandsOrderBy {
+	return []BrandsOrderBy{
+		BrandsOrderByIDAsc,
+		BrandsOrderByIDDesc,
+		BrandsOrderByTitleAsc,
+		BrandsOrderByTitleDesc,
+		BrandsOrderByEventsCountAsc,
+		BrandsOrderByEventsCountDesc,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s BrandsOrderBy) MarshalText() ([]byte, error) {
+	switch s {
+	case BrandsOrderByIDAsc:
+		return []byte(s), nil
+	case BrandsOrderByIDDesc:
+		return []byte(s), nil
+	case BrandsOrderByTitleAsc:
+		return []byte(s), nil
+	case BrandsOrderByTitleDesc:
+		return []byte(s), nil
+	case BrandsOrderByEventsCountAsc:
+		return []byte(s), nil
+	case BrandsOrderByEventsCountDesc:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *BrandsOrderBy) UnmarshalText(data []byte) error {
+	switch BrandsOrderBy(data) {
+	case BrandsOrderByIDAsc:
+		*s = BrandsOrderByIDAsc
+		return nil
+	case BrandsOrderByIDDesc:
+		*s = BrandsOrderByIDDesc
+		return nil
+	case BrandsOrderByTitleAsc:
+		*s = BrandsOrderByTitleAsc
+		return nil
+	case BrandsOrderByTitleDesc:
+		*s = BrandsOrderByTitleDesc
+		return nil
+	case BrandsOrderByEventsCountAsc:
+		*s = BrandsOrderByEventsCountAsc
+		return nil
+	case BrandsOrderByEventsCountDesc:
+		*s = BrandsOrderByEventsCountDesc
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Ref: #/components/schemas/CalendarEvent
@@ -1382,6 +2083,21 @@ func (s *ConfirmSignupEmailCreated) SetSetCookie(val []string) {
 func (*ConfirmSignupEmailCreated) confirmSignupEmailRes() {}
 
 type ContentLength int32
+
+// CountEventTeamsOK is response for CountEventTeams operation.
+type CountEventTeamsOK struct {
+	XCount int64
+}
+
+// GetXCount returns the value of XCount.
+func (s *CountEventTeamsOK) GetXCount() int64 {
+	return s.XCount
+}
+
+// SetXCount sets the value of XCount.
+func (s *CountEventTeamsOK) SetXCount(val int64) {
+	s.XCount = val
+}
 
 // CountEventsOK is response for CountEvents operation.
 type CountEventsOK struct {
@@ -1835,11 +2551,26 @@ func NewUserTeamPersonCreateCreateUserTeamPersonReq(v UserTeamPersonCreate) Crea
 	return s
 }
 
+// DeleteEventAchievementRolesNoContent is response for DeleteEventAchievementRoles operation.
+type DeleteEventAchievementRolesNoContent struct{}
+
+// DeleteEventBrandsNoContent is response for DeleteEventBrands operation.
+type DeleteEventBrandsNoContent struct{}
+
 // DeleteEventDiplomaRoleNoContent is response for DeleteEventDiplomaRole operation.
 type DeleteEventDiplomaRoleNoContent struct{}
 
 // DeleteEventLimitNoContent is response for DeleteEventLimit operation.
 type DeleteEventLimitNoContent struct{}
+
+// DeleteEventRoutesNoContent is response for DeleteEventRoutes operation.
+type DeleteEventRoutesNoContent struct{}
+
+// DeleteEventTeamNoContent is response for DeleteEventTeam operation.
+type DeleteEventTeamNoContent struct{}
+
+// DeleteEventTeamPersonNoContent is response for DeleteEventTeamPerson operation.
+type DeleteEventTeamPersonNoContent struct{}
 
 // DeleteFileReferenceNoContent is response for DeleteFileReference operation.
 type DeleteFileReferenceNoContent struct{}
@@ -2001,6 +2732,9 @@ func (s *EducationalCategory) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
+
+// EnterOrganizationBrandNoContent is response for EnterOrganizationBrand operation.
+type EnterOrganizationBrandNoContent struct{}
 
 // Ref: #/components/schemas/Error
 type Error struct {
@@ -2562,17 +3296,50 @@ func (*Event) adminUpdateEventRes() {}
 func (*Event) createEventRes()      {}
 func (*Event) updateEventRes()      {}
 
+// Ref: #/components/schemas/EventAchievementRole
+type EventAchievementRole struct {
+	// ID мероприятия.
+	EventID int32 `json:"event_id"`
+	// ID роли.
+	RoleID            int32  `json:"role_id"`
+	InvolvementStatus string `json:"involvement_status"`
+}
+
+// GetEventID returns the value of EventID.
+func (s *EventAchievementRole) GetEventID() int32 {
+	return s.EventID
+}
+
+// GetRoleID returns the value of RoleID.
+func (s *EventAchievementRole) GetRoleID() int32 {
+	return s.RoleID
+}
+
+// GetInvolvementStatus returns the value of InvolvementStatus.
+func (s *EventAchievementRole) GetInvolvementStatus() string {
+	return s.InvolvementStatus
+}
+
+// SetEventID sets the value of EventID.
+func (s *EventAchievementRole) SetEventID(val int32) {
+	s.EventID = val
+}
+
+// SetRoleID sets the value of RoleID.
+func (s *EventAchievementRole) SetRoleID(val int32) {
+	s.RoleID = val
+}
+
+// SetInvolvementStatus sets the value of InvolvementStatus.
+func (s *EventAchievementRole) SetInvolvementStatus(val string) {
+	s.InvolvementStatus = val
+}
+
 // Ref: #/components/schemas/EventBrand
 type EventBrand struct {
-	ID int32 `json:"id"`
 	// ID мероприятия.
 	EventID int32 `json:"event_id"`
 	BrandID int32 `json:"brand_id"`
-}
-
-// GetID returns the value of ID.
-func (s *EventBrand) GetID() int32 {
-	return s.ID
 }
 
 // GetEventID returns the value of EventID.
@@ -2583,11 +3350,6 @@ func (s *EventBrand) GetEventID() int32 {
 // GetBrandID returns the value of BrandID.
 func (s *EventBrand) GetBrandID() int32 {
 	return s.BrandID
-}
-
-// SetID sets the value of ID.
-func (s *EventBrand) SetID(val int32) {
-	s.ID = val
 }
 
 // SetEventID sets the value of EventID.
@@ -3886,244 +4648,357 @@ func (s *EventMeta) SetVenueID(val NilInt32) {
 	s.VenueID = val
 }
 
-// Merged schema.
-type EventRequest struct {
-	ID                int32                    `json:"id"`
-	CreatedAt         time.Time                `json:"created_at"`
-	UpdatedAt         time.Time                `json:"updated_at"`
-	EventID           int32                    `json:"event_id"`
-	TeamID            NilInt32                 `json:"team_id"`
-	UserID            NilInt32                 `json:"user_id"`
-	UnconfirmedUserID NilInt32                 `json:"unconfirmed_user_id"`
-	Status            int32                    `json:"status"`
-	Removed           bool                     `json:"removed"`
-	RejectedAt        NilDateTime              `json:"rejected_at"`
-	RejectionReason   string                   `json:"rejection_reason"`
-	Comment           string                   `json:"comment"`
-	CommentUpdatedAt  NilDateTime              `json:"comment_updated_at"`
-	GithubUID         string                   `json:"github_uid"`
-	KaggleUsername    string                   `json:"kaggle_username"`
-	LeaderUID         string                   `json:"leader_uid"`
-	StepikUID         string                   `json:"stepik_uid"`
-	TelegramID        NilInt64                 `json:"telegram_id"`
-	VkUID             string                   `json:"vk_uid"`
-	YandexUID         string                   `json:"yandex_uid"`
-	Fields            []EventRequestFieldsItem `json:"fields"`
+// Ref: #/components/schemas/EventRequestMeta
+type EventRequestMeta struct {
+	ID        int32     `json:"id"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+	EventID   int32     `json:"event_id"`
+	TeamID    NilInt32  `json:"team_id"`
+	UserID    NilInt32  `json:"user_id"`
+	Status    int32     `json:"status"`
+	Removed   bool      `json:"removed"`
 }
 
 // GetID returns the value of ID.
-func (s *EventRequest) GetID() int32 {
+func (s *EventRequestMeta) GetID() int32 {
 	return s.ID
 }
 
 // GetCreatedAt returns the value of CreatedAt.
-func (s *EventRequest) GetCreatedAt() time.Time {
+func (s *EventRequestMeta) GetCreatedAt() time.Time {
 	return s.CreatedAt
 }
 
 // GetUpdatedAt returns the value of UpdatedAt.
-func (s *EventRequest) GetUpdatedAt() time.Time {
+func (s *EventRequestMeta) GetUpdatedAt() time.Time {
 	return s.UpdatedAt
 }
 
 // GetEventID returns the value of EventID.
-func (s *EventRequest) GetEventID() int32 {
+func (s *EventRequestMeta) GetEventID() int32 {
 	return s.EventID
 }
 
 // GetTeamID returns the value of TeamID.
-func (s *EventRequest) GetTeamID() NilInt32 {
+func (s *EventRequestMeta) GetTeamID() NilInt32 {
 	return s.TeamID
 }
 
 // GetUserID returns the value of UserID.
-func (s *EventRequest) GetUserID() NilInt32 {
+func (s *EventRequestMeta) GetUserID() NilInt32 {
 	return s.UserID
 }
 
-// GetUnconfirmedUserID returns the value of UnconfirmedUserID.
-func (s *EventRequest) GetUnconfirmedUserID() NilInt32 {
-	return s.UnconfirmedUserID
-}
-
 // GetStatus returns the value of Status.
-func (s *EventRequest) GetStatus() int32 {
+func (s *EventRequestMeta) GetStatus() int32 {
 	return s.Status
 }
 
 // GetRemoved returns the value of Removed.
-func (s *EventRequest) GetRemoved() bool {
+func (s *EventRequestMeta) GetRemoved() bool {
 	return s.Removed
 }
 
-// GetRejectedAt returns the value of RejectedAt.
-func (s *EventRequest) GetRejectedAt() NilDateTime {
-	return s.RejectedAt
-}
-
-// GetRejectionReason returns the value of RejectionReason.
-func (s *EventRequest) GetRejectionReason() string {
-	return s.RejectionReason
-}
-
-// GetComment returns the value of Comment.
-func (s *EventRequest) GetComment() string {
-	return s.Comment
-}
-
-// GetCommentUpdatedAt returns the value of CommentUpdatedAt.
-func (s *EventRequest) GetCommentUpdatedAt() NilDateTime {
-	return s.CommentUpdatedAt
-}
-
-// GetGithubUID returns the value of GithubUID.
-func (s *EventRequest) GetGithubUID() string {
-	return s.GithubUID
-}
-
-// GetKaggleUsername returns the value of KaggleUsername.
-func (s *EventRequest) GetKaggleUsername() string {
-	return s.KaggleUsername
-}
-
-// GetLeaderUID returns the value of LeaderUID.
-func (s *EventRequest) GetLeaderUID() string {
-	return s.LeaderUID
-}
-
-// GetStepikUID returns the value of StepikUID.
-func (s *EventRequest) GetStepikUID() string {
-	return s.StepikUID
-}
-
-// GetTelegramID returns the value of TelegramID.
-func (s *EventRequest) GetTelegramID() NilInt64 {
-	return s.TelegramID
-}
-
-// GetVkUID returns the value of VkUID.
-func (s *EventRequest) GetVkUID() string {
-	return s.VkUID
-}
-
-// GetYandexUID returns the value of YandexUID.
-func (s *EventRequest) GetYandexUID() string {
-	return s.YandexUID
-}
-
-// GetFields returns the value of Fields.
-func (s *EventRequest) GetFields() []EventRequestFieldsItem {
-	return s.Fields
-}
-
 // SetID sets the value of ID.
-func (s *EventRequest) SetID(val int32) {
+func (s *EventRequestMeta) SetID(val int32) {
 	s.ID = val
 }
 
 // SetCreatedAt sets the value of CreatedAt.
-func (s *EventRequest) SetCreatedAt(val time.Time) {
+func (s *EventRequestMeta) SetCreatedAt(val time.Time) {
 	s.CreatedAt = val
 }
 
 // SetUpdatedAt sets the value of UpdatedAt.
-func (s *EventRequest) SetUpdatedAt(val time.Time) {
+func (s *EventRequestMeta) SetUpdatedAt(val time.Time) {
 	s.UpdatedAt = val
 }
 
 // SetEventID sets the value of EventID.
-func (s *EventRequest) SetEventID(val int32) {
+func (s *EventRequestMeta) SetEventID(val int32) {
 	s.EventID = val
 }
 
 // SetTeamID sets the value of TeamID.
-func (s *EventRequest) SetTeamID(val NilInt32) {
+func (s *EventRequestMeta) SetTeamID(val NilInt32) {
 	s.TeamID = val
 }
 
 // SetUserID sets the value of UserID.
-func (s *EventRequest) SetUserID(val NilInt32) {
+func (s *EventRequestMeta) SetUserID(val NilInt32) {
 	s.UserID = val
 }
 
-// SetUnconfirmedUserID sets the value of UnconfirmedUserID.
-func (s *EventRequest) SetUnconfirmedUserID(val NilInt32) {
-	s.UnconfirmedUserID = val
-}
-
 // SetStatus sets the value of Status.
-func (s *EventRequest) SetStatus(val int32) {
+func (s *EventRequestMeta) SetStatus(val int32) {
 	s.Status = val
 }
 
 // SetRemoved sets the value of Removed.
-func (s *EventRequest) SetRemoved(val bool) {
+func (s *EventRequestMeta) SetRemoved(val bool) {
+	s.Removed = val
+}
+
+// Статус заявки на мероприятие.
+// Ref: #/components/schemas/EventRequestStatus
+type EventRequestStatus int32
+
+const (
+	EventRequestStatusMinus2 EventRequestStatus = -2
+	EventRequestStatusMinus1 EventRequestStatus = -1
+	EventRequestStatus0      EventRequestStatus = 0
+	EventRequestStatus1      EventRequestStatus = 1
+)
+
+// AllValues returns all EventRequestStatus values.
+func (EventRequestStatus) AllValues() []EventRequestStatus {
+	return []EventRequestStatus{
+		EventRequestStatusMinus2,
+		EventRequestStatusMinus1,
+		EventRequestStatus0,
+		EventRequestStatus1,
+	}
+}
+
+// Merged schema.
+type EventRequestWithFields struct {
+	ID                int32                              `json:"id"`
+	CreatedAt         time.Time                          `json:"created_at"`
+	UpdatedAt         time.Time                          `json:"updated_at"`
+	EventID           int32                              `json:"event_id"`
+	TeamID            NilInt32                           `json:"team_id"`
+	UserID            NilInt32                           `json:"user_id"`
+	UnconfirmedUserID NilInt32                           `json:"unconfirmed_user_id"`
+	Status            int32                              `json:"status"`
+	Removed           bool                               `json:"removed"`
+	RejectedAt        NilDateTime                        `json:"rejected_at"`
+	RejectionReason   string                             `json:"rejection_reason"`
+	Comment           string                             `json:"comment"`
+	CommentUpdatedAt  NilDateTime                        `json:"comment_updated_at"`
+	GithubUID         string                             `json:"github_uid"`
+	KaggleUsername    string                             `json:"kaggle_username"`
+	LeaderUID         string                             `json:"leader_uid"`
+	StepikUID         string                             `json:"stepik_uid"`
+	TelegramID        NilInt64                           `json:"telegram_id"`
+	VkUID             string                             `json:"vk_uid"`
+	YandexUID         string                             `json:"yandex_uid"`
+	Fields            []EventRequestWithFieldsFieldsItem `json:"fields"`
+}
+
+// GetID returns the value of ID.
+func (s *EventRequestWithFields) GetID() int32 {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *EventRequestWithFields) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *EventRequestWithFields) GetUpdatedAt() time.Time {
+	return s.UpdatedAt
+}
+
+// GetEventID returns the value of EventID.
+func (s *EventRequestWithFields) GetEventID() int32 {
+	return s.EventID
+}
+
+// GetTeamID returns the value of TeamID.
+func (s *EventRequestWithFields) GetTeamID() NilInt32 {
+	return s.TeamID
+}
+
+// GetUserID returns the value of UserID.
+func (s *EventRequestWithFields) GetUserID() NilInt32 {
+	return s.UserID
+}
+
+// GetUnconfirmedUserID returns the value of UnconfirmedUserID.
+func (s *EventRequestWithFields) GetUnconfirmedUserID() NilInt32 {
+	return s.UnconfirmedUserID
+}
+
+// GetStatus returns the value of Status.
+func (s *EventRequestWithFields) GetStatus() int32 {
+	return s.Status
+}
+
+// GetRemoved returns the value of Removed.
+func (s *EventRequestWithFields) GetRemoved() bool {
+	return s.Removed
+}
+
+// GetRejectedAt returns the value of RejectedAt.
+func (s *EventRequestWithFields) GetRejectedAt() NilDateTime {
+	return s.RejectedAt
+}
+
+// GetRejectionReason returns the value of RejectionReason.
+func (s *EventRequestWithFields) GetRejectionReason() string {
+	return s.RejectionReason
+}
+
+// GetComment returns the value of Comment.
+func (s *EventRequestWithFields) GetComment() string {
+	return s.Comment
+}
+
+// GetCommentUpdatedAt returns the value of CommentUpdatedAt.
+func (s *EventRequestWithFields) GetCommentUpdatedAt() NilDateTime {
+	return s.CommentUpdatedAt
+}
+
+// GetGithubUID returns the value of GithubUID.
+func (s *EventRequestWithFields) GetGithubUID() string {
+	return s.GithubUID
+}
+
+// GetKaggleUsername returns the value of KaggleUsername.
+func (s *EventRequestWithFields) GetKaggleUsername() string {
+	return s.KaggleUsername
+}
+
+// GetLeaderUID returns the value of LeaderUID.
+func (s *EventRequestWithFields) GetLeaderUID() string {
+	return s.LeaderUID
+}
+
+// GetStepikUID returns the value of StepikUID.
+func (s *EventRequestWithFields) GetStepikUID() string {
+	return s.StepikUID
+}
+
+// GetTelegramID returns the value of TelegramID.
+func (s *EventRequestWithFields) GetTelegramID() NilInt64 {
+	return s.TelegramID
+}
+
+// GetVkUID returns the value of VkUID.
+func (s *EventRequestWithFields) GetVkUID() string {
+	return s.VkUID
+}
+
+// GetYandexUID returns the value of YandexUID.
+func (s *EventRequestWithFields) GetYandexUID() string {
+	return s.YandexUID
+}
+
+// GetFields returns the value of Fields.
+func (s *EventRequestWithFields) GetFields() []EventRequestWithFieldsFieldsItem {
+	return s.Fields
+}
+
+// SetID sets the value of ID.
+func (s *EventRequestWithFields) SetID(val int32) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *EventRequestWithFields) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *EventRequestWithFields) SetUpdatedAt(val time.Time) {
+	s.UpdatedAt = val
+}
+
+// SetEventID sets the value of EventID.
+func (s *EventRequestWithFields) SetEventID(val int32) {
+	s.EventID = val
+}
+
+// SetTeamID sets the value of TeamID.
+func (s *EventRequestWithFields) SetTeamID(val NilInt32) {
+	s.TeamID = val
+}
+
+// SetUserID sets the value of UserID.
+func (s *EventRequestWithFields) SetUserID(val NilInt32) {
+	s.UserID = val
+}
+
+// SetUnconfirmedUserID sets the value of UnconfirmedUserID.
+func (s *EventRequestWithFields) SetUnconfirmedUserID(val NilInt32) {
+	s.UnconfirmedUserID = val
+}
+
+// SetStatus sets the value of Status.
+func (s *EventRequestWithFields) SetStatus(val int32) {
+	s.Status = val
+}
+
+// SetRemoved sets the value of Removed.
+func (s *EventRequestWithFields) SetRemoved(val bool) {
 	s.Removed = val
 }
 
 // SetRejectedAt sets the value of RejectedAt.
-func (s *EventRequest) SetRejectedAt(val NilDateTime) {
+func (s *EventRequestWithFields) SetRejectedAt(val NilDateTime) {
 	s.RejectedAt = val
 }
 
 // SetRejectionReason sets the value of RejectionReason.
-func (s *EventRequest) SetRejectionReason(val string) {
+func (s *EventRequestWithFields) SetRejectionReason(val string) {
 	s.RejectionReason = val
 }
 
 // SetComment sets the value of Comment.
-func (s *EventRequest) SetComment(val string) {
+func (s *EventRequestWithFields) SetComment(val string) {
 	s.Comment = val
 }
 
 // SetCommentUpdatedAt sets the value of CommentUpdatedAt.
-func (s *EventRequest) SetCommentUpdatedAt(val NilDateTime) {
+func (s *EventRequestWithFields) SetCommentUpdatedAt(val NilDateTime) {
 	s.CommentUpdatedAt = val
 }
 
 // SetGithubUID sets the value of GithubUID.
-func (s *EventRequest) SetGithubUID(val string) {
+func (s *EventRequestWithFields) SetGithubUID(val string) {
 	s.GithubUID = val
 }
 
 // SetKaggleUsername sets the value of KaggleUsername.
-func (s *EventRequest) SetKaggleUsername(val string) {
+func (s *EventRequestWithFields) SetKaggleUsername(val string) {
 	s.KaggleUsername = val
 }
 
 // SetLeaderUID sets the value of LeaderUID.
-func (s *EventRequest) SetLeaderUID(val string) {
+func (s *EventRequestWithFields) SetLeaderUID(val string) {
 	s.LeaderUID = val
 }
 
 // SetStepikUID sets the value of StepikUID.
-func (s *EventRequest) SetStepikUID(val string) {
+func (s *EventRequestWithFields) SetStepikUID(val string) {
 	s.StepikUID = val
 }
 
 // SetTelegramID sets the value of TelegramID.
-func (s *EventRequest) SetTelegramID(val NilInt64) {
+func (s *EventRequestWithFields) SetTelegramID(val NilInt64) {
 	s.TelegramID = val
 }
 
 // SetVkUID sets the value of VkUID.
-func (s *EventRequest) SetVkUID(val string) {
+func (s *EventRequestWithFields) SetVkUID(val string) {
 	s.VkUID = val
 }
 
 // SetYandexUID sets the value of YandexUID.
-func (s *EventRequest) SetYandexUID(val string) {
+func (s *EventRequestWithFields) SetYandexUID(val string) {
 	s.YandexUID = val
 }
 
 // SetFields sets the value of Fields.
-func (s *EventRequest) SetFields(val []EventRequestFieldsItem) {
+func (s *EventRequestWithFields) SetFields(val []EventRequestWithFieldsFieldsItem) {
 	s.Fields = val
 }
 
-func (*EventRequest) updateEventRequestRes() {}
+func (*EventRequestWithFields) updateEventRequestRes() {}
 
-type EventRequestFieldsItem struct {
+type EventRequestWithFieldsFieldsItem struct {
 	FieldID     int32       `json:"field_id"`
 	ValueNumber OptInt32    `json:"value_number"`
 	ValueString string      `json:"value_string"`
@@ -4132,66 +5007,60 @@ type EventRequestFieldsItem struct {
 }
 
 // GetFieldID returns the value of FieldID.
-func (s *EventRequestFieldsItem) GetFieldID() int32 {
+func (s *EventRequestWithFieldsFieldsItem) GetFieldID() int32 {
 	return s.FieldID
 }
 
 // GetValueNumber returns the value of ValueNumber.
-func (s *EventRequestFieldsItem) GetValueNumber() OptInt32 {
+func (s *EventRequestWithFieldsFieldsItem) GetValueNumber() OptInt32 {
 	return s.ValueNumber
 }
 
 // GetValueString returns the value of ValueString.
-func (s *EventRequestFieldsItem) GetValueString() string {
+func (s *EventRequestWithFieldsFieldsItem) GetValueString() string {
 	return s.ValueString
 }
 
 // GetValueFile returns the value of ValueFile.
-func (s *EventRequestFieldsItem) GetValueFile() OptUUID {
+func (s *EventRequestWithFieldsFieldsItem) GetValueFile() OptUUID {
 	return s.ValueFile
 }
 
 // GetValueFiles returns the value of ValueFiles.
-func (s *EventRequestFieldsItem) GetValueFiles() []uuid.UUID {
+func (s *EventRequestWithFieldsFieldsItem) GetValueFiles() []uuid.UUID {
 	return s.ValueFiles
 }
 
 // SetFieldID sets the value of FieldID.
-func (s *EventRequestFieldsItem) SetFieldID(val int32) {
+func (s *EventRequestWithFieldsFieldsItem) SetFieldID(val int32) {
 	s.FieldID = val
 }
 
 // SetValueNumber sets the value of ValueNumber.
-func (s *EventRequestFieldsItem) SetValueNumber(val OptInt32) {
+func (s *EventRequestWithFieldsFieldsItem) SetValueNumber(val OptInt32) {
 	s.ValueNumber = val
 }
 
 // SetValueString sets the value of ValueString.
-func (s *EventRequestFieldsItem) SetValueString(val string) {
+func (s *EventRequestWithFieldsFieldsItem) SetValueString(val string) {
 	s.ValueString = val
 }
 
 // SetValueFile sets the value of ValueFile.
-func (s *EventRequestFieldsItem) SetValueFile(val OptUUID) {
+func (s *EventRequestWithFieldsFieldsItem) SetValueFile(val OptUUID) {
 	s.ValueFile = val
 }
 
 // SetValueFiles sets the value of ValueFiles.
-func (s *EventRequestFieldsItem) SetValueFiles(val []uuid.UUID) {
+func (s *EventRequestWithFieldsFieldsItem) SetValueFiles(val []uuid.UUID) {
 	s.ValueFiles = val
 }
 
 // Ref: #/components/schemas/EventRoute
 type EventRoute struct {
-	ID int32 `json:"id"`
 	// ID мероприятия.
 	EventID int32 `json:"event_id"`
 	RouteID int32 `json:"route_id"`
-}
-
-// GetID returns the value of ID.
-func (s *EventRoute) GetID() int32 {
-	return s.ID
 }
 
 // GetEventID returns the value of EventID.
@@ -4202,11 +5071,6 @@ func (s *EventRoute) GetEventID() int32 {
 // GetRouteID returns the value of RouteID.
 func (s *EventRoute) GetRouteID() int32 {
 	return s.RouteID
-}
-
-// SetID sets the value of ID.
-func (s *EventRoute) SetID(val int32) {
-	s.ID = val
 }
 
 // SetEventID sets the value of EventID.
@@ -4221,29 +5085,30 @@ func (s *EventRoute) SetRouteID(val int32) {
 
 // Ref: #/components/schemas/EventSignup
 type EventSignup struct {
-	Consents         []UserConsentKind    `json:"consents"`
-	Email            OptString            `json:"email"`
-	LastName         OptString            `json:"last_name"`
-	FirstName        OptString            `json:"first_name"`
-	MiddleName       OptString            `json:"middle_name"`
-	NoMiddleName     OptBool              `json:"no_middle_name"`
-	Birthday         OptDate              `json:"birthday"`
-	Address          OptString            `json:"address"`
-	Sex              OptUserSex           `json:"sex"`
-	Grade            OptInt8              `json:"grade"`
-	Snils            OptString            `json:"snils"`
-	AdultConfirm     OptInt32             `json:"adult_confirm"`
-	Phone            OptString            `json:"phone"`
-	PhoneUnconfirmed OptString            `json:"phone_unconfirmed"`
-	SessionToken     OptString            `json:"session_token"`
-	StepikUID        OptString            `json:"stepik_uid"`
-	GithubUID        OptString            `json:"github_uid"`
-	YandexUID        OptString            `json:"yandex_uid"`
-	LeaderUID        OptString            `json:"leader_uid"`
-	VkUID            OptString            `json:"vk_uid"`
-	TelegramID       OptInt64             `json:"telegram_id"`
-	KaggleUsername   OptString            `json:"kaggle_username"`
-	Fields           OptEventSignupFields `json:"fields"`
+	Consents             []UserConsentKind                  `json:"consents"`
+	Email                OptString                          `json:"email"`
+	LastName             OptString                          `json:"last_name"`
+	FirstName            OptString                          `json:"first_name"`
+	MiddleName           OptString                          `json:"middle_name"`
+	NoMiddleName         OptBool                            `json:"no_middle_name"`
+	Birthday             OptDate                            `json:"birthday"`
+	Address              OptString                          `json:"address"`
+	Sex                  OptUserSex                         `json:"sex"`
+	Grade                OptInt8                            `json:"grade"`
+	Snils                OptString                          `json:"snils"`
+	AdultConfirm         OptInt32                           `json:"adult_confirm"`
+	Phone                OptString                          `json:"phone"`
+	PhoneUnconfirmed     OptString                          `json:"phone_unconfirmed"`
+	SessionToken         OptString                          `json:"session_token"`
+	StepikUID            OptString                          `json:"stepik_uid"`
+	GithubUID            OptString                          `json:"github_uid"`
+	YandexUID            OptString                          `json:"yandex_uid"`
+	LeaderUID            OptString                          `json:"leader_uid"`
+	VkUID                OptString                          `json:"vk_uid"`
+	TelegramID           OptInt64                           `json:"telegram_id"`
+	KaggleUsername       OptString                          `json:"kaggle_username"`
+	Fields               OptEventSignupFields               `json:"fields"`
+	TeamAssignmentFields OptEventSignupTeamAssignmentFields `json:"team_assignment_fields"`
 }
 
 // GetConsents returns the value of Consents.
@@ -4361,6 +5226,11 @@ func (s *EventSignup) GetFields() OptEventSignupFields {
 	return s.Fields
 }
 
+// GetTeamAssignmentFields returns the value of TeamAssignmentFields.
+func (s *EventSignup) GetTeamAssignmentFields() OptEventSignupTeamAssignmentFields {
+	return s.TeamAssignmentFields
+}
+
 // SetConsents sets the value of Consents.
 func (s *EventSignup) SetConsents(val []UserConsentKind) {
 	s.Consents = val
@@ -4474,6 +5344,11 @@ func (s *EventSignup) SetKaggleUsername(val OptString) {
 // SetFields sets the value of Fields.
 func (s *EventSignup) SetFields(val OptEventSignupFields) {
 	s.Fields = val
+}
+
+// SetTeamAssignmentFields sets the value of TeamAssignmentFields.
+func (s *EventSignup) SetTeamAssignmentFields(val OptEventSignupTeamAssignmentFields) {
+	s.TeamAssignmentFields = val
 }
 
 // Ref: #/components/schemas/EventSignupConfirmed
@@ -4649,6 +5524,17 @@ func NewIntEventSignupFieldsItem(v int) EventSignupFieldsItem {
 type EventSignupNoContent struct{}
 
 func (*EventSignupNoContent) eventSignupRes() {}
+
+type EventSignupTeamAssignmentFields map[string]TeamAssignmentField
+
+func (s *EventSignupTeamAssignmentFields) init() EventSignupTeamAssignmentFields {
+	m := *s
+	if m == nil {
+		m = map[string]TeamAssignmentField{}
+		*s = m
+	}
+	return m
+}
 
 // Ref: #/components/schemas/EventSignupUpdate
 type EventSignupUpdate struct {
@@ -5206,6 +6092,9 @@ type GeodataAddress string
 
 type GeodataCity string
 
+// InviteOrganizationBrandNoContent is response for InviteOrganizationBrand operation.
+type InviteOrganizationBrandNoContent struct{}
+
 // IsOrganizationAdminForbidden is response for IsOrganizationAdmin operation.
 type IsOrganizationAdminForbidden struct{}
 
@@ -5223,70 +6112,6 @@ func (*IsOrganizationAdminOK) isOrganizationAdminRes() {}
 
 // IsTeamOwnerOK is response for IsTeamOwner operation.
 type IsTeamOwnerOK struct{}
-
-type IssueTokenError struct {
-	Error            string    `json:"error"`
-	ErrorDescription OptString `json:"error_description"`
-	ErrorURI         OptString `json:"error_uri"`
-}
-
-// GetError returns the value of Error.
-func (s *IssueTokenError) GetError() string {
-	return s.Error
-}
-
-// GetErrorDescription returns the value of ErrorDescription.
-func (s *IssueTokenError) GetErrorDescription() OptString {
-	return s.ErrorDescription
-}
-
-// GetErrorURI returns the value of ErrorURI.
-func (s *IssueTokenError) GetErrorURI() OptString {
-	return s.ErrorURI
-}
-
-// SetError sets the value of Error.
-func (s *IssueTokenError) SetError(val string) {
-	s.Error = val
-}
-
-// SetErrorDescription sets the value of ErrorDescription.
-func (s *IssueTokenError) SetErrorDescription(val OptString) {
-	s.ErrorDescription = val
-}
-
-// SetErrorURI sets the value of ErrorURI.
-func (s *IssueTokenError) SetErrorURI(val OptString) {
-	s.ErrorURI = val
-}
-
-// IssueTokenErrorStatusCode wraps IssueTokenError with StatusCode.
-type IssueTokenErrorStatusCode struct {
-	StatusCode int
-	Response   IssueTokenError
-}
-
-// GetStatusCode returns the value of StatusCode.
-func (s *IssueTokenErrorStatusCode) GetStatusCode() int {
-	return s.StatusCode
-}
-
-// GetResponse returns the value of Response.
-func (s *IssueTokenErrorStatusCode) GetResponse() IssueTokenError {
-	return s.Response
-}
-
-// SetStatusCode sets the value of StatusCode.
-func (s *IssueTokenErrorStatusCode) SetStatusCode(val int) {
-	s.StatusCode = val
-}
-
-// SetResponse sets the value of Response.
-func (s *IssueTokenErrorStatusCode) SetResponse(val IssueTokenError) {
-	s.Response = val
-}
-
-func (*IssueTokenErrorStatusCode) issueAccessTokenRes() {}
 
 type IssueTokenSuccess struct {
 	AccessToken  string    `json:"access_token"`
@@ -5455,32 +6280,6 @@ func (s *ListCalendarEventsOrderBy) UnmarshalText(data []byte) error {
 	}
 }
 
-// ListEventBrandsHeaders wraps []EventBrand with response headers.
-type ListEventBrandsHeaders struct {
-	XCount   int64
-	Response []EventBrand
-}
-
-// GetXCount returns the value of XCount.
-func (s *ListEventBrandsHeaders) GetXCount() int64 {
-	return s.XCount
-}
-
-// GetResponse returns the value of Response.
-func (s *ListEventBrandsHeaders) GetResponse() []EventBrand {
-	return s.Response
-}
-
-// SetXCount sets the value of XCount.
-func (s *ListEventBrandsHeaders) SetXCount(val int64) {
-	s.XCount = val
-}
-
-// SetResponse sets the value of Response.
-func (s *ListEventBrandsHeaders) SetResponse(val []EventBrand) {
-	s.Response = val
-}
-
 // ListEventDiplomaSettingsOKHeaders wraps []EventDiplomaSettingsWithRoles with response headers.
 type ListEventDiplomaSettingsOKHeaders struct {
 	XCount   int64
@@ -5507,29 +6306,137 @@ func (s *ListEventDiplomaSettingsOKHeaders) SetResponse(val []EventDiplomaSettin
 	s.Response = val
 }
 
-// ListEventRoutesOKHeaders wraps []EventRoute with response headers.
-type ListEventRoutesOKHeaders struct {
+// ListEventRequestsMetaOKHeaders wraps []EventRequestMeta with response headers.
+type ListEventRequestsMetaOKHeaders struct {
 	XCount   int64
-	Response []EventRoute
+	Response []EventRequestMeta
 }
 
 // GetXCount returns the value of XCount.
-func (s *ListEventRoutesOKHeaders) GetXCount() int64 {
+func (s *ListEventRequestsMetaOKHeaders) GetXCount() int64 {
 	return s.XCount
 }
 
 // GetResponse returns the value of Response.
-func (s *ListEventRoutesOKHeaders) GetResponse() []EventRoute {
+func (s *ListEventRequestsMetaOKHeaders) GetResponse() []EventRequestMeta {
 	return s.Response
 }
 
 // SetXCount sets the value of XCount.
-func (s *ListEventRoutesOKHeaders) SetXCount(val int64) {
+func (s *ListEventRequestsMetaOKHeaders) SetXCount(val int64) {
 	s.XCount = val
 }
 
 // SetResponse sets the value of Response.
-func (s *ListEventRoutesOKHeaders) SetResponse(val []EventRoute) {
+func (s *ListEventRequestsMetaOKHeaders) SetResponse(val []EventRequestMeta) {
+	s.Response = val
+}
+
+type ListEventRequestsMetaOrderBy string
+
+const (
+	ListEventRequestsMetaOrderByIDAsc  ListEventRequestsMetaOrderBy = "id_asc"
+	ListEventRequestsMetaOrderByIDDesc ListEventRequestsMetaOrderBy = "id_desc"
+)
+
+// AllValues returns all ListEventRequestsMetaOrderBy values.
+func (ListEventRequestsMetaOrderBy) AllValues() []ListEventRequestsMetaOrderBy {
+	return []ListEventRequestsMetaOrderBy{
+		ListEventRequestsMetaOrderByIDAsc,
+		ListEventRequestsMetaOrderByIDDesc,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ListEventRequestsMetaOrderBy) MarshalText() ([]byte, error) {
+	switch s {
+	case ListEventRequestsMetaOrderByIDAsc:
+		return []byte(s), nil
+	case ListEventRequestsMetaOrderByIDDesc:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ListEventRequestsMetaOrderBy) UnmarshalText(data []byte) error {
+	switch ListEventRequestsMetaOrderBy(data) {
+	case ListEventRequestsMetaOrderByIDAsc:
+		*s = ListEventRequestsMetaOrderByIDAsc
+		return nil
+	case ListEventRequestsMetaOrderByIDDesc:
+		*s = ListEventRequestsMetaOrderByIDDesc
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type ListEventTeamsOrderBy string
+
+const (
+	ListEventTeamsOrderByIDAsc  ListEventTeamsOrderBy = "id_asc"
+	ListEventTeamsOrderByIDDesc ListEventTeamsOrderBy = "id_desc"
+)
+
+// AllValues returns all ListEventTeamsOrderBy values.
+func (ListEventTeamsOrderBy) AllValues() []ListEventTeamsOrderBy {
+	return []ListEventTeamsOrderBy{
+		ListEventTeamsOrderByIDAsc,
+		ListEventTeamsOrderByIDDesc,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ListEventTeamsOrderBy) MarshalText() ([]byte, error) {
+	switch s {
+	case ListEventTeamsOrderByIDAsc:
+		return []byte(s), nil
+	case ListEventTeamsOrderByIDDesc:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ListEventTeamsOrderBy) UnmarshalText(data []byte) error {
+	switch ListEventTeamsOrderBy(data) {
+	case ListEventTeamsOrderByIDAsc:
+		*s = ListEventTeamsOrderByIDAsc
+		return nil
+	case ListEventTeamsOrderByIDDesc:
+		*s = ListEventTeamsOrderByIDDesc
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// ListEventsBrandsOKHeaders wraps []EventBrand with response headers.
+type ListEventsBrandsOKHeaders struct {
+	XCount   int64
+	Response []EventBrand
+}
+
+// GetXCount returns the value of XCount.
+func (s *ListEventsBrandsOKHeaders) GetXCount() int64 {
+	return s.XCount
+}
+
+// GetResponse returns the value of Response.
+func (s *ListEventsBrandsOKHeaders) GetResponse() []EventBrand {
+	return s.Response
+}
+
+// SetXCount sets the value of XCount.
+func (s *ListEventsBrandsOKHeaders) SetXCount(val int64) {
+	s.XCount = val
+}
+
+// SetResponse sets the value of Response.
+func (s *ListEventsBrandsOKHeaders) SetResponse(val []EventBrand) {
 	s.Response = val
 }
 
@@ -5817,6 +6724,32 @@ func (s *ListEventsOrderBy) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// ListEventsRoutesOKHeaders wraps []EventRoute with response headers.
+type ListEventsRoutesOKHeaders struct {
+	XCount   int64
+	Response []EventRoute
+}
+
+// GetXCount returns the value of XCount.
+func (s *ListEventsRoutesOKHeaders) GetXCount() int64 {
+	return s.XCount
+}
+
+// GetResponse returns the value of Response.
+func (s *ListEventsRoutesOKHeaders) GetResponse() []EventRoute {
+	return s.Response
+}
+
+// SetXCount sets the value of XCount.
+func (s *ListEventsRoutesOKHeaders) SetXCount(val int64) {
+	s.XCount = val
+}
+
+// SetResponse sets the value of Response.
+func (s *ListEventsRoutesOKHeaders) SetResponse(val []EventRoute) {
+	s.Response = val
 }
 
 // ListFileMetaOKHeaders wraps []FileMeta with response headers.
@@ -6377,6 +7310,9 @@ func (s *LoginSocialAuthOKHeaders) SetResponse(val LoginSocialAuthOK) {
 
 func (*LoginSocialAuthOKHeaders) loginSocialAuthRes() {}
 
+// LogoutAuthenticatedUserNoContent is response for LogoutAuthenticatedUser operation.
+type LogoutAuthenticatedUserNoContent struct{}
+
 type MutationLockPatched struct {
 	Active bool `json:"active"`
 }
@@ -6430,6 +7366,51 @@ func (o NilDateTime) Get() (v time.Time, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o NilDateTime) Or(d time.Time) time.Time {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilInt16 returns new NilInt16 with value set to v.
+func NewNilInt16(v int16) NilInt16 {
+	return NilInt16{
+		Value: v,
+	}
+}
+
+// NilInt16 is nullable int16.
+type NilInt16 struct {
+	Value int16
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilInt16) SetTo(v int16) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilInt16) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilInt16) SetToNull() {
+	o.Null = true
+	var v int16
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilInt16) Get() (v int16, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilInt16) Or(d int16) int16 {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -6526,6 +7507,51 @@ func (o NilInt64) Or(d int64) int64 {
 	return d
 }
 
+// NewNilString returns new NilString with value set to v.
+func NewNilString(v string) NilString {
+	return NilString{
+		Value: v,
+	}
+}
+
+// NilString is nullable string.
+type NilString struct {
+	Value string
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilString) SetTo(v string) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilString) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilString) SetToNull() {
+	o.Null = true
+	var v string
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilString) Get() (v string, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilString) Or(d string) string {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewNilTeamPersonWithUserPersonUser returns new NilTeamPersonWithUserPersonUser with value set to v.
 func NewNilTeamPersonWithUserPersonUser(v TeamPersonWithUserPersonUser) NilTeamPersonWithUserPersonUser {
 	return NilTeamPersonWithUserPersonUser{
@@ -6616,6 +7642,226 @@ func (o NilUUID) Or(d uuid.UUID) uuid.UUID {
 	return d
 }
 
+// NewNilUserSexRead returns new NilUserSexRead with value set to v.
+func NewNilUserSexRead(v UserSexRead) NilUserSexRead {
+	return NilUserSexRead{
+		Value: v,
+	}
+}
+
+// NilUserSexRead is nullable UserSexRead.
+type NilUserSexRead struct {
+	Value UserSexRead
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUserSexRead) SetTo(v UserSexRead) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUserSexRead) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilUserSexRead) SetToNull() {
+	o.Null = true
+	var v UserSexRead
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUserSexRead) Get() (v UserSexRead, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUserSexRead) Or(d UserSexRead) UserSexRead {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+type OAuthError struct {
+	Error            string    `json:"error"`
+	ErrorDescription OptString `json:"error_description"`
+	ErrorURI         OptString `json:"error_uri"`
+}
+
+// GetError returns the value of Error.
+func (s *OAuthError) GetError() string {
+	return s.Error
+}
+
+// GetErrorDescription returns the value of ErrorDescription.
+func (s *OAuthError) GetErrorDescription() OptString {
+	return s.ErrorDescription
+}
+
+// GetErrorURI returns the value of ErrorURI.
+func (s *OAuthError) GetErrorURI() OptString {
+	return s.ErrorURI
+}
+
+// SetError sets the value of Error.
+func (s *OAuthError) SetError(val string) {
+	s.Error = val
+}
+
+// SetErrorDescription sets the value of ErrorDescription.
+func (s *OAuthError) SetErrorDescription(val OptString) {
+	s.ErrorDescription = val
+}
+
+// SetErrorURI sets the value of ErrorURI.
+func (s *OAuthError) SetErrorURI(val OptString) {
+	s.ErrorURI = val
+}
+
+// OAuthErrorStatusCode wraps OAuthError with StatusCode.
+type OAuthErrorStatusCode struct {
+	StatusCode int
+	Response   OAuthError
+}
+
+// GetStatusCode returns the value of StatusCode.
+func (s *OAuthErrorStatusCode) GetStatusCode() int {
+	return s.StatusCode
+}
+
+// GetResponse returns the value of Response.
+func (s *OAuthErrorStatusCode) GetResponse() OAuthError {
+	return s.Response
+}
+
+// SetStatusCode sets the value of StatusCode.
+func (s *OAuthErrorStatusCode) SetStatusCode(val int) {
+	s.StatusCode = val
+}
+
+// SetResponse sets the value of Response.
+func (s *OAuthErrorStatusCode) SetResponse(val OAuthError) {
+	s.Response = val
+}
+
+func (*OAuthErrorStatusCode) authorizeClientRes()       {}
+func (*OAuthErrorStatusCode) issueAccessTokenRes()      {}
+func (*OAuthErrorStatusCode) validateAuthorizationRes() {}
+
+type OAuthToken struct {
+	// Статус активности токена.
+	Active bool `json:"active"`
+	// Авторизованный скоуп.
+	Scope string `json:"scope"`
+	// POSIX-время устаревания токена.
+	Exp int64 `json:"exp"`
+	// POSIX-время выпуска токена.
+	Iat int64 `json:"iat"`
+	// TalentID пользователя.
+	Sub OptInt32 `json:"sub"`
+}
+
+// GetActive returns the value of Active.
+func (s *OAuthToken) GetActive() bool {
+	return s.Active
+}
+
+// GetScope returns the value of Scope.
+func (s *OAuthToken) GetScope() string {
+	return s.Scope
+}
+
+// GetExp returns the value of Exp.
+func (s *OAuthToken) GetExp() int64 {
+	return s.Exp
+}
+
+// GetIat returns the value of Iat.
+func (s *OAuthToken) GetIat() int64 {
+	return s.Iat
+}
+
+// GetSub returns the value of Sub.
+func (s *OAuthToken) GetSub() OptInt32 {
+	return s.Sub
+}
+
+// SetActive sets the value of Active.
+func (s *OAuthToken) SetActive(val bool) {
+	s.Active = val
+}
+
+// SetScope sets the value of Scope.
+func (s *OAuthToken) SetScope(val string) {
+	s.Scope = val
+}
+
+// SetExp sets the value of Exp.
+func (s *OAuthToken) SetExp(val int64) {
+	s.Exp = val
+}
+
+// SetIat sets the value of Iat.
+func (s *OAuthToken) SetIat(val int64) {
+	s.Iat = val
+}
+
+// SetSub sets the value of Sub.
+func (s *OAuthToken) SetSub(val OptInt32) {
+	s.Sub = val
+}
+
+// NewOptAdminListTeamsOrderBy returns new OptAdminListTeamsOrderBy with value set to v.
+func NewOptAdminListTeamsOrderBy(v AdminListTeamsOrderBy) OptAdminListTeamsOrderBy {
+	return OptAdminListTeamsOrderBy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAdminListTeamsOrderBy is optional AdminListTeamsOrderBy.
+type OptAdminListTeamsOrderBy struct {
+	Value AdminListTeamsOrderBy
+	Set   bool
+}
+
+// IsSet returns true if OptAdminListTeamsOrderBy was set.
+func (o OptAdminListTeamsOrderBy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAdminListTeamsOrderBy) Reset() {
+	var v AdminListTeamsOrderBy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAdminListTeamsOrderBy) SetTo(v AdminListTeamsOrderBy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAdminListTeamsOrderBy) Get() (v AdminListTeamsOrderBy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAdminListTeamsOrderBy) Or(d AdminListTeamsOrderBy) AdminListTeamsOrderBy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptBool returns new OptBool with value set to v.
 func NewOptBool(v bool) OptBool {
 	return OptBool{
@@ -6656,6 +7902,52 @@ func (o OptBool) Get() (v bool, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptBool) Or(d bool) bool {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptBrandsOrderBy returns new OptBrandsOrderBy with value set to v.
+func NewOptBrandsOrderBy(v BrandsOrderBy) OptBrandsOrderBy {
+	return OptBrandsOrderBy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptBrandsOrderBy is optional BrandsOrderBy.
+type OptBrandsOrderBy struct {
+	Value BrandsOrderBy
+	Set   bool
+}
+
+// IsSet returns true if OptBrandsOrderBy was set.
+func (o OptBrandsOrderBy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptBrandsOrderBy) Reset() {
+	var v BrandsOrderBy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptBrandsOrderBy) SetTo(v BrandsOrderBy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptBrandsOrderBy) Get() (v BrandsOrderBy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptBrandsOrderBy) Or(d BrandsOrderBy) BrandsOrderBy {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -7030,6 +8322,52 @@ func (o OptEventFormat) Or(d EventFormat) EventFormat {
 	return d
 }
 
+// NewOptEventRequestStatus returns new OptEventRequestStatus with value set to v.
+func NewOptEventRequestStatus(v EventRequestStatus) OptEventRequestStatus {
+	return OptEventRequestStatus{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEventRequestStatus is optional EventRequestStatus.
+type OptEventRequestStatus struct {
+	Value EventRequestStatus
+	Set   bool
+}
+
+// IsSet returns true if OptEventRequestStatus was set.
+func (o OptEventRequestStatus) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEventRequestStatus) Reset() {
+	var v EventRequestStatus
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEventRequestStatus) SetTo(v EventRequestStatus) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEventRequestStatus) Get() (v EventRequestStatus, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEventRequestStatus) Or(d EventRequestStatus) EventRequestStatus {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptEventSignupFields returns new OptEventSignupFields with value set to v.
 func NewOptEventSignupFields(v EventSignupFields) OptEventSignupFields {
 	return OptEventSignupFields{
@@ -7070,6 +8408,52 @@ func (o OptEventSignupFields) Get() (v EventSignupFields, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptEventSignupFields) Or(d EventSignupFields) EventSignupFields {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptEventSignupTeamAssignmentFields returns new OptEventSignupTeamAssignmentFields with value set to v.
+func NewOptEventSignupTeamAssignmentFields(v EventSignupTeamAssignmentFields) OptEventSignupTeamAssignmentFields {
+	return OptEventSignupTeamAssignmentFields{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEventSignupTeamAssignmentFields is optional EventSignupTeamAssignmentFields.
+type OptEventSignupTeamAssignmentFields struct {
+	Value EventSignupTeamAssignmentFields
+	Set   bool
+}
+
+// IsSet returns true if OptEventSignupTeamAssignmentFields was set.
+func (o OptEventSignupTeamAssignmentFields) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEventSignupTeamAssignmentFields) Reset() {
+	var v EventSignupTeamAssignmentFields
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEventSignupTeamAssignmentFields) SetTo(v EventSignupTeamAssignmentFields) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEventSignupTeamAssignmentFields) Get() (v EventSignupTeamAssignmentFields, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEventSignupTeamAssignmentFields) Or(d EventSignupTeamAssignmentFields) EventSignupTeamAssignmentFields {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -7398,6 +8782,98 @@ func (o OptListCalendarEventsOrderBy) Or(d ListCalendarEventsOrderBy) ListCalend
 	return d
 }
 
+// NewOptListEventRequestsMetaOrderBy returns new OptListEventRequestsMetaOrderBy with value set to v.
+func NewOptListEventRequestsMetaOrderBy(v ListEventRequestsMetaOrderBy) OptListEventRequestsMetaOrderBy {
+	return OptListEventRequestsMetaOrderBy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptListEventRequestsMetaOrderBy is optional ListEventRequestsMetaOrderBy.
+type OptListEventRequestsMetaOrderBy struct {
+	Value ListEventRequestsMetaOrderBy
+	Set   bool
+}
+
+// IsSet returns true if OptListEventRequestsMetaOrderBy was set.
+func (o OptListEventRequestsMetaOrderBy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptListEventRequestsMetaOrderBy) Reset() {
+	var v ListEventRequestsMetaOrderBy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptListEventRequestsMetaOrderBy) SetTo(v ListEventRequestsMetaOrderBy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptListEventRequestsMetaOrderBy) Get() (v ListEventRequestsMetaOrderBy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptListEventRequestsMetaOrderBy) Or(d ListEventRequestsMetaOrderBy) ListEventRequestsMetaOrderBy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptListEventTeamsOrderBy returns new OptListEventTeamsOrderBy with value set to v.
+func NewOptListEventTeamsOrderBy(v ListEventTeamsOrderBy) OptListEventTeamsOrderBy {
+	return OptListEventTeamsOrderBy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptListEventTeamsOrderBy is optional ListEventTeamsOrderBy.
+type OptListEventTeamsOrderBy struct {
+	Value ListEventTeamsOrderBy
+	Set   bool
+}
+
+// IsSet returns true if OptListEventTeamsOrderBy was set.
+func (o OptListEventTeamsOrderBy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptListEventTeamsOrderBy) Reset() {
+	var v ListEventTeamsOrderBy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptListEventTeamsOrderBy) SetTo(v ListEventTeamsOrderBy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptListEventTeamsOrderBy) Get() (v ListEventTeamsOrderBy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptListEventTeamsOrderBy) Or(d ListEventTeamsOrderBy) ListEventTeamsOrderBy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptListEventsOrderBy returns new OptListEventsOrderBy with value set to v.
 func NewOptListEventsOrderBy(v ListEventsOrderBy) OptListEventsOrderBy {
 	return OptListEventsOrderBy{
@@ -7714,6 +9190,74 @@ func (o OptListUserTeamsOrderBy) Get() (v ListUserTeamsOrderBy, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptListUserTeamsOrderBy) Or(d ListUserTeamsOrderBy) ListUserTeamsOrderBy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilDate returns new OptNilDate with value set to v.
+func NewOptNilDate(v time.Time) OptNilDate {
+	return OptNilDate{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilDate is optional nullable time.Time.
+type OptNilDate struct {
+	Value time.Time
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilDate was set.
+func (o OptNilDate) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilDate) Reset() {
+	var v time.Time
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilDate) SetTo(v time.Time) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilDate) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilDate) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v time.Time
+	o.Value = v
+}
+
+// IsEmpty returns true if the field was omitted from the payload (not Set and not Null).
+func (o OptNilDate) IsEmpty() bool {
+	return !o.Set && !o.Null
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilDate) Get() (v time.Time, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilDate) Or(d time.Time) time.Time {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -8130,98 +9674,6 @@ func (o OptTeamContactLink) Or(d TeamContactLink) TeamContactLink {
 	return d
 }
 
-// NewOptTeamPersonAcceptApprove returns new OptTeamPersonAcceptApprove with value set to v.
-func NewOptTeamPersonAcceptApprove(v TeamPersonAcceptApprove) OptTeamPersonAcceptApprove {
-	return OptTeamPersonAcceptApprove{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptTeamPersonAcceptApprove is optional TeamPersonAcceptApprove.
-type OptTeamPersonAcceptApprove struct {
-	Value TeamPersonAcceptApprove
-	Set   bool
-}
-
-// IsSet returns true if OptTeamPersonAcceptApprove was set.
-func (o OptTeamPersonAcceptApprove) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptTeamPersonAcceptApprove) Reset() {
-	var v TeamPersonAcceptApprove
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptTeamPersonAcceptApprove) SetTo(v TeamPersonAcceptApprove) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptTeamPersonAcceptApprove) Get() (v TeamPersonAcceptApprove, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptTeamPersonAcceptApprove) Or(d TeamPersonAcceptApprove) TeamPersonAcceptApprove {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptTeamPersonAcceptValue returns new OptTeamPersonAcceptValue with value set to v.
-func NewOptTeamPersonAcceptValue(v TeamPersonAcceptValue) OptTeamPersonAcceptValue {
-	return OptTeamPersonAcceptValue{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptTeamPersonAcceptValue is optional TeamPersonAcceptValue.
-type OptTeamPersonAcceptValue struct {
-	Value TeamPersonAcceptValue
-	Set   bool
-}
-
-// IsSet returns true if OptTeamPersonAcceptValue was set.
-func (o OptTeamPersonAcceptValue) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptTeamPersonAcceptValue) Reset() {
-	var v TeamPersonAcceptValue
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptTeamPersonAcceptValue) SetTo(v TeamPersonAcceptValue) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptTeamPersonAcceptValue) Get() (v TeamPersonAcceptValue, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptTeamPersonAcceptValue) Or(d TeamPersonAcceptValue) TeamPersonAcceptValue {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptURI returns new OptURI with value set to v.
 func NewOptURI(v url.URL) OptURI {
 	return OptURI{
@@ -8358,6 +9810,76 @@ func (o OptUserSex) Or(d UserSex) UserSex {
 		return v
 	}
 	return d
+}
+
+// Ref: #/components/schemas/OrganizationBrandUpdate
+type OrganizationBrandUpdate struct {
+	PublicEntrance OptBool   `json:"public_entrance"`
+	Title          OptString `json:"title"`
+	Slug           OptString `json:"slug"`
+	Logo           OptString `json:"logo"`
+	URL            OptString `json:"url"`
+	Description    OptString `json:"description"`
+}
+
+// GetPublicEntrance returns the value of PublicEntrance.
+func (s *OrganizationBrandUpdate) GetPublicEntrance() OptBool {
+	return s.PublicEntrance
+}
+
+// GetTitle returns the value of Title.
+func (s *OrganizationBrandUpdate) GetTitle() OptString {
+	return s.Title
+}
+
+// GetSlug returns the value of Slug.
+func (s *OrganizationBrandUpdate) GetSlug() OptString {
+	return s.Slug
+}
+
+// GetLogo returns the value of Logo.
+func (s *OrganizationBrandUpdate) GetLogo() OptString {
+	return s.Logo
+}
+
+// GetURL returns the value of URL.
+func (s *OrganizationBrandUpdate) GetURL() OptString {
+	return s.URL
+}
+
+// GetDescription returns the value of Description.
+func (s *OrganizationBrandUpdate) GetDescription() OptString {
+	return s.Description
+}
+
+// SetPublicEntrance sets the value of PublicEntrance.
+func (s *OrganizationBrandUpdate) SetPublicEntrance(val OptBool) {
+	s.PublicEntrance = val
+}
+
+// SetTitle sets the value of Title.
+func (s *OrganizationBrandUpdate) SetTitle(val OptString) {
+	s.Title = val
+}
+
+// SetSlug sets the value of Slug.
+func (s *OrganizationBrandUpdate) SetSlug(val OptString) {
+	s.Slug = val
+}
+
+// SetLogo sets the value of Logo.
+func (s *OrganizationBrandUpdate) SetLogo(val OptString) {
+	s.Logo = val
+}
+
+// SetURL sets the value of URL.
+func (s *OrganizationBrandUpdate) SetURL(val OptString) {
+	s.URL = val
+}
+
+// SetDescription sets the value of Description.
+func (s *OrganizationBrandUpdate) SetDescription(val OptString) {
+	s.Description = val
 }
 
 // Ref: #/components/schemas/OrganizationEvent
@@ -8719,7 +10241,7 @@ type OrganizationEventCreate struct {
 	// Альтернативное название мероприятия.
 	AltTitle OptString `json:"alt_title"`
 	// Адрес online мероприятия.
-	URL OptURI `json:"url"`
+	URL OptString `json:"url"`
 	// Идентификатор типа мероприятия.
 	TypeID OptNilInt32 `json:"type_id"`
 	// Описание мероприятия.
@@ -8737,6 +10259,7 @@ type OrganizationEventCreate struct {
 	Keywords         OptString `json:"keywords"`
 	AchievementRoles []int32   `json:"achievement_roles"`
 	Brands           []int32   `json:"brands"`
+	Routes           []int32   `json:"routes"`
 }
 
 // GetOrganizationID returns the value of OrganizationID.
@@ -8860,7 +10383,7 @@ func (s *OrganizationEventCreate) GetAltTitle() OptString {
 }
 
 // GetURL returns the value of URL.
-func (s *OrganizationEventCreate) GetURL() OptURI {
+func (s *OrganizationEventCreate) GetURL() OptString {
 	return s.URL
 }
 
@@ -8902,6 +10425,11 @@ func (s *OrganizationEventCreate) GetAchievementRoles() []int32 {
 // GetBrands returns the value of Brands.
 func (s *OrganizationEventCreate) GetBrands() []int32 {
 	return s.Brands
+}
+
+// GetRoutes returns the value of Routes.
+func (s *OrganizationEventCreate) GetRoutes() []int32 {
+	return s.Routes
 }
 
 // SetOrganizationID sets the value of OrganizationID.
@@ -9025,7 +10553,7 @@ func (s *OrganizationEventCreate) SetAltTitle(val OptString) {
 }
 
 // SetURL sets the value of URL.
-func (s *OrganizationEventCreate) SetURL(val OptURI) {
+func (s *OrganizationEventCreate) SetURL(val OptString) {
 	s.URL = val
 }
 
@@ -9067,6 +10595,11 @@ func (s *OrganizationEventCreate) SetAchievementRoles(val []int32) {
 // SetBrands sets the value of Brands.
 func (s *OrganizationEventCreate) SetBrands(val []int32) {
 	s.Brands = val
+}
+
+// SetRoutes sets the value of Routes.
+func (s *OrganizationEventCreate) SetRoutes(val []int32) {
+	s.Routes = val
 }
 
 // Merged schema.
@@ -9119,7 +10652,7 @@ type OrganizationEventUpdate struct {
 	// Альтернативное название мероприятия.
 	AltTitle OptString `json:"alt_title"`
 	// Адрес online мероприятия.
-	URL OptURI `json:"url"`
+	URL OptString `json:"url"`
 	// Идентификатор типа мероприятия.
 	TypeID OptNilInt32 `json:"type_id"`
 	// Описание мероприятия.
@@ -9262,7 +10795,7 @@ func (s *OrganizationEventUpdate) GetAltTitle() OptString {
 }
 
 // GetURL returns the value of URL.
-func (s *OrganizationEventUpdate) GetURL() OptURI {
+func (s *OrganizationEventUpdate) GetURL() OptString {
 	return s.URL
 }
 
@@ -9427,7 +10960,7 @@ func (s *OrganizationEventUpdate) SetAltTitle(val OptString) {
 }
 
 // SetURL sets the value of URL.
-func (s *OrganizationEventUpdate) SetURL(val OptURI) {
+func (s *OrganizationEventUpdate) SetURL(val OptString) {
 	s.URL = val
 }
 
@@ -9681,8 +11214,6 @@ type OrganizationTeamCreate struct {
 	// Команда участвует в автораспределении.
 	AssignmentParticipation OptBool            `json:"assignment_participation"`
 	ContactLink             OptTeamContactLink `json:"contact_link"`
-	// ID мероприятия команды.
-	EventID int32 `json:"event_id"`
 }
 
 // GetOwnerID returns the value of OwnerID.
@@ -9710,11 +11241,6 @@ func (s *OrganizationTeamCreate) GetContactLink() OptTeamContactLink {
 	return s.ContactLink
 }
 
-// GetEventID returns the value of EventID.
-func (s *OrganizationTeamCreate) GetEventID() int32 {
-	return s.EventID
-}
-
 // SetOwnerID sets the value of OwnerID.
 func (s *OrganizationTeamCreate) SetOwnerID(val int32) {
 	s.OwnerID = val
@@ -9738,37 +11264,6 @@ func (s *OrganizationTeamCreate) SetAssignmentParticipation(val OptBool) {
 // SetContactLink sets the value of ContactLink.
 func (s *OrganizationTeamCreate) SetContactLink(val OptTeamContactLink) {
 	s.ContactLink = val
-}
-
-// SetEventID sets the value of EventID.
-func (s *OrganizationTeamCreate) SetEventID(val int32) {
-	s.EventID = val
-}
-
-// Ref: #/components/schemas/OrganizationTeamPersonUpdate
-type OrganizationTeamPersonUpdate struct {
-	OwnerAccepted OptTeamPersonAcceptValue   `json:"owner_accepted"`
-	UserAccepted  OptTeamPersonAcceptApprove `json:"user_accepted"`
-}
-
-// GetOwnerAccepted returns the value of OwnerAccepted.
-func (s *OrganizationTeamPersonUpdate) GetOwnerAccepted() OptTeamPersonAcceptValue {
-	return s.OwnerAccepted
-}
-
-// GetUserAccepted returns the value of UserAccepted.
-func (s *OrganizationTeamPersonUpdate) GetUserAccepted() OptTeamPersonAcceptApprove {
-	return s.UserAccepted
-}
-
-// SetOwnerAccepted sets the value of OwnerAccepted.
-func (s *OrganizationTeamPersonUpdate) SetOwnerAccepted(val OptTeamPersonAcceptValue) {
-	s.OwnerAccepted = val
-}
-
-// SetUserAccepted sets the value of UserAccepted.
-func (s *OrganizationTeamPersonUpdate) SetUserAccepted(val OptTeamPersonAcceptApprove) {
-	s.UserAccepted = val
 }
 
 // Ref: #/components/schemas/OrganizationTeamUpdate
@@ -10087,6 +11582,71 @@ func (s *QueueStatus) UnmarshalText(data []byte) error {
 	}
 }
 
+// ReadAuthenticatedUserOK represents sum type.
+type ReadAuthenticatedUserOK struct {
+	// Type selects the active sum variant, switch on this field.
+	Type     ReadAuthenticatedUserOKType
+	UserInfo UserInfo
+	User     User
+}
+
+// ReadAuthenticatedUserOKType is oneOf type of ReadAuthenticatedUserOK.
+type ReadAuthenticatedUserOKType string
+
+// Possible values for ReadAuthenticatedUserOKType.
+const (
+	UserInfoReadAuthenticatedUserOK ReadAuthenticatedUserOKType = "UserInfo"
+	UserReadAuthenticatedUserOK     ReadAuthenticatedUserOKType = "User"
+)
+
+// IsUserInfo reports whether ReadAuthenticatedUserOK is UserInfo.
+func (s ReadAuthenticatedUserOK) IsUserInfo() bool { return s.Type == UserInfoReadAuthenticatedUserOK }
+
+// IsUser reports whether ReadAuthenticatedUserOK is User.
+func (s ReadAuthenticatedUserOK) IsUser() bool { return s.Type == UserReadAuthenticatedUserOK }
+
+// SetUserInfo sets ReadAuthenticatedUserOK to UserInfo.
+func (s *ReadAuthenticatedUserOK) SetUserInfo(v UserInfo) {
+	s.Type = UserInfoReadAuthenticatedUserOK
+	s.UserInfo = v
+}
+
+// GetUserInfo returns UserInfo and true boolean if ReadAuthenticatedUserOK is UserInfo.
+func (s ReadAuthenticatedUserOK) GetUserInfo() (v UserInfo, ok bool) {
+	if !s.IsUserInfo() {
+		return v, false
+	}
+	return s.UserInfo, true
+}
+
+// NewUserInfoReadAuthenticatedUserOK returns new ReadAuthenticatedUserOK from UserInfo.
+func NewUserInfoReadAuthenticatedUserOK(v UserInfo) ReadAuthenticatedUserOK {
+	var s ReadAuthenticatedUserOK
+	s.SetUserInfo(v)
+	return s
+}
+
+// SetUser sets ReadAuthenticatedUserOK to User.
+func (s *ReadAuthenticatedUserOK) SetUser(v User) {
+	s.Type = UserReadAuthenticatedUserOK
+	s.User = v
+}
+
+// GetUser returns User and true boolean if ReadAuthenticatedUserOK is User.
+func (s ReadAuthenticatedUserOK) GetUser() (v User, ok bool) {
+	if !s.IsUser() {
+		return v, false
+	}
+	return s.User, true
+}
+
+// NewUserReadAuthenticatedUserOK returns new ReadAuthenticatedUserOK from User.
+func NewUserReadAuthenticatedUserOK(v User) ReadAuthenticatedUserOK {
+	var s ReadAuthenticatedUserOK
+	s.SetUser(v)
+	return s
+}
+
 // ReadEventDiplomaSettingsNoContent is response for ReadEventDiplomaSettings operation.
 type ReadEventDiplomaSettingsNoContent struct{}
 
@@ -10205,6 +11765,37 @@ func (s *RegionNameOK) GetName() string {
 // SetName sets the value of Name.
 func (s *RegionNameOK) SetName(val string) {
 	s.Name = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/RouteCreate
+type RouteCreate struct {
+	Title string `json:"title"`
+}
+
+// GetTitle returns the value of Title.
+func (s *RouteCreate) GetTitle() string {
+	return s.Title
+}
+
+// SetTitle sets the value of Title.
+func (s *RouteCreate) SetTitle(val string) {
+	s.Title = val
+}
+
+// Ref: #/components/schemas/RouteUpdate
+type RouteUpdate struct {
+	Title OptString `json:"title"`
+}
+
+// GetTitle returns the value of Title.
+func (s *RouteUpdate) GetTitle() OptString {
+	return s.Title
+}
+
+// SetTitle sets the value of Title.
+func (s *RouteUpdate) SetTitle(val OptString) {
+	s.Title = val
 }
 
 // Ref: #/components/schemas/Signup
@@ -10830,6 +12421,100 @@ func (s *TalentOAuth) SetRoles(val []string) {
 	s.Roles = val
 }
 
+// Ref: #/components/schemas/Route
+type TalentRoute struct {
+	ID    int32  `json:"id"`
+	Title string `json:"title"`
+}
+
+// GetID returns the value of ID.
+func (s *TalentRoute) GetID() int32 {
+	return s.ID
+}
+
+// GetTitle returns the value of Title.
+func (s *TalentRoute) GetTitle() string {
+	return s.Title
+}
+
+// SetID sets the value of ID.
+func (s *TalentRoute) SetID(val int32) {
+	s.ID = val
+}
+
+// SetTitle sets the value of Title.
+func (s *TalentRoute) SetTitle(val string) {
+	s.Title = val
+}
+
+// Ref: #/components/schemas/TeamAssignmentField
+type TeamAssignmentField struct {
+	Type  TeamAssignmentType `json:"type"`
+	Value float64            `json:"value"`
+}
+
+// GetType returns the value of Type.
+func (s *TeamAssignmentField) GetType() TeamAssignmentType {
+	return s.Type
+}
+
+// GetValue returns the value of Value.
+func (s *TeamAssignmentField) GetValue() float64 {
+	return s.Value
+}
+
+// SetType sets the value of Type.
+func (s *TeamAssignmentField) SetType(val TeamAssignmentType) {
+	s.Type = val
+}
+
+// SetValue sets the value of Value.
+func (s *TeamAssignmentField) SetValue(val float64) {
+	s.Value = val
+}
+
+// Ref: #/components/schemas/TeamAssignmentType
+type TeamAssignmentType string
+
+const (
+	TeamAssignmentTypeExact       TeamAssignmentType = "exact"
+	TeamAssignmentTypeApproximate TeamAssignmentType = "approximate"
+)
+
+// AllValues returns all TeamAssignmentType values.
+func (TeamAssignmentType) AllValues() []TeamAssignmentType {
+	return []TeamAssignmentType{
+		TeamAssignmentTypeExact,
+		TeamAssignmentTypeApproximate,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s TeamAssignmentType) MarshalText() ([]byte, error) {
+	switch s {
+	case TeamAssignmentTypeExact:
+		return []byte(s), nil
+	case TeamAssignmentTypeApproximate:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *TeamAssignmentType) UnmarshalText(data []byte) error {
+	switch TeamAssignmentType(data) {
+	case TeamAssignmentTypeExact:
+		*s = TeamAssignmentTypeExact
+		return nil
+	case TeamAssignmentTypeApproximate:
+		*s = TeamAssignmentTypeApproximate
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 type TeamContactLink url.URL
 
 // Ref: #/components/schemas/TeamPerson
@@ -10880,44 +12565,10 @@ func (s *TeamPerson) SetPersonID(val int32) {
 	s.PersonID = val
 }
 
+func (*TeamPerson) adminCreateTeamPersonRes() {}
 func (*TeamPerson) createEventTeamPersonRes() {}
 func (*TeamPerson) updateOwnerTeamPersonRes() {}
 func (*TeamPerson) updateUserTeamPersonRes()  {}
-
-// Ref: #/components/schemas/TeamPersonAcceptApprove
-type TeamPersonAcceptApprove string
-
-const (
-	TeamPersonAcceptApproveA TeamPersonAcceptApprove = "a"
-)
-
-// AllValues returns all TeamPersonAcceptApprove values.
-func (TeamPersonAcceptApprove) AllValues() []TeamPersonAcceptApprove {
-	return []TeamPersonAcceptApprove{
-		TeamPersonAcceptApproveA,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s TeamPersonAcceptApprove) MarshalText() ([]byte, error) {
-	switch s {
-	case TeamPersonAcceptApproveA:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *TeamPersonAcceptApprove) UnmarshalText(data []byte) error {
-	switch TeamPersonAcceptApprove(data) {
-	case TeamPersonAcceptApproveA:
-		*s = TeamPersonAcceptApproveA
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 // Ref: #/components/schemas/TeamPersonAcceptValue
 type TeamPersonAcceptValue string
@@ -11004,6 +12655,55 @@ func (s *TeamPersonAccepted) UnmarshalText(data []byte) error {
 		return nil
 	case TeamPersonAcceptedR:
 		*s = TeamPersonAcceptedR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/TeamPersonAcceptedFilter
+type TeamPersonAcceptedFilter string
+
+const (
+	TeamPersonAcceptedFilterMinus TeamPersonAcceptedFilter = "-"
+	TeamPersonAcceptedFilterA     TeamPersonAcceptedFilter = "a"
+	TeamPersonAcceptedFilterR     TeamPersonAcceptedFilter = "r"
+)
+
+// AllValues returns all TeamPersonAcceptedFilter values.
+func (TeamPersonAcceptedFilter) AllValues() []TeamPersonAcceptedFilter {
+	return []TeamPersonAcceptedFilter{
+		TeamPersonAcceptedFilterMinus,
+		TeamPersonAcceptedFilterA,
+		TeamPersonAcceptedFilterR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s TeamPersonAcceptedFilter) MarshalText() ([]byte, error) {
+	switch s {
+	case TeamPersonAcceptedFilterMinus:
+		return []byte(s), nil
+	case TeamPersonAcceptedFilterA:
+		return []byte(s), nil
+	case TeamPersonAcceptedFilterR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *TeamPersonAcceptedFilter) UnmarshalText(data []byte) error {
+	switch TeamPersonAcceptedFilter(data) {
+	case TeamPersonAcceptedFilterMinus:
+		*s = TeamPersonAcceptedFilterMinus
+		return nil
+	case TeamPersonAcceptedFilterA:
+		*s = TeamPersonAcceptedFilterA
+		return nil
+	case TeamPersonAcceptedFilterR:
+		*s = TeamPersonAcceptedFilterR
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -11301,6 +13001,8 @@ func (s *TeamPrivate) SetInviteCode(val OptString) {
 	s.InviteCode = val
 }
 
+func (*TeamPrivate) adminCreateTeamRes() {}
+func (*TeamPrivate) adminUpdateTeamRes() {}
 func (*TeamPrivate) createEventTeamRes() {}
 func (*TeamPrivate) createUserTeamRes()  {}
 func (*TeamPrivate) updateEventTeamRes() {}
@@ -11591,6 +13293,175 @@ func (s *TeamPublic) SetProjectID(val NilInt32) {
 }
 
 // Merged schema.
+// Ref: #/components/schemas/TeamPublicWithPersonCounters
+type TeamPublicWithPersonCounters struct {
+	// ID команды.
+	ID int32 `json:"id"`
+	// Дата создания.
+	CreatedAt time.Time `json:"created_at"`
+	// Дата обновления.
+	UpdatedAt time.Time `json:"updated_at"`
+	// Название команды.
+	Title string `json:"title"`
+	// Описание команды.
+	Description string `json:"description"`
+	// Команда участвует в автораспределении.
+	AssignmentParticipation bool `json:"assignment_participation"`
+	// Команда создана автораспределением.
+	CreatedByAssignment bool `json:"created_by_assignment"`
+	// ID мероприятия команды.
+	EventID NilInt32 `json:"event_id"`
+	// TalentID капитана команды.
+	OwnerID NilInt32 `json:"owner_id"`
+	// ID проекта команды.
+	ProjectID        NilInt32 `json:"project_id"`
+	PersonsCount     int64    `json:"persons_count"`
+	InvitesCount     int64    `json:"invites_count"`
+	RequestsCount    int64    `json:"requests_count"`
+	TeamPersonsCount int64    `json:"team_persons_count"`
+}
+
+// GetID returns the value of ID.
+func (s *TeamPublicWithPersonCounters) GetID() int32 {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *TeamPublicWithPersonCounters) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *TeamPublicWithPersonCounters) GetUpdatedAt() time.Time {
+	return s.UpdatedAt
+}
+
+// GetTitle returns the value of Title.
+func (s *TeamPublicWithPersonCounters) GetTitle() string {
+	return s.Title
+}
+
+// GetDescription returns the value of Description.
+func (s *TeamPublicWithPersonCounters) GetDescription() string {
+	return s.Description
+}
+
+// GetAssignmentParticipation returns the value of AssignmentParticipation.
+func (s *TeamPublicWithPersonCounters) GetAssignmentParticipation() bool {
+	return s.AssignmentParticipation
+}
+
+// GetCreatedByAssignment returns the value of CreatedByAssignment.
+func (s *TeamPublicWithPersonCounters) GetCreatedByAssignment() bool {
+	return s.CreatedByAssignment
+}
+
+// GetEventID returns the value of EventID.
+func (s *TeamPublicWithPersonCounters) GetEventID() NilInt32 {
+	return s.EventID
+}
+
+// GetOwnerID returns the value of OwnerID.
+func (s *TeamPublicWithPersonCounters) GetOwnerID() NilInt32 {
+	return s.OwnerID
+}
+
+// GetProjectID returns the value of ProjectID.
+func (s *TeamPublicWithPersonCounters) GetProjectID() NilInt32 {
+	return s.ProjectID
+}
+
+// GetPersonsCount returns the value of PersonsCount.
+func (s *TeamPublicWithPersonCounters) GetPersonsCount() int64 {
+	return s.PersonsCount
+}
+
+// GetInvitesCount returns the value of InvitesCount.
+func (s *TeamPublicWithPersonCounters) GetInvitesCount() int64 {
+	return s.InvitesCount
+}
+
+// GetRequestsCount returns the value of RequestsCount.
+func (s *TeamPublicWithPersonCounters) GetRequestsCount() int64 {
+	return s.RequestsCount
+}
+
+// GetTeamPersonsCount returns the value of TeamPersonsCount.
+func (s *TeamPublicWithPersonCounters) GetTeamPersonsCount() int64 {
+	return s.TeamPersonsCount
+}
+
+// SetID sets the value of ID.
+func (s *TeamPublicWithPersonCounters) SetID(val int32) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *TeamPublicWithPersonCounters) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *TeamPublicWithPersonCounters) SetUpdatedAt(val time.Time) {
+	s.UpdatedAt = val
+}
+
+// SetTitle sets the value of Title.
+func (s *TeamPublicWithPersonCounters) SetTitle(val string) {
+	s.Title = val
+}
+
+// SetDescription sets the value of Description.
+func (s *TeamPublicWithPersonCounters) SetDescription(val string) {
+	s.Description = val
+}
+
+// SetAssignmentParticipation sets the value of AssignmentParticipation.
+func (s *TeamPublicWithPersonCounters) SetAssignmentParticipation(val bool) {
+	s.AssignmentParticipation = val
+}
+
+// SetCreatedByAssignment sets the value of CreatedByAssignment.
+func (s *TeamPublicWithPersonCounters) SetCreatedByAssignment(val bool) {
+	s.CreatedByAssignment = val
+}
+
+// SetEventID sets the value of EventID.
+func (s *TeamPublicWithPersonCounters) SetEventID(val NilInt32) {
+	s.EventID = val
+}
+
+// SetOwnerID sets the value of OwnerID.
+func (s *TeamPublicWithPersonCounters) SetOwnerID(val NilInt32) {
+	s.OwnerID = val
+}
+
+// SetProjectID sets the value of ProjectID.
+func (s *TeamPublicWithPersonCounters) SetProjectID(val NilInt32) {
+	s.ProjectID = val
+}
+
+// SetPersonsCount sets the value of PersonsCount.
+func (s *TeamPublicWithPersonCounters) SetPersonsCount(val int64) {
+	s.PersonsCount = val
+}
+
+// SetInvitesCount sets the value of InvitesCount.
+func (s *TeamPublicWithPersonCounters) SetInvitesCount(val int64) {
+	s.InvitesCount = val
+}
+
+// SetRequestsCount sets the value of RequestsCount.
+func (s *TeamPublicWithPersonCounters) SetRequestsCount(val int64) {
+	s.RequestsCount = val
+}
+
+// SetTeamPersonsCount sets the value of TeamPersonsCount.
+func (s *TeamPublicWithPersonCounters) SetTeamPersonsCount(val int64) {
+	s.TeamPersonsCount = val
+}
+
+// Merged schema.
 // Ref: #/components/schemas/TeamPublicWithPersons
 type TeamPublicWithPersons struct {
 	// ID команды.
@@ -11726,6 +13597,142 @@ func (s *TeamPublicWithPersons) SetPersons(val []TeamPersonWithUser) {
 	s.Persons = val
 }
 
+// Merged schema.
+// Ref: #/components/schemas/TeamPublicWithPersonsCount
+type TeamPublicWithPersonsCount struct {
+	// ID команды.
+	ID int32 `json:"id"`
+	// Дата создания.
+	CreatedAt time.Time `json:"created_at"`
+	// Дата обновления.
+	UpdatedAt time.Time `json:"updated_at"`
+	// Название команды.
+	Title string `json:"title"`
+	// Описание команды.
+	Description string `json:"description"`
+	// Команда участвует в автораспределении.
+	AssignmentParticipation bool `json:"assignment_participation"`
+	// Команда создана автораспределением.
+	CreatedByAssignment bool `json:"created_by_assignment"`
+	// ID мероприятия команды.
+	EventID NilInt32 `json:"event_id"`
+	// TalentID капитана команды.
+	OwnerID NilInt32 `json:"owner_id"`
+	// ID проекта команды.
+	ProjectID    NilInt32 `json:"project_id"`
+	PersonsCount int64    `json:"persons_count"`
+}
+
+// GetID returns the value of ID.
+func (s *TeamPublicWithPersonsCount) GetID() int32 {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *TeamPublicWithPersonsCount) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *TeamPublicWithPersonsCount) GetUpdatedAt() time.Time {
+	return s.UpdatedAt
+}
+
+// GetTitle returns the value of Title.
+func (s *TeamPublicWithPersonsCount) GetTitle() string {
+	return s.Title
+}
+
+// GetDescription returns the value of Description.
+func (s *TeamPublicWithPersonsCount) GetDescription() string {
+	return s.Description
+}
+
+// GetAssignmentParticipation returns the value of AssignmentParticipation.
+func (s *TeamPublicWithPersonsCount) GetAssignmentParticipation() bool {
+	return s.AssignmentParticipation
+}
+
+// GetCreatedByAssignment returns the value of CreatedByAssignment.
+func (s *TeamPublicWithPersonsCount) GetCreatedByAssignment() bool {
+	return s.CreatedByAssignment
+}
+
+// GetEventID returns the value of EventID.
+func (s *TeamPublicWithPersonsCount) GetEventID() NilInt32 {
+	return s.EventID
+}
+
+// GetOwnerID returns the value of OwnerID.
+func (s *TeamPublicWithPersonsCount) GetOwnerID() NilInt32 {
+	return s.OwnerID
+}
+
+// GetProjectID returns the value of ProjectID.
+func (s *TeamPublicWithPersonsCount) GetProjectID() NilInt32 {
+	return s.ProjectID
+}
+
+// GetPersonsCount returns the value of PersonsCount.
+func (s *TeamPublicWithPersonsCount) GetPersonsCount() int64 {
+	return s.PersonsCount
+}
+
+// SetID sets the value of ID.
+func (s *TeamPublicWithPersonsCount) SetID(val int32) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *TeamPublicWithPersonsCount) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *TeamPublicWithPersonsCount) SetUpdatedAt(val time.Time) {
+	s.UpdatedAt = val
+}
+
+// SetTitle sets the value of Title.
+func (s *TeamPublicWithPersonsCount) SetTitle(val string) {
+	s.Title = val
+}
+
+// SetDescription sets the value of Description.
+func (s *TeamPublicWithPersonsCount) SetDescription(val string) {
+	s.Description = val
+}
+
+// SetAssignmentParticipation sets the value of AssignmentParticipation.
+func (s *TeamPublicWithPersonsCount) SetAssignmentParticipation(val bool) {
+	s.AssignmentParticipation = val
+}
+
+// SetCreatedByAssignment sets the value of CreatedByAssignment.
+func (s *TeamPublicWithPersonsCount) SetCreatedByAssignment(val bool) {
+	s.CreatedByAssignment = val
+}
+
+// SetEventID sets the value of EventID.
+func (s *TeamPublicWithPersonsCount) SetEventID(val NilInt32) {
+	s.EventID = val
+}
+
+// SetOwnerID sets the value of OwnerID.
+func (s *TeamPublicWithPersonsCount) SetOwnerID(val NilInt32) {
+	s.OwnerID = val
+}
+
+// SetProjectID sets the value of ProjectID.
+func (s *TeamPublicWithPersonsCount) SetProjectID(val NilInt32) {
+	s.ProjectID = val
+}
+
+// SetPersonsCount sets the value of PersonsCount.
+func (s *TeamPublicWithPersonsCount) SetPersonsCount(val int64) {
+	s.PersonsCount = val
+}
+
 type UUIDs []uuid.UUID
 
 func (*UUIDs) createMutationLockRes() {}
@@ -11843,6 +13850,361 @@ func (s *UploadFileReq) SetContentLength(val ContentLength) {
 	s.ContentLength = val
 }
 
+// Ref: #/components/schemas/User
+type User struct {
+	// TalentID.
+	ID int32 `json:"id"`
+	// Заполнены ли все необходимые для полной регистрации
+	// поля.
+	IsValid bool `json:"is_valid"`
+	// Статус администратора в старой системе прав.
+	IsSuperuser bool `json:"is_superuser"`
+	// Email.
+	Email string `json:"email"`
+	// СНИЛС.
+	Snils OptString `json:"snils"`
+	// Номер телефона.
+	Phone string `json:"phone"`
+	// Подтвержден ли номер телефона.
+	PhoneConfirmed bool `json:"phone_confirmed"`
+	// Фамилия.
+	LastName string `json:"last_name"`
+	// Имя.
+	FirstName string `json:"first_name"`
+	// Отчество.
+	MiddleName OptString `json:"middle_name"`
+	// Отсутствие отчества.
+	NoMiddleName OptBool `json:"no_middle_name"`
+	// URL аватара.
+	Avatar OptNilString   `json:"avatar"`
+	Sex    NilUserSexRead `json:"sex"`
+	// Дата рождения.
+	Birthday OptNilDate `json:"birthday"`
+	// Статус подтверждения родителей.
+	AdultConfirmed UserAdultConfirmed `json:"adult_confirmed"`
+	// Является нарушителем наличия согласия от родителей.
+	IsAdultConfirmIntruder OptBool `json:"is_adult_confirm_intruder"`
+	// Последний вход.
+	LastLogin time.Time `json:"last_login"`
+	// Дата регистрации.
+	DateJoined time.Time `json:"date_joined"`
+	// Опциональный ID [геоданных].
+	//
+	// [геоданных]: #tag/geodata/operation/ReadGeoData
+	GeoDataID NilInt32 `json:"geo_data_id"`
+	// Идентификатор текущего образования.
+	CurrentEducationID NilInt32 `json:"current_education_id"`
+	// Текущий класс/курс.
+	Grade NilInt16 `json:"grade"`
+	// Год начала учебы в первом классе.
+	FirstGradeYear NilInt32 `json:"first_grade_year"`
+	// Доступность публичной страницы.
+	PublicPageEnabled bool `json:"public_page_enabled"`
+	// Статус для публичной страницы.
+	StatusText string `json:"status_text"`
+	// Описание для публичной страницы.
+	About string `json:"about"`
+}
+
+// GetID returns the value of ID.
+func (s *User) GetID() int32 {
+	return s.ID
+}
+
+// GetIsValid returns the value of IsValid.
+func (s *User) GetIsValid() bool {
+	return s.IsValid
+}
+
+// GetIsSuperuser returns the value of IsSuperuser.
+func (s *User) GetIsSuperuser() bool {
+	return s.IsSuperuser
+}
+
+// GetEmail returns the value of Email.
+func (s *User) GetEmail() string {
+	return s.Email
+}
+
+// GetSnils returns the value of Snils.
+func (s *User) GetSnils() OptString {
+	return s.Snils
+}
+
+// GetPhone returns the value of Phone.
+func (s *User) GetPhone() string {
+	return s.Phone
+}
+
+// GetPhoneConfirmed returns the value of PhoneConfirmed.
+func (s *User) GetPhoneConfirmed() bool {
+	return s.PhoneConfirmed
+}
+
+// GetLastName returns the value of LastName.
+func (s *User) GetLastName() string {
+	return s.LastName
+}
+
+// GetFirstName returns the value of FirstName.
+func (s *User) GetFirstName() string {
+	return s.FirstName
+}
+
+// GetMiddleName returns the value of MiddleName.
+func (s *User) GetMiddleName() OptString {
+	return s.MiddleName
+}
+
+// GetNoMiddleName returns the value of NoMiddleName.
+func (s *User) GetNoMiddleName() OptBool {
+	return s.NoMiddleName
+}
+
+// GetAvatar returns the value of Avatar.
+func (s *User) GetAvatar() OptNilString {
+	return s.Avatar
+}
+
+// GetSex returns the value of Sex.
+func (s *User) GetSex() NilUserSexRead {
+	return s.Sex
+}
+
+// GetBirthday returns the value of Birthday.
+func (s *User) GetBirthday() OptNilDate {
+	return s.Birthday
+}
+
+// GetAdultConfirmed returns the value of AdultConfirmed.
+func (s *User) GetAdultConfirmed() UserAdultConfirmed {
+	return s.AdultConfirmed
+}
+
+// GetIsAdultConfirmIntruder returns the value of IsAdultConfirmIntruder.
+func (s *User) GetIsAdultConfirmIntruder() OptBool {
+	return s.IsAdultConfirmIntruder
+}
+
+// GetLastLogin returns the value of LastLogin.
+func (s *User) GetLastLogin() time.Time {
+	return s.LastLogin
+}
+
+// GetDateJoined returns the value of DateJoined.
+func (s *User) GetDateJoined() time.Time {
+	return s.DateJoined
+}
+
+// GetGeoDataID returns the value of GeoDataID.
+func (s *User) GetGeoDataID() NilInt32 {
+	return s.GeoDataID
+}
+
+// GetCurrentEducationID returns the value of CurrentEducationID.
+func (s *User) GetCurrentEducationID() NilInt32 {
+	return s.CurrentEducationID
+}
+
+// GetGrade returns the value of Grade.
+func (s *User) GetGrade() NilInt16 {
+	return s.Grade
+}
+
+// GetFirstGradeYear returns the value of FirstGradeYear.
+func (s *User) GetFirstGradeYear() NilInt32 {
+	return s.FirstGradeYear
+}
+
+// GetPublicPageEnabled returns the value of PublicPageEnabled.
+func (s *User) GetPublicPageEnabled() bool {
+	return s.PublicPageEnabled
+}
+
+// GetStatusText returns the value of StatusText.
+func (s *User) GetStatusText() string {
+	return s.StatusText
+}
+
+// GetAbout returns the value of About.
+func (s *User) GetAbout() string {
+	return s.About
+}
+
+// SetID sets the value of ID.
+func (s *User) SetID(val int32) {
+	s.ID = val
+}
+
+// SetIsValid sets the value of IsValid.
+func (s *User) SetIsValid(val bool) {
+	s.IsValid = val
+}
+
+// SetIsSuperuser sets the value of IsSuperuser.
+func (s *User) SetIsSuperuser(val bool) {
+	s.IsSuperuser = val
+}
+
+// SetEmail sets the value of Email.
+func (s *User) SetEmail(val string) {
+	s.Email = val
+}
+
+// SetSnils sets the value of Snils.
+func (s *User) SetSnils(val OptString) {
+	s.Snils = val
+}
+
+// SetPhone sets the value of Phone.
+func (s *User) SetPhone(val string) {
+	s.Phone = val
+}
+
+// SetPhoneConfirmed sets the value of PhoneConfirmed.
+func (s *User) SetPhoneConfirmed(val bool) {
+	s.PhoneConfirmed = val
+}
+
+// SetLastName sets the value of LastName.
+func (s *User) SetLastName(val string) {
+	s.LastName = val
+}
+
+// SetFirstName sets the value of FirstName.
+func (s *User) SetFirstName(val string) {
+	s.FirstName = val
+}
+
+// SetMiddleName sets the value of MiddleName.
+func (s *User) SetMiddleName(val OptString) {
+	s.MiddleName = val
+}
+
+// SetNoMiddleName sets the value of NoMiddleName.
+func (s *User) SetNoMiddleName(val OptBool) {
+	s.NoMiddleName = val
+}
+
+// SetAvatar sets the value of Avatar.
+func (s *User) SetAvatar(val OptNilString) {
+	s.Avatar = val
+}
+
+// SetSex sets the value of Sex.
+func (s *User) SetSex(val NilUserSexRead) {
+	s.Sex = val
+}
+
+// SetBirthday sets the value of Birthday.
+func (s *User) SetBirthday(val OptNilDate) {
+	s.Birthday = val
+}
+
+// SetAdultConfirmed sets the value of AdultConfirmed.
+func (s *User) SetAdultConfirmed(val UserAdultConfirmed) {
+	s.AdultConfirmed = val
+}
+
+// SetIsAdultConfirmIntruder sets the value of IsAdultConfirmIntruder.
+func (s *User) SetIsAdultConfirmIntruder(val OptBool) {
+	s.IsAdultConfirmIntruder = val
+}
+
+// SetLastLogin sets the value of LastLogin.
+func (s *User) SetLastLogin(val time.Time) {
+	s.LastLogin = val
+}
+
+// SetDateJoined sets the value of DateJoined.
+func (s *User) SetDateJoined(val time.Time) {
+	s.DateJoined = val
+}
+
+// SetGeoDataID sets the value of GeoDataID.
+func (s *User) SetGeoDataID(val NilInt32) {
+	s.GeoDataID = val
+}
+
+// SetCurrentEducationID sets the value of CurrentEducationID.
+func (s *User) SetCurrentEducationID(val NilInt32) {
+	s.CurrentEducationID = val
+}
+
+// SetGrade sets the value of Grade.
+func (s *User) SetGrade(val NilInt16) {
+	s.Grade = val
+}
+
+// SetFirstGradeYear sets the value of FirstGradeYear.
+func (s *User) SetFirstGradeYear(val NilInt32) {
+	s.FirstGradeYear = val
+}
+
+// SetPublicPageEnabled sets the value of PublicPageEnabled.
+func (s *User) SetPublicPageEnabled(val bool) {
+	s.PublicPageEnabled = val
+}
+
+// SetStatusText sets the value of StatusText.
+func (s *User) SetStatusText(val string) {
+	s.StatusText = val
+}
+
+// SetAbout sets the value of About.
+func (s *User) SetAbout(val string) {
+	s.About = val
+}
+
+// Статус подтверждения родителей.
+type UserAdultConfirmed string
+
+const (
+	UserAdultConfirmedEmpty UserAdultConfirmed = ""
+	UserAdultConfirmedU     UserAdultConfirmed = "u"
+	UserAdultConfirmedA     UserAdultConfirmed = "a"
+)
+
+// AllValues returns all UserAdultConfirmed values.
+func (UserAdultConfirmed) AllValues() []UserAdultConfirmed {
+	return []UserAdultConfirmed{
+		UserAdultConfirmedEmpty,
+		UserAdultConfirmedU,
+		UserAdultConfirmedA,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UserAdultConfirmed) MarshalText() ([]byte, error) {
+	switch s {
+	case UserAdultConfirmedEmpty:
+		return []byte(s), nil
+	case UserAdultConfirmedU:
+		return []byte(s), nil
+	case UserAdultConfirmedA:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UserAdultConfirmed) UnmarshalText(data []byte) error {
+	switch UserAdultConfirmed(data) {
+	case UserAdultConfirmedEmpty:
+		*s = UserAdultConfirmedEmpty
+		return nil
+	case UserAdultConfirmedU:
+		*s = UserAdultConfirmedU
+		return nil
+	case UserAdultConfirmedA:
+		*s = UserAdultConfirmedA
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/UserConsentKind
 type UserConsentKind string
 
@@ -11883,6 +14245,200 @@ func (s *UserConsentKind) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// Ref: #/components/schemas/UserInfo
+type UserInfo struct {
+	// TalentID.
+	ID int32 `json:"id"`
+	// Статус администратора в старой системе прав.
+	IsSuperuser bool `json:"is_superuser"`
+	// Email.
+	Email string `json:"email"`
+	// Номер телефона.
+	Phone string `json:"phone"`
+	// Подтвержден ли номер телефона.
+	PhoneConfirmed bool `json:"phone_confirmed"`
+	// Фамилия.
+	LastName string `json:"last_name"`
+	// Имя.
+	FirstName string `json:"first_name"`
+	// Отчество.
+	MiddleName OptString `json:"middle_name"`
+	// Отсутствие отчества.
+	NoMiddleName OptBool `json:"no_middle_name"`
+	// URL аватара.
+	Avatar OptNilString `json:"avatar"`
+}
+
+// GetID returns the value of ID.
+func (s *UserInfo) GetID() int32 {
+	return s.ID
+}
+
+// GetIsSuperuser returns the value of IsSuperuser.
+func (s *UserInfo) GetIsSuperuser() bool {
+	return s.IsSuperuser
+}
+
+// GetEmail returns the value of Email.
+func (s *UserInfo) GetEmail() string {
+	return s.Email
+}
+
+// GetPhone returns the value of Phone.
+func (s *UserInfo) GetPhone() string {
+	return s.Phone
+}
+
+// GetPhoneConfirmed returns the value of PhoneConfirmed.
+func (s *UserInfo) GetPhoneConfirmed() bool {
+	return s.PhoneConfirmed
+}
+
+// GetLastName returns the value of LastName.
+func (s *UserInfo) GetLastName() string {
+	return s.LastName
+}
+
+// GetFirstName returns the value of FirstName.
+func (s *UserInfo) GetFirstName() string {
+	return s.FirstName
+}
+
+// GetMiddleName returns the value of MiddleName.
+func (s *UserInfo) GetMiddleName() OptString {
+	return s.MiddleName
+}
+
+// GetNoMiddleName returns the value of NoMiddleName.
+func (s *UserInfo) GetNoMiddleName() OptBool {
+	return s.NoMiddleName
+}
+
+// GetAvatar returns the value of Avatar.
+func (s *UserInfo) GetAvatar() OptNilString {
+	return s.Avatar
+}
+
+// SetID sets the value of ID.
+func (s *UserInfo) SetID(val int32) {
+	s.ID = val
+}
+
+// SetIsSuperuser sets the value of IsSuperuser.
+func (s *UserInfo) SetIsSuperuser(val bool) {
+	s.IsSuperuser = val
+}
+
+// SetEmail sets the value of Email.
+func (s *UserInfo) SetEmail(val string) {
+	s.Email = val
+}
+
+// SetPhone sets the value of Phone.
+func (s *UserInfo) SetPhone(val string) {
+	s.Phone = val
+}
+
+// SetPhoneConfirmed sets the value of PhoneConfirmed.
+func (s *UserInfo) SetPhoneConfirmed(val bool) {
+	s.PhoneConfirmed = val
+}
+
+// SetLastName sets the value of LastName.
+func (s *UserInfo) SetLastName(val string) {
+	s.LastName = val
+}
+
+// SetFirstName sets the value of FirstName.
+func (s *UserInfo) SetFirstName(val string) {
+	s.FirstName = val
+}
+
+// SetMiddleName sets the value of MiddleName.
+func (s *UserInfo) SetMiddleName(val OptString) {
+	s.MiddleName = val
+}
+
+// SetNoMiddleName sets the value of NoMiddleName.
+func (s *UserInfo) SetNoMiddleName(val OptBool) {
+	s.NoMiddleName = val
+}
+
+// SetAvatar sets the value of Avatar.
+func (s *UserInfo) SetAvatar(val OptNilString) {
+	s.Avatar = val
+}
+
+// Ref: #/components/schemas/UserPublicInfo
+type UserPublicInfo struct {
+	ID         int32        `json:"id"`
+	Avatar     OptNilString `json:"avatar"`
+	LastName   string       `json:"last_name"`
+	FirstName  string       `json:"first_name"`
+	MiddleName OptString    `json:"middle_name"`
+	PublicPage bool         `json:"public_page"`
+}
+
+// GetID returns the value of ID.
+func (s *UserPublicInfo) GetID() int32 {
+	return s.ID
+}
+
+// GetAvatar returns the value of Avatar.
+func (s *UserPublicInfo) GetAvatar() OptNilString {
+	return s.Avatar
+}
+
+// GetLastName returns the value of LastName.
+func (s *UserPublicInfo) GetLastName() string {
+	return s.LastName
+}
+
+// GetFirstName returns the value of FirstName.
+func (s *UserPublicInfo) GetFirstName() string {
+	return s.FirstName
+}
+
+// GetMiddleName returns the value of MiddleName.
+func (s *UserPublicInfo) GetMiddleName() OptString {
+	return s.MiddleName
+}
+
+// GetPublicPage returns the value of PublicPage.
+func (s *UserPublicInfo) GetPublicPage() bool {
+	return s.PublicPage
+}
+
+// SetID sets the value of ID.
+func (s *UserPublicInfo) SetID(val int32) {
+	s.ID = val
+}
+
+// SetAvatar sets the value of Avatar.
+func (s *UserPublicInfo) SetAvatar(val OptNilString) {
+	s.Avatar = val
+}
+
+// SetLastName sets the value of LastName.
+func (s *UserPublicInfo) SetLastName(val string) {
+	s.LastName = val
+}
+
+// SetFirstName sets the value of FirstName.
+func (s *UserPublicInfo) SetFirstName(val string) {
+	s.FirstName = val
+}
+
+// SetMiddleName sets the value of MiddleName.
+func (s *UserPublicInfo) SetMiddleName(val OptString) {
+	s.MiddleName = val
+}
+
+// SetPublicPage sets the value of PublicPage.
+func (s *UserPublicInfo) SetPublicPage(val bool) {
+	s.PublicPage = val
 }
 
 // Ref: #/components/schemas/UserSex
@@ -11927,18 +14483,60 @@ func (s *UserSex) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/UserSexRead
+type UserSexRead string
+
+const (
+	UserSexReadM UserSexRead = "m"
+	UserSexReadW UserSexRead = "w"
+)
+
+// AllValues returns all UserSexRead values.
+func (UserSexRead) AllValues() []UserSexRead {
+	return []UserSexRead{
+		UserSexReadM,
+		UserSexReadW,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UserSexRead) MarshalText() ([]byte, error) {
+	switch s {
+	case UserSexReadM:
+		return []byte(s), nil
+	case UserSexReadW:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UserSexRead) UnmarshalText(data []byte) error {
+	switch UserSexRead(data) {
+	case UserSexReadM:
+		*s = UserSexReadM
+		return nil
+	case UserSexReadW:
+		*s = UserSexReadW
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/UserTeamPersonCreate
 type UserTeamPersonCreate struct {
-	InviteCode OptString `json:"invite_code"`
+	InviteCode NilString `json:"invite_code"`
 }
 
 // GetInviteCode returns the value of InviteCode.
-func (s *UserTeamPersonCreate) GetInviteCode() OptString {
+func (s *UserTeamPersonCreate) GetInviteCode() NilString {
 	return s.InviteCode
 }
 
 // SetInviteCode sets the value of InviteCode.
-func (s *UserTeamPersonCreate) SetInviteCode(val OptString) {
+func (s *UserTeamPersonCreate) SetInviteCode(val NilString) {
 	s.InviteCode = val
 }
 
@@ -11959,6 +14557,8 @@ func (s *UserTeamPersonUpdate) SetUserAccepted(val TeamPersonAcceptValue) {
 
 // ValidateAuthorizationOK is response for ValidateAuthorization operation.
 type ValidateAuthorizationOK struct{}
+
+func (*ValidateAuthorizationOK) validateAuthorizationRes() {}
 
 // ValidateTeamContactOK is response for ValidateTeamContact operation.
 type ValidateTeamContactOK struct{}
@@ -11983,8 +14583,11 @@ func (s *ValidationErrors) init() ValidationErrors {
 
 func (*ValidationErrors) adminCreateEventLimitRes() {}
 func (*ValidationErrors) adminCreateEventRes()      {}
+func (*ValidationErrors) adminCreateTeamPersonRes() {}
+func (*ValidationErrors) adminCreateTeamRes()       {}
 func (*ValidationErrors) adminUpdateEventLimitRes() {}
 func (*ValidationErrors) adminUpdateEventRes()      {}
+func (*ValidationErrors) adminUpdateTeamRes()       {}
 func (*ValidationErrors) confirmEventSignupRes()    {}
 func (*ValidationErrors) confirmSignupEmailRes()    {}
 func (*ValidationErrors) createEventLimitRes()      {}

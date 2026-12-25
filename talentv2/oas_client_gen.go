@@ -32,33 +32,237 @@ func trimTrailingSlashes(u *url.URL) {
 type Invoker interface {
 	// AddEventDiplomaRole invokes AddEventDiplomaRole operation.
 	//
-	// Добавление роли для диплома мероприятия.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Роль не найдена
 	//
 	// PUT /events/{event_id}/diploma-role/{role_id}
 	AddEventDiplomaRole(ctx context.Context, params AddEventDiplomaRoleParams) (AddEventDiplomaRoleRes, error)
+	// AdminCountTeams invokes AdminCountTeams operation.
+	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	//
+	// HEAD /admin/teams
+	AdminCountTeams(ctx context.Context, params AdminCountTeamsParams) (*AdminCountTeamsOK, error)
+	// AdminCreateAchievementRole invokes AdminCreateAchievementRole operation.
+	//
+	// Создание роли достижений.
+	//
+	// POST /admin/achievement-roles
+	AdminCreateAchievementRole(ctx context.Context, request *AchievementRoleCreate) (*AchievementRole, error)
+	// AdminCreateBrand invokes AdminCreateBrand operation.
+	//
+	// 	Код | Описание
+	// 	-------+---------------------------------------------------------------------------------------------------------------
+	// 	`422`  | Бренд с таким названием уже существует
+	// 	`422`  | Указанная в качестве владельца организация не найдена
+	// 	`422`  | Указанная в качестве владельца организация не подтверждена
+	//
+	// POST /admin/brands
+	AdminCreateBrand(ctx context.Context, request *AdminBrandCreate) (*Brand, error)
 	// AdminCreateEvent invokes AdminCreateEvent operation.
 	//
 	// Создание мероприятия администратором платформы.
 	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	//
 	// POST /admin/events
 	AdminCreateEvent(ctx context.Context, request *AdminEventCreate) (AdminCreateEventRes, error)
+	// AdminCreateEventAchievementRoles invokes AdminCreateEventAchievementRoles operation.
+	//
+	// Добавление ролей достижений в мероприятие.
+	//
+	// POST /admin/events/{event_id}/achievement-roles
+	AdminCreateEventAchievementRoles(ctx context.Context, request []int32, params AdminCreateEventAchievementRolesParams) ([]EventAchievementRole, error)
+	// AdminCreateEventBrands invokes AdminCreateEventBrands operation.
+	//
+	// Добавление брендов в мероприятие.
+	//
+	// POST /admin/events/{event_id}/brands
+	AdminCreateEventBrands(ctx context.Context, request []int32, params AdminCreateEventBrandsParams) ([]EventBrand, error)
 	// AdminCreateEventLimit invokes AdminCreateEventLimit operation.
 	//
 	// Создание ограничений мероприятия администратором
 	// платформы.
 	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Мероприятие не найдено
+	// 	`409`  | Ограничения для мероприятия уже созданы
+	//
 	// POST /admin/events/{event_id}/limit
 	AdminCreateEventLimit(ctx context.Context, request *EventLimitWrite, params AdminCreateEventLimitParams) (AdminCreateEventLimitRes, error)
+	// AdminCreateEventRoutes invokes AdminCreateEventRoutes operation.
+	//
+	// Добавление направлений в мероприятие.
+	//
+	// POST /admin/events/{event_id}/routes
+	AdminCreateEventRoutes(ctx context.Context, request []int32, params AdminCreateEventRoutesParams) ([]EventRoute, error)
+	// AdminCreateRoute invokes AdminCreateRoute operation.
+	//
+	// Создание направления.
+	//
+	// POST /admin/routes
+	AdminCreateRoute(ctx context.Context, request *RouteCreate) (*TalentRoute, error)
+	// AdminCreateTeam invokes AdminCreateTeam operation.
+	//
+	// 	Административная привилегия клиента не
+	// 	поддерживается
+	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	//
+	// POST /admin/teams
+	AdminCreateTeam(ctx context.Context, request *AdminTeamCreate) (AdminCreateTeamRes, error)
+	// AdminCreateTeamPerson invokes AdminCreateTeamPerson operation.
+	//
+	// Добавление в команду участника администратором
+	// платформы.
+	//
+	// Участник создается сразу в подтержденном статусе.
+	// Если запись с таким пользователем уже существует, то
+	// она переводится в статус подтвержденной.
+	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Команда не найдена
+	// 	`409`  | У добавляемого пользователя уже имеется команда на мероприятии
+	// 	`422`  | Невалидный идентификатор пользователя
+	//
+	// POST /admin/teams/{team_id}/persons
+	AdminCreateTeamPerson(ctx context.Context, request *AdminCreateTeamPersonReq, params AdminCreateTeamPersonParams) (AdminCreateTeamPersonRes, error)
+	// AdminDeleteAchievementRole invokes AdminDeleteAchievementRole operation.
+	//
+	// Удаление роли достижений.
+	//
+	// DELETE /admin/achievement-roles/{achievement_role_id}
+	AdminDeleteAchievementRole(ctx context.Context, params AdminDeleteAchievementRoleParams) error
+	// AdminDeleteBrand invokes AdminDeleteBrand operation.
+	//
+	// Удаление бренда.
+	//
+	// DELETE /admin/brands/{brand_id}
+	AdminDeleteBrand(ctx context.Context, params AdminDeleteBrandParams) error
+	// AdminDeleteEventAchievementRoles invokes AdminDeleteEventAchievementRoles operation.
+	//
+	// Удаление ролей достижений из мероприятия.
+	//
+	// DELETE /admin/events/{event_id}/achievement-roles
+	AdminDeleteEventAchievementRoles(ctx context.Context, request []int32, params AdminDeleteEventAchievementRolesParams) error
+	// AdminDeleteEventBrands invokes AdminDeleteEventBrands operation.
+	//
+	// Удаление брендов из мероприятия.
+	//
+	// DELETE /admin/events/{event_id}/brands
+	AdminDeleteEventBrands(ctx context.Context, request []int32, params AdminDeleteEventBrandsParams) error
 	// AdminDeleteEventLimit invokes AdminDeleteEventLimit operation.
 	//
 	// Удаление ограничений мероприятия администратором
 	// платформы.
 	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Ограничения мероприятия не найдены
+	//
 	// DELETE /admin/events/{event_id}/limit
 	AdminDeleteEventLimit(ctx context.Context, params AdminDeleteEventLimitParams) error
+	// AdminDeleteEventRoutes invokes AdminDeleteEventRoutes operation.
+	//
+	// Удаление направлений из мероприятия.
+	//
+	// DELETE /admin/events/{event_id}/routes
+	AdminDeleteEventRoutes(ctx context.Context, request []int32, params AdminDeleteEventRoutesParams) error
+	// AdminDeleteRoute invokes AdminDeleteRoute operation.
+	//
+	// Удаление направления.
+	//
+	// DELETE /admin/routes/{route_id}
+	AdminDeleteRoute(ctx context.Context, params AdminDeleteRouteParams) error
+	// AdminDeleteTeam invokes AdminDeleteTeam operation.
+	//
+	// 	Административная привилегия клиента не
+	// 	поддерживается
+	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Команда не найдена
+	//
+	// DELETE /admin/teams/{team_id}
+	AdminDeleteTeam(ctx context.Context, params AdminDeleteTeamParams) error
+	// AdminDeleteTeamPerson invokes AdminDeleteTeamPerson operation.
+	//
+	// Удаление записи из команды не зависимо от статуса ее
+	// участия в команде.
+	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Команда не найдена
+	// 	`404`  | Участник команды не найден
+	//
+	// DELETE /admin/teams/{team_id}/persons/{team_person_id}
+	AdminDeleteTeamPerson(ctx context.Context, params AdminDeleteTeamPersonParams) error
+	// AdminListTeams invokes AdminListTeams operation.
+	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	//
+	// GET /admin/teams
+	AdminListTeams(ctx context.Context, params AdminListTeamsParams) (*AdminListTeamsOKHeaders, error)
+	// AdminReadBrandCode invokes AdminReadBrandCode operation.
+	//
+	// Чтение кода приглашения.
+	//
+	// GET /admin/brands/{brand_id}/invite/code
+	AdminReadBrandCode(ctx context.Context, params AdminReadBrandCodeParams) (string, error)
+	// AdminReadTeam invokes AdminReadTeam operation.
+	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Команда не найдена
+	//
+	// GET /admin/teams/{team_id}
+	AdminReadTeam(ctx context.Context, params AdminReadTeamParams) (*TeamPrivateWithPersons, error)
+	// AdminRenewBrandCode invokes AdminRenewBrandCode operation.
+	//
+	// Генерация нового кода приглашения.
+	//
+	// PATCH /admin/brands/{brand_id}/invite/code
+	AdminRenewBrandCode(ctx context.Context, params AdminRenewBrandCodeParams) (string, error)
+	// AdminUpdateAchievementRole invokes AdminUpdateAchievementRole operation.
+	//
+	// Обновление роли достижений.
+	//
+	// PATCH /admin/achievement-roles/{achievement_role_id}
+	AdminUpdateAchievementRole(ctx context.Context, request *AchievementRoleUpdate, params AdminUpdateAchievementRoleParams) (*AchievementRole, error)
+	// AdminUpdateBrand invokes AdminUpdateBrand operation.
+	//
+	// Обновление бренда.
+	//
+	// PATCH /admin/brands/{brand_id}
+	AdminUpdateBrand(ctx context.Context, request *AdminBrandUpdate, params AdminUpdateBrandParams) (*Brand, error)
 	// AdminUpdateEvent invokes AdminUpdateEvent operation.
 	//
 	// Обновление мероприятия администратором платформы.
+	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Мероприятие не найдено
 	//
 	// PATCH /admin/events/{event_id}
 	AdminUpdateEvent(ctx context.Context, request *AdminEventUpdate, params AdminUpdateEventParams) (AdminUpdateEventRes, error)
@@ -67,12 +271,41 @@ type Invoker interface {
 	// Обновление ограничений мероприятия администратором
 	// платформы.
 	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Ограничения мероприятия не найдены
+	//
 	// PATCH /admin/events/{event_id}/limit
 	AdminUpdateEventLimit(ctx context.Context, request *EventLimitWrite, params AdminUpdateEventLimitParams) (AdminUpdateEventLimitRes, error)
+	// AdminUpdateRoute invokes AdminUpdateRoute operation.
+	//
+	// Обновление направления.
+	//
+	// PATCH /admin/routes/{route_id}
+	AdminUpdateRoute(ctx context.Context, request *RouteUpdate, params AdminUpdateRouteParams) (*TalentRoute, error)
+	// AdminUpdateTeam invokes AdminUpdateTeam operation.
+	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором платформы
+	// 	`404`  | Команда не найдена
+	// 	`409`  | У назначаемого капитаном пользователя уже имеется команда на мероприятии
+	// 	`409`  | Команда с таким названием уже имеется на мероприятии
+	//
+	// PATCH /admin/teams/{team_id}
+	AdminUpdateTeam(ctx context.Context, request *AdminTeamUpdate, params AdminUpdateTeamParams) (AdminUpdateTeamRes, error)
 	// ArchiveEventRequestsFiles invokes ArchiveEventRequestsFiles operation.
 	//
 	// Обязательно нужно указать один из параметров: `field_id`
 	// или `request_id`.
+	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации мероприятия
+	// 	`404`  | Мероприятие не найдено
+	// 	`422`  | Обязателен для указания параметр field_id или request_id
 	//
 	// GET /events/{event_id}/requests-files
 	ArchiveEventRequestsFiles(ctx context.Context, params ArchiveEventRequestsFilesParams) (*ArchiveEventRequestsFilesOKHeaders, error)
@@ -81,8 +314,15 @@ type Invoker interface {
 	// Пользователь авторизует доступ клиента к ресурсам
 	// пользователя.
 	//
+	// [RFC 6749]
+	//
+	// При наличии ошибки, в зависимости от ее причины, она
+	// может быть возвращена и как `400` и как `302` ответ.
+	//
+	// [RFC 6749]: https://www.rfc-editor.org/info/rfc6749/#section-4.1.1
+	//
 	// POST /oauth/authorize
-	AuthorizeClient(ctx context.Context) (*AuthorizeClientFound, error)
+	AuthorizeClient(ctx context.Context) (AuthorizeClientRes, error)
 	// CancelEventDeferredNotification invokes CancelEventDeferredNotification operation.
 	//
 	// Перевод уведомления из статуса `pending` в статус `canceled`.
@@ -90,17 +330,28 @@ type Invoker interface {
 	// Если уведомление в статусе `pending` не найдено, будет
 	// возвращен `404` ответ.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Уведомление доступное для отмены не найдено
+	// 	`409`  | Уведомление заблокировано выполнением его отправки
+	//
 	// DELETE /events/{event_id}/deferred-notification
 	CancelEventDeferredNotification(ctx context.Context, params CancelEventDeferredNotificationParams) (*EventDeferredNotification, error)
 	// CheckUserConsent invokes CheckUserConsent operation.
 	//
-	// Проверка наличия согласия пользователя.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Аутентифицированный пользователь не соответствует параметру talent_id
 	//
 	// HEAD /users/{talent_id}/consents/{kind}
 	CheckUserConsent(ctx context.Context, params CheckUserConsentParams) (CheckUserConsentRes, error)
 	// CityName invokes CityName operation.
 	//
-	// Название города по ФИАС ID.
+	// 	Код | Описание
+	// 	-------+---------------------------
+	// 	`404`  | ФИАС не найден
 	//
 	// GET /geo/fias/city/{fias}
 	CityName(ctx context.Context, params CityNameParams) (*CityNameOK, error)
@@ -115,21 +366,35 @@ type Invoker interface {
 	// Для предварительной валидации запроса, без
 	// подтверждения заявки, нужно указать параметр `dry_run=true`.
 	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------
+	// 	`404`  | Заявка для подтверждения не найдена
+	//
 	// POST /events/confirm-signup/{event_request_id}/{token}
 	ConfirmEventSignup(ctx context.Context, request OptConfirmEventSignupReq, params ConfirmEventSignupParams) (ConfirmEventSignupRes, error)
 	// ConfirmFileUpload invokes ConfirmFileUpload operation.
 	//
-	// Подтверждение загрузки файла.
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------------
+	// 	`403`  | Файл не принадлежит аутентифицированному пользователю
+	// 	`404`  | Файл не найден
 	//
 	// POST /files/{file_id}/confirm-upload
 	ConfirmFileUpload(ctx context.Context, params ConfirmFileUploadParams) (*FileMeta, error)
 	// ConfirmSignupEmail invokes ConfirmSignupEmail operation.
 	//
-	// Завершение регистрации пользователя подтверждением
-	// почты.
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------------------
+	// 	`409`  | Конфликт вызванный гонкой регистрации с одинаковыми учетными данными
 	//
 	// POST /auth/confirm-email/{uid}/{token}
 	ConfirmSignupEmail(ctx context.Context, params ConfirmSignupEmailParams) (ConfirmSignupEmailRes, error)
+	// CountEventTeams invokes CountEventTeams operation.
+	//
+	// Счетчик команд на мероприятии.
+	//
+	// HEAD /events/{event_id}/teams
+	CountEventTeams(ctx context.Context, params CountEventTeamsParams) (*CountEventTeamsOK, error)
 	// CountEvents invokes CountEvents operation.
 	//
 	// Счетчик мероприятий.
@@ -145,17 +410,41 @@ type Invoker interface {
 	// Пустой же массив приведет к созданию мероприятия без
 	// ролей.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	//
 	// POST /events
 	CreateEvent(ctx context.Context, request *OrganizationEventCreate) (CreateEventRes, error)
+	// CreateEventAchievementRoles invokes CreateEventAchievementRoles operation.
+	//
+	// Добавление ролей достижений в мероприятие.
+	//
+	// POST /events/{event_id}/achievement-roles
+	CreateEventAchievementRoles(ctx context.Context, request []int32, params CreateEventAchievementRolesParams) ([]EventAchievementRole, error)
+	// CreateEventBrands invokes CreateEventBrands operation.
+	//
+	// Добавление брендов в мероприятие.
+	//
+	// POST /events/{event_id}/brands
+	CreateEventBrands(ctx context.Context, request []int32, params CreateEventBrandsParams) ([]EventBrand, error)
 	// CreateEventDeferredNotification invokes CreateEventDeferredNotification operation.
 	//
-	// Создание отложенного уведомления.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Мероприятие не найдено
+	// 	`409`  | Уведомление для мероприятия уже существует
 	//
 	// POST /events/{event_id}/deferred-notification
 	CreateEventDeferredNotification(ctx context.Context, request *CreateEventDeferredNotificationReq, params CreateEventDeferredNotificationParams) (*EventDeferredNotification, error)
 	// CreateEventDiplomaSettings invokes CreateEventDiplomaSettings operation.
 	//
-	// Создание настроек дипломов мероприятия.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Мероприятие не найдено
+	// 	`409`  | Настройки дипломов для мероприятия уже существуют
 	//
 	// POST /events/{event_id}/diploma-settings
 	CreateEventDiplomaSettings(ctx context.Context, request *CreateEventDiplomaSettingsReq, params CreateEventDiplomaSettingsParams) (*EventDiplomaSettings, error)
@@ -164,13 +453,23 @@ type Invoker interface {
 	// Создание ограничений мероприятия администратором его
 	// организации.
 	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации мероприятия
+	// 	`404`  | Мероприятие не найдено
+	// 	`409`  | Ограничения для мероприятия уже созданы
+	//
 	// POST /events/{event_id}/limit
 	CreateEventLimit(ctx context.Context, request *EventLimitWrite, params CreateEventLimitParams) (CreateEventLimitRes, error)
+	// CreateEventRoutes invokes CreateEventRoutes operation.
+	//
+	// Добавление направлений в мероприятие.
+	//
+	// POST /events/{event_id}/routes
+	CreateEventRoutes(ctx context.Context, request []int32, params CreateEventRoutesParams) ([]EventRoute, error)
 	// CreateEventTeam invokes CreateEventTeam operation.
 	//
 	// Администратор организации создает команду на
-	// мероприятие. В качестве капитана команды и участников
-	// указываются пользователи, имеющие заявку на это
 	// мероприятие.
 	//
 	// POST /events/{event_id}/teams
@@ -178,19 +477,38 @@ type Invoker interface {
 	// CreateEventTeamPerson invokes CreateEventTeamPerson operation.
 	//
 	// Добавление в команду участника мероприятия
-	// администратором организации.
+	// администратором организации. Участник создается
+	// сразу в подтержденном статусе. Если запись с таким
+	// пользователем уже существует, то она переводится в
+	// статус подтвержденной.
+	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`403`  | Команда не связана с мероприятием
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Команда не найдена
+	// 	`409`  | У добавляемого пользователя уже имеется команда на мероприятии
+	// 	`422`  | Невалидный идентификатор пользователя
 	//
 	// POST /events/{event_id}/teams/{team_id}/persons
 	CreateEventTeamPerson(ctx context.Context, request *CreateEventTeamPersonReq, params CreateEventTeamPersonParams) (CreateEventTeamPersonRes, error)
 	// CreateFileMeta invokes CreateFileMeta operation.
 	//
-	// Создание файла.
+	// 	Код | Описание
+	// 	-------+---------------------------------------------------------------------------
+	// 	`413`  | Размер файла превышает допустимый лимит
+	// 	`422`  | Некорректный content_type
 	//
 	// POST /files
 	CreateFileMeta(ctx context.Context, request *CreateFileMetaReq) (*CreateFileMetaCreated, error)
 	// CreateFileReference invokes CreateFileReference operation.
 	//
-	// Добавление ссылки на файл.
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------------
+	// 	`403`  | Файл не принадлежит аутентифицированному пользователю
+	// 	`404`  | Файл не найден
+	// 	`409`  | Связь файла с объектом уже существует
 	//
 	// PUT /files/{file_id}/references/{object_id}
 	CreateFileReference(ctx context.Context, params CreateFileReferenceParams) (*FileReference, error)
@@ -209,6 +527,11 @@ type Invoker interface {
 	// 	организации, указываемой в свойстве `organization_id` тела
 	// 	запроса.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`409`  | Тематика уже добавлена в организацию
+	//
 	// POST /organization-subjects
 	CreateOrganizationSubject(ctx context.Context, request *OrganizationSubjectBody) (*OrganizationSubject, error)
 	// CreateUserTeam invokes CreateUserTeam operation.
@@ -216,6 +539,19 @@ type Invoker interface {
 	// Создание команды от аутентифицированного
 	// пользователя. Пользователь становится и ее капитаном
 	// и ее первым участником.
+	//
+	// 	Код | Описание
+	// 	-------+--------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Мероприятие завершено
+	// 	`404`  | Команда не найдена
+	// 	`409`  | У пользователя уже имеется команда на мероприятии
+	// 	`409`  | Команда с таким названием уже имеется на мероприятии
+	// 	`422`  | Невалидный идентификатор мероприятия
+	// 	`422`  | Невалидная контактная ссылка
+	// 	`422`  | Невалидное название команды
+	// 	`422`  | Мероприятие не допускает командного участия
+	// 	`422`  | Мероприятие не допускает управления параметром `assignment_participation`
+	// 	`422`  | Название команды уже занято на мероприятии
 	//
 	// POST /users/me/teams
 	CreateUserTeam(ctx context.Context, request *OwnerTeamCreate) (CreateUserTeamRes, error)
@@ -237,8 +573,33 @@ type Invoker interface {
 	//  - на запрос от самого участника, может вернуться уже
 	//    имеющаяся заявка на участие, отклоненная капитаном.
 	//
+	// 	Код | Описание
+	// 	-------+------------------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является капитаном команды
+	// 	`403`  | Мероприятие команды завершено
+	// 	`404`  | Команда не найдена
+	// 	`409`  | У добавляемого пользователя уже имеется команда на мероприятии
+	// 	`422`  | Указан невалидный ID пользователя
+	// 	`422`  | Указан неправильный инвайт-код
+	// 	`422`  | У добавляемого пользователя отсутствует заявка на мероприятие команды
+	// 	`422`  | Достижение допустимого количества участников команды
+	// 	`422`  | Достижение допустимого количества приглашений в команду
+	// 	`422`  | Достижение допустимого количества запросов в команды для пользователя
+	//
 	// POST /users/me/teams/{team_id}/persons
 	CreateUserTeamPerson(ctx context.Context, request CreateUserTeamPersonReq, params CreateUserTeamPersonParams) (CreateUserTeamPersonRes, error)
+	// DeleteEventAchievementRoles invokes DeleteEventAchievementRoles operation.
+	//
+	// Удаление ролей достижений из мероприятия.
+	//
+	// DELETE /events/{event_id}/achievement-roles
+	DeleteEventAchievementRoles(ctx context.Context, request []int32, params DeleteEventAchievementRolesParams) error
+	// DeleteEventBrands invokes DeleteEventBrands operation.
+	//
+	// Удаление брендов из мероприятия.
+	//
+	// DELETE /events/{event_id}/brands
+	DeleteEventBrands(ctx context.Context, request []int32, params DeleteEventBrandsParams) error
 	// DeleteEventDiplomaRole invokes DeleteEventDiplomaRole operation.
 	//
 	// Удаление роли для диплома мероприятия.
@@ -250,17 +611,68 @@ type Invoker interface {
 	// Удаление ограничений мероприятия администратором его
 	// организации.
 	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации мероприятия
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Ограничения мероприятия не найдены
+	//
 	// DELETE /events/{event_id}/limit
 	DeleteEventLimit(ctx context.Context, params DeleteEventLimitParams) error
+	// DeleteEventRoutes invokes DeleteEventRoutes operation.
+	//
+	// Удаление направлений из мероприятия.
+	//
+	// DELETE /events/{event_id}/routes
+	DeleteEventRoutes(ctx context.Context, request []int32, params DeleteEventRoutesParams) error
+	// DeleteEventTeam invokes DeleteEventTeam operation.
+	//
+	// Удаление команды администратором организатора
+	// мероприятия.
+	//
+	// Команда удаляется не смотря на наличие в ней
+	// участников.
+	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`403`  | Команда не связана с мероприятием
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Команда не найдена
+	//
+	// DELETE /events/{event_id}/teams/{team_id}
+	DeleteEventTeam(ctx context.Context, params DeleteEventTeamParams) error
+	// DeleteEventTeamPerson invokes DeleteEventTeamPerson operation.
+	//
+	// Удаление записи из команды не зависимо от статуса ее
+	// участия в команде.
+	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`403`  | Команда не связана с мероприятием
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Команда не найдена
+	// 	`404`  | Участник команды не найден
+	//
+	// DELETE /events/{event_id}/teams/{team_id}/persons/{team_person_id}
+	DeleteEventTeamPerson(ctx context.Context, params DeleteEventTeamPersonParams) error
 	// DeleteFileReference invokes DeleteFileReference operation.
 	//
-	// Удаление ссылки на файл.
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------------
+	// 	`403`  | Файл не принадлежит аутентифицированному пользователю
+	// 	`404`  | Файл не найден
+	// 	`404`  | Ссылка не найдена
 	//
 	// DELETE /files/{file_id}/references/{object_id}
 	DeleteFileReference(ctx context.Context, params DeleteFileReferenceParams) error
 	// DeleteMutationLock invokes DeleteMutationLock operation.
 	//
-	// Удаление блокировки.
+	// 	Код | Описание
+	// 	-------+---------------------------------------------------------------------------------------------------
+	// 	`403`  | У клиента отсутствует доступ на изменение блокировки
+	// 	`404`  | Блокировка не найдена
 	//
 	// DELETE /mutation-locks/{object_namespace}/{object_key}
 	DeleteMutationLock(ctx context.Context, params DeleteMutationLockParams) error
@@ -270,6 +682,13 @@ type Invoker interface {
 	//
 	// К удалению доступны только команды не содержащие
 	// других, помимо капитана, участников.
+	//
+	// 	Код | Описание
+	// 	-------+---------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является капитаном команды
+	// 	`403`  | Мероприятие завершено
+	// 	`403`  | В команде имеются участники
+	// 	`404`  | Команда не найдена
 	//
 	// DELETE /users/me/teams/{team_id}
 	DeleteUserTeam(ctx context.Context, params DeleteUserTeamParams) error
@@ -283,11 +702,24 @@ type Invoker interface {
 	// удаление, в случае появления такой гонки, будет
 	// возвращен 409 ответ.
 	//
+	// 	Код | Описание
+	// 	-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Удаляемая авторизация является единственным способом аутентификации для пользователя
+	// 	`409`  | Конфликт с конкурирующим запросом внесения изменений в учетные данные пользователя
+	//
 	// POST /auth/disconnect/{provider}/{uid}
 	DisconnectSocialAuth(ctx context.Context, params DisconnectSocialAuthParams) error
+	// EnterOrganizationBrand invokes EnterOrganizationBrand operation.
+	//
+	// Вступление организации в публичный бренд.
+	//
+	// POST /organizations/{organization_id}/brands/{brand_id}/enter
+	EnterOrganizationBrand(ctx context.Context, params EnterOrganizationBrandParams) error
 	// EventDeferredNotificationTemplateID invokes EventDeferredNotificationTemplateID operation.
 	//
-	// Идентификатор шаблона отложенного уведомления.
+	// 	Код | Описание
+	// 	-------+------------------------------------------------------
+	// 	`404`  | Шаблон уведомления не найден
 	//
 	// GET /event-deferred-notification-templates/{name}
 	EventDeferredNotificationTemplateID(ctx context.Context, params EventDeferredNotificationTemplateIDParams) (EventDeferredNotificationTemplateID, error)
@@ -305,6 +737,11 @@ type Invoker interface {
 	// Параметр `email` недопускается в аутентифицированных
 	// запросах.
 	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------
+	// 	`403`  | Доступ к мероприятию ограничен
+	// 	`404`  | Мероприятие не найдено
+	//
 	// POST /events/{event_id}/signup
 	EventSignup(ctx context.Context, request *EventSignup, params EventSignupParams) (EventSignupRes, error)
 	// ExistsEventDeferredNotification invokes ExistsEventDeferredNotification operation.
@@ -313,6 +750,34 @@ type Invoker interface {
 	//
 	// HEAD /events/{event_id}/deferred-notification
 	ExistsEventDeferredNotification(ctx context.Context, params ExistsEventDeferredNotificationParams) (ExistsEventDeferredNotificationRes, error)
+	// IntrospectToken invokes IntrospectToken operation.
+	//
+	// Запрос информации о состоянии токена.
+	//
+	// Реализация отличается от [RFC7662] возможностью проверки
+	// авторизационного токена.
+	//
+	// В стандартном режиме передается тело запроса в
+	// формате `application/x-www-form-urlencoded`. В этом теле обязательно
+	// дожен быть указан параметр `token`.
+	//
+	// В альтернативном режиме тело запроса не передается
+	// вовсе, заголовок `Content-Type` отсутствует. Проверяется
+	// токен использованный для авторизации запроса, тот, что
+	// указан в заголовке `Authorization`. Следовательно, если
+	// запрос прошел авторизацию, то токен в ответе всегда
+	// будет иметь активный статус.
+	//
+	// [RFC7662]: https://www.rfc-editor.org/info/rfc7662/
+	//
+	// POST /oauth/introspect
+	IntrospectToken(ctx context.Context) (*OAuthToken, error)
+	// InviteOrganizationBrand invokes InviteOrganizationBrand operation.
+	//
+	// Вступление организации в бренд по приглашению.
+	//
+	// POST /organizations/{organization_id}/brands/{brand_id}/invite
+	InviteOrganizationBrand(ctx context.Context, params InviteOrganizationBrandParams) error
 	// IsOrganizationAdmin invokes IsOrganizationAdmin operation.
 	//
 	// Проверка наличия административных прав в организации.
@@ -322,6 +787,11 @@ type Invoker interface {
 	// IsTeamOwner invokes IsTeamOwner operation.
 	//
 	// Является ли пользователь капитаном указанной команды.
+	//
+	// 	Код | Описание
+	// 	-------+---------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является капитаном команды
+	// 	`404`  | Команда не найдена
 	//
 	// POST /users/me/teams/{team_id}/is-owner
 	IsTeamOwner(ctx context.Context, params IsTeamOwnerParams) error
@@ -336,15 +806,29 @@ type Invoker interface {
 	//
 	// Реализованные гранты:
 	//
+	//  - [authorization_code]
+	//  - [authorization_code + PKCE]
 	//  - [client_credentials]
+	//  - [refresh_token]
 	//
-	// Скоупы, указанные в мета-данных сервера, не
-	// поддерживаются грантом `client_credentials`.
+	// # Особенности реализации `client_credentials`
 	//
-	// [client_credentials]: https://tools.ietf.org/html/rfc6749#section-4.4
+	//  - Не поддерживаются скоупы.
+	//  - Не возвращается `refresh_token`, только `access_token`.
+	//
+	// [authorization_code]: https://www.rfc-editor.org/info/rfc6749/#section-4.1
+	// [authorization_code + PKCE]: https://www.rfc-editor.org/info/rfc7636/
+	// [client_credentials]: https://www.rfc-editor.org/info/rfc6749/#section-4.4
+	// [refresh_token]: https://www.rfc-editor.org/info/rfc6749/#section-6
 	//
 	// POST /oauth/issue-token
 	IssueAccessToken(ctx context.Context) (IssueAccessTokenRes, error)
+	// ListAchievementRoles invokes ListAchievementRoles operation.
+	//
+	// Список ролей достижений.
+	//
+	// GET /achievement-roles
+	ListAchievementRoles(ctx context.Context, params ListAchievementRolesParams) ([]AchievementRole, error)
 	// ListAddAchievementEvents invokes ListAddAchievementEvents operation.
 	//
 	// Мероприятия, доступные для добавления достижения
@@ -352,18 +836,36 @@ type Invoker interface {
 	//
 	// GET /events/addachievement
 	ListAddAchievementEvents(ctx context.Context, params ListAddAchievementEventsParams) (*ListAddAchievementEventsHeaders, error)
+	// ListBrandUsingOrganizations invokes ListBrandUsingOrganizations operation.
+	//
+	// Список организаций, использующих бренд.
+	//
+	// GET /brands/{brand_id}/used_by
+	ListBrandUsingOrganizations(ctx context.Context, params ListBrandUsingOrganizationsParams) ([]OrganizationMeta, error)
+	// ListBrands invokes ListBrands operation.
+	//
+	// Список брендов.
+	//
+	// GET /brands
+	ListBrands(ctx context.Context, params ListBrandsParams) ([]Brand, error)
 	// ListCalendarEvents invokes ListCalendarEvents operation.
 	//
 	// Список мероприятий для календаря.
 	//
 	// GET /events/calendar
 	ListCalendarEvents(ctx context.Context, params ListCalendarEventsParams) (*ListCalendarEventsHeaders, error)
+	// ListEventAchievementRoles invokes ListEventAchievementRoles operation.
+	//
+	// Список ролей достижений мероприятия.
+	//
+	// GET /events/{event_id}/achievement-roles
+	ListEventAchievementRoles(ctx context.Context, params ListEventAchievementRolesParams) ([]EventAchievementRole, error)
 	// ListEventBrands invokes ListEventBrands operation.
 	//
-	// Список брендированных мероприятий.
+	// Список брендов мероприятия.
 	//
-	// GET /event-brands
-	ListEventBrands(ctx context.Context, params ListEventBrandsParams) (*ListEventBrandsHeaders, error)
+	// GET /events/{event_id}/brands
+	ListEventBrands(ctx context.Context, params ListEventBrandsParams) ([]EventBrand, error)
 	// ListEventDiplomaSettings invokes ListEventDiplomaSettings operation.
 	//
 	// Список настроек дипломов мероприятий.
@@ -376,12 +878,34 @@ type Invoker interface {
 	//
 	// GET /events/{event_id}/fields
 	ListEventFields(ctx context.Context, params ListEventFieldsParams) ([]EventFieldListed, error)
+	// ListEventRequestsMeta invokes ListEventRequestsMeta operation.
+	//
+	// Обобщенный список заявок на мероприятия.
+	//
+	// Требуется указать по меньшей мере один из параметров:
+	//
+	//  - `event_id`
+	//  - `team_id`
+	//  - `user_id`
+	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------
+	// 	`400`  | Отсутствует один из обязательных параметров
+	//
+	// GET /events/requests
+	ListEventRequestsMeta(ctx context.Context, params ListEventRequestsMetaParams) (*ListEventRequestsMetaOKHeaders, error)
 	// ListEventRoutes invokes ListEventRoutes operation.
 	//
-	// Список направлений мероприятий.
+	// Список направлений мероприятия.
 	//
-	// GET /event-routes
-	ListEventRoutes(ctx context.Context, params ListEventRoutesParams) (*ListEventRoutesOKHeaders, error)
+	// GET /events/{event_id}/routes
+	ListEventRoutes(ctx context.Context, params ListEventRoutesParams) ([]EventRoute, error)
+	// ListEventTeams invokes ListEventTeams operation.
+	//
+	// Список команд на мероприятии.
+	//
+	// GET /events/{event_id}/teams
+	ListEventTeams(ctx context.Context, params ListEventTeamsParams) ([]TeamPublicWithPersonsCount, error)
 	// ListEvents invokes ListEvents operation.
 	//
 	// Если не указан критерий сортировки результатов `order_by`,
@@ -401,8 +925,24 @@ type Invoker interface {
 	//  - вариант `order_by=relevant` доступен только при указании
 	//    параметра `search`.
 	//
+	// 	Код | Описание
+	// 	-------+--------------------------------------------------------------------------------------------------
+	// 	`422`  | Параметр id_offset недопустим с указанным значением order_by
+	//
 	// GET /events
 	ListEvents(ctx context.Context, params ListEventsParams) (*ListEventsHeaders, error)
+	// ListEventsBrands invokes ListEventsBrands operation.
+	//
+	// Список брендированных мероприятий.
+	//
+	// GET /event-brands
+	ListEventsBrands(ctx context.Context, params ListEventsBrandsParams) (*ListEventsBrandsOKHeaders, error)
+	// ListEventsRoutes invokes ListEventsRoutes operation.
+	//
+	// Список направлений мероприятий.
+	//
+	// GET /event-routes
+	ListEventsRoutes(ctx context.Context, params ListEventsRoutesParams) (*ListEventsRoutesOKHeaders, error)
 	// ListFileMeta invokes ListFileMeta operation.
 	//
 	// # Неаутентифицированный запрос публичных файлов
@@ -416,8 +956,20 @@ type Invoker interface {
 	// При несоблюдении какого-либо из условий, возвращается
 	// `401` ответ.
 	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------------------------
+	// 	`401`  | Для запроса без file_id необходимо пройти аутентификацию
+	// 	`401`  | Для запроса приватных файлов требуется пройти аутентификацию
+	//
 	// GET /files
 	ListFileMeta(ctx context.Context, params ListFileMetaParams) (*ListFileMetaOKHeaders, error)
+	// ListOrganizationBrands invokes ListOrganizationBrands operation.
+	//
+	// Список брендов, как управляемых организацией, так и в
+	// которые она вступила.
+	//
+	// GET /organizations/{organization_id}/brands
+	ListOrganizationBrands(ctx context.Context, params ListOrganizationBrandsParams) ([]Brand, error)
 	// ListOrganizationEvents invokes ListOrganizationEvents operation.
 	//
 	// Список мероприятий организации.
@@ -432,13 +984,24 @@ type Invoker interface {
 	ListOrganizationSubjects(ctx context.Context, params ListOrganizationSubjectsParams) (*ListOrganizationSubjectsHeaders, error)
 	// ListOrganizations invokes ListOrganizations operation.
 	//
-	// Список организаций.
+	// 	Код | Описание
+	// 	-------+--------------------------------------------------------------------------------------------------
+	// 	`422`  | Параметр id_offset недопустим с указанным значением order_by
 	//
 	// GET /organizations
 	ListOrganizations(ctx context.Context, params ListOrganizationsParams) (*ListOrganizationsHeaders, error)
+	// ListRoutes invokes ListRoutes operation.
+	//
+	// Список направлений.
+	//
+	// GET /routes
+	ListRoutes(ctx context.Context, params ListRoutesParams) ([]TalentRoute, error)
 	// ListSocialAuths invokes ListSocialAuths operation.
 	//
-	// Список авторизаций пользователя в соц. сетях.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Аутентифицированный пользователь не соответствует параметру talent_id
+	// 	`403`  | У клиента отсутствуют привилегии для совершения запроса
 	//
 	// GET /social-auths/{talent_id}
 	ListSocialAuths(ctx context.Context, params ListSocialAuthsParams) (*ListSocialAuthsOKHeaders, error)
@@ -456,7 +1019,9 @@ type Invoker interface {
 	ListTeams(ctx context.Context, params ListTeamsParams) ([]TeamPublic, error)
 	// ListUserConsents invokes ListUserConsents operation.
 	//
-	// Список согласий пользователя.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Аутентифицированный пользователь не соответствует параметру talent_id
 	//
 	// GET /users/{talent_id}/consents
 	ListUserConsents(ctx context.Context, params ListUserConsentsParams) ([]ListUserConsentsItem, error)
@@ -468,6 +1033,11 @@ type Invoker interface {
 	//  - приглашения в команду от капитана
 	//  - запросы на вступление от участников
 	//  - отклоненные (какой-либо из сторон) участия
+	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является ни капитаном ни участником команды
+	// 	`404`  | Команда не найдена
 	//
 	// GET /users/me/teams/{team_id}/persons
 	ListUserTeamPersons(ctx context.Context, params ListUserTeamPersonsParams) ([]TeamPersonWithUser, error)
@@ -481,12 +1051,24 @@ type Invoker interface {
 	//
 	// GET /users/me/teams
 	ListUserTeams(ctx context.Context, params ListUserTeamsParams) ([]ListUserTeamsOKItem, error)
+	// ListUsers invokes ListUsers operation.
+	//
+	// Список пользователей.
+	//
+	// GET /users
+	ListUsers(ctx context.Context, params ListUsersParams) ([]UserPublicInfo, error)
 	// LoginSocialAuth invokes LoginSocialAuth operation.
 	//
 	// Авторизация во внешнем провайдере.
 	//
 	// GET /auth/login/{provider}
 	LoginSocialAuth(ctx context.Context, params LoginSocialAuthParams) (LoginSocialAuthRes, error)
+	// LogoutAuthenticatedUser invokes LogoutAuthenticatedUser operation.
+	//
+	// Логаут пользователя.
+	//
+	// POST /oauth/logout
+	LogoutAuthenticatedUser(ctx context.Context) error
 	// PatchMutationLock invokes PatchMutationLock operation.
 	//
 	// Изначально блокировка создается в состоянии активной.
@@ -495,31 +1077,68 @@ type Invoker interface {
 	//
 	// 	Неактивная блокировка равнозначна ее отсутствию.
 	//
+	// 	Код | Описание
+	// 	-------+---------------------------------------------------------------------------------------------------
+	// 	`403`  | У клиента отсутствует доступ на изменение блокировки
+	// 	`404`  | Блокировка не найдена
+	//
 	// PATCH /mutation-locks/{object_namespace}/{object_key}
 	PatchMutationLock(ctx context.Context, request *PatchMutationLockReq, params PatchMutationLockParams) (*MutationLockPatched, error)
+	// ReadAchievementRole invokes ReadAchievementRole operation.
+	//
+	// Чтение роли достижений.
+	//
+	// GET /achievement-roles/{achievement_role_id}
+	ReadAchievementRole(ctx context.Context, params ReadAchievementRoleParams) (*AchievementRole, error)
+	// ReadAuthenticatedUser invokes ReadAuthenticatedUser operation.
+	//
+	// Чтение персональных данных.
+	//
+	// GET /users/me
+	ReadAuthenticatedUser(ctx context.Context, params ReadAuthenticatedUserParams) (ReadAuthenticatedUserOK, error)
+	// ReadBrand invokes ReadBrand operation.
+	//
+	// Чтение бренда.
+	//
+	// GET /brands/{brand_id}
+	ReadBrand(ctx context.Context, params ReadBrandParams) (*Brand, error)
 	// ReadEvent invokes ReadEvent operation.
 	//
 	// По умолчанию возвращаются только метаданные. Для
 	// получения полного набора свойств используйте
 	// параметр `extend`.
 	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------
+	// 	`404`  | Мероприятие не найдено
+	//
 	// GET /events/{event_id}
 	ReadEvent(ctx context.Context, params ReadEventParams) (ReadEventOK, error)
 	// ReadEventDeferredNotification invokes ReadEventDeferredNotification operation.
 	//
-	// Чтение отложенного уведомления.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Уведомление не найдено
 	//
 	// GET /events/{event_id}/deferred-notification
 	ReadEventDeferredNotification(ctx context.Context, params ReadEventDeferredNotificationParams) (*EventDeferredNotification, error)
 	// ReadEventDiplomaSettings invokes ReadEventDiplomaSettings operation.
 	//
-	// Чтение настроек дипломов мероприятия.
+	// 	Код | Описание
+	// 	-------+-------------------------------------------
+	// 	`404`  | Мероприятие не найдено
 	//
 	// GET /events/{event_id}/diploma-settings
 	ReadEventDiplomaSettings(ctx context.Context, params ReadEventDiplomaSettingsParams) (ReadEventDiplomaSettingsRes, error)
 	// ReadEventLimit invokes ReadEventLimit operation.
 	//
 	// Публичное чтение ограничений мероприятия.
+	//
+	// 	Код | Описание
+	// 	-------+------------------------------------------------------------------------
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | У мероприятия отсутствуют ограничения
 	//
 	// GET /events/{event_id}/limit
 	ReadEventLimit(ctx context.Context, params ReadEventLimitParams) (*EventLimit, error)
@@ -528,13 +1147,27 @@ type Invoker interface {
 	// Ответ дополняется значениями заполненных в заявке
 	// полей при указании параметра `fields=true`.
 	//
+	// 	Код | Описание
+	// 	-------+------------------------------------------------------------------
+	// 	`403`  | Заявка не принадлежит пользователю
+	// 	`404`  | Заявка не найдена
+	//
 	// GET /events/requests/{event_request_id}
-	ReadEventRequest(ctx context.Context, params ReadEventRequestParams) (*EventRequest, error)
+	ReadEventRequest(ctx context.Context, params ReadEventRequestParams) (*EventRequestWithFields, error)
 	// ReadEventTeam invokes ReadEventTeam operation.
 	//
 	// Команда на мероприятие для администратора его
-	// организации. Включает проверку наличия актуального
-	// соглашения с организацией.
+	// организации.
+	//
+	// Включает проверку наличия актуального соглашения с
+	// организацией, при запросе участников команды от
+	// владельца организации.
+	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Команда не найдена
 	//
 	// GET /events/{event_id}/teams/{team_id}
 	ReadEventTeam(ctx context.Context, params ReadEventTeamParams) (*TeamPrivateWithPersons, error)
@@ -548,6 +1181,12 @@ type Invoker interface {
 	// быть владельцем файла. Токен должен иметь скоуп
 	// `files:read`.
 	//
+	// 	Код | Описание
+	// 	-------+--------------------------------------------------------------------------------------------------------------------------
+	// 	`401`  | Для запроса приватного файла требуется пройти аутентификацию
+	// 	`403`  | Приватный файл не принадлежит аутентифицированному пользователю
+	// 	`404`  | Файл не найден
+	//
 	// GET /files/{file_id}
 	ReadFile(ctx context.Context, params ReadFileParams) (ReadFileRes, error)
 	// ReadFileMeta invokes ReadFileMeta operation.
@@ -557,6 +1196,12 @@ type Invoker interface {
 	// быть владельцем файла. Токен должен иметь скоуп
 	// `files:read`.
 	//
+	// 	Код | Описание
+	// 	-------+--------------------------------------------------------------------------------------------------------------------------
+	// 	`401`  | Для запроса приватного файла требуется пройти аутентификацию
+	// 	`403`  | Приватный файл не принадлежит аутентифицированному пользователю
+	// 	`404`  | Файл не найден
+	//
 	// GET /files/{file_id}/meta
 	ReadFileMeta(ctx context.Context, params ReadFileMetaParams) (*FileMeta, error)
 	// ReadGeoData invokes ReadGeoData operation.
@@ -564,15 +1209,43 @@ type Invoker interface {
 	// Все свойства, кроме отмеченных как `nullable`, могут
 	// содержать пустые строки в значениях.
 	//
+	// 	Код | Описание
+	// 	-------+---------------------------------------
+	// 	`404`  | Геоданные не найдены
+	//
 	// GET /geo/{geodata_id}
 	ReadGeoData(ctx context.Context, params ReadGeoDataParams) (*GeoData, error)
+	// ReadOrganization invokes ReadOrganization operation.
+	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------
+	// 	`404`  | Организация не найдена
+	//
+	// GET /organizations/{organization_id}
+	ReadOrganization(ctx context.Context, params ReadOrganizationParams) (*OrganizationMeta, error)
+	// ReadOrganizationBrandCode invokes ReadOrganizationBrandCode operation.
+	//
+	// Чтение кода приглашения.
+	//
+	// GET /organizations/{organization_id}/brands/{brand_id}/invite/code
+	ReadOrganizationBrandCode(ctx context.Context, params ReadOrganizationBrandCodeParams) (string, error)
 	// ReadPerson invokes ReadPerson operation.
 	//
 	// Чтение персоны, опционально ассоциированной с
 	// пользователем.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------
+	// 	`404`  | Персона не найдена
+	//
 	// GET /persons/{person_id}
 	ReadPerson(ctx context.Context, params ReadPersonParams) (*ReadPersonOK, error)
+	// ReadRoute invokes ReadRoute operation.
+	//
+	// Чтение направления.
+	//
+	// GET /routes/{route_id}
+	ReadRoute(ctx context.Context, params ReadRouteParams) (*TalentRoute, error)
 	// ReadTeam invokes ReadTeam operation.
 	//
 	// Чтение публичных свойств команды.
@@ -580,8 +1253,20 @@ type Invoker interface {
 	// Опциональный массив `persons` включает в себя только
 	// подтвержденных участников.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------
+	// 	`404`  | Команда не найдена
+	//
 	// GET /teams/{team_id}
 	ReadTeam(ctx context.Context, params ReadTeamParams) (*TeamPublicWithPersons, error)
+	// ReadTeamAssignmentField invokes ReadTeamAssignmentField operation.
+	//
+	// 	Код | Описание
+	// 	-------+------------------------------------------------------------------
+	// 	`404`  | Не найдены заявка или значение поля
+	//
+	// GET /events/requests/{event_request_id}/team-assignment-fields/{field_name}
+	ReadTeamAssignmentField(ctx context.Context, params ReadTeamAssignmentFieldParams) (*TeamAssignmentField, error)
 	// ReadUserTeam invokes ReadUserTeam operation.
 	//
 	// Чтение команды ее участником или капитаном.
@@ -589,17 +1274,32 @@ type Invoker interface {
 	// Опциональный массив `persons` включает в себя только
 	// подтвержденных участников.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является ни участником, ни капитаном команды
+	// 	`404`  | Команда не найдена
+	//
 	// GET /users/me/teams/{team_id}
 	ReadUserTeam(ctx context.Context, params ReadUserTeamParams) (*TeamPrivateWithPersons, error)
 	// RegionName invokes RegionName operation.
 	//
-	// Название региона по ФИАС ID.
+	// 	Код | Описание
+	// 	-------+---------------------------
+	// 	`404`  | ФИАС не найден
 	//
 	// GET /geo/fias/region/{fias}
 	RegionName(ctx context.Context, params RegionNameParams) (*RegionNameOK, error)
+	// RenewOrganizationBrandCode invokes RenewOrganizationBrandCode operation.
+	//
+	// Генерация нового кода приглашения.
+	//
+	// PATCH /organizations/{organization_id}/brands/{brand_id}/invite/code
+	RenewOrganizationBrandCode(ctx context.Context, params RenewOrganizationBrandCodeParams) (string, error)
 	// Signup invokes Signup operation.
 	//
-	// Регистрация пользователя.
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------------------
+	// 	`409`  | Конфликт вызванный гонкой регистрации с одинаковыми учетными данными
 	//
 	// POST /auth/signup
 	Signup(ctx context.Context, request *Signup, params SignupParams) (SignupRes, error)
@@ -611,7 +1311,9 @@ type Invoker interface {
 	SignupInitialData(ctx context.Context, params SignupInitialDataParams) (SignupInitialDataRes, error)
 	// SubmitUserConsent invokes SubmitUserConsent operation.
 	//
-	// Фиксация согласия пользователя.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Аутентифицированный пользователь не соответствует параметру talent_id
 	//
 	// POST /users/{talent_id}/consents/{kind}
 	SubmitUserConsent(ctx context.Context, params SubmitUserConsentParams) (SubmitUserConsentRes, error)
@@ -625,6 +1327,11 @@ type Invoker interface {
 	//
 	// Обновление мероприятия администратором организации.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Мероприятие не найдено
+	//
 	// PATCH /events/{event_id}
 	UpdateEvent(ctx context.Context, request *OrganizationEventUpdate, params UpdateEventParams) (UpdateEventRes, error)
 	// UpdateEventDeferredNotification invokes UpdateEventDeferredNotification operation.
@@ -632,11 +1339,22 @@ type Invoker interface {
 	// Если уведомление уже существует и оно находится в
 	// статусе `canceled`, оно будет переведено в статус `pending`.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Уведомление доступное для обновления не найдено
+	// 	`409`  | Уведомление заблокировано выполнением его отправки
+	//
 	// PATCH /events/{event_id}/deferred-notification
 	UpdateEventDeferredNotification(ctx context.Context, request *UpdateEventDeferredNotificationReq, params UpdateEventDeferredNotificationParams) (*EventDeferredNotification, error)
 	// UpdateEventDiplomaSettings invokes UpdateEventDiplomaSettings operation.
 	//
-	// Обновление настроек дипломов мероприятия.
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Настройки дипломов не найдены
 	//
 	// PATCH /events/{event_id}/diploma-settings
 	UpdateEventDiplomaSettings(ctx context.Context, request *UpdateEventDiplomaSettingsReq, params UpdateEventDiplomaSettingsParams) (*EventDiplomaSettings, error)
@@ -645,12 +1363,24 @@ type Invoker interface {
 	// Обновление ограничений мероприятия администратором
 	// его организации.
 	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации мероприятия
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Ограничения мероприятия не найдены
+	//
 	// PATCH /events/{event_id}/limit
 	UpdateEventLimit(ctx context.Context, request *EventLimitWrite, params UpdateEventLimitParams) (UpdateEventLimitRes, error)
 	// UpdateEventRequest invokes UpdateEventRequest operation.
 	//
 	// Ответ дополняется значениями заполненных в заявке
 	// полей при указании параметра `fields=true`.
+	//
+	// 	Код | Описание
+	// 	-------+------------------------------------------------------------------
+	// 	`403`  | Заявка не принадлежит пользователю
+	// 	`403`  | Заявка в статусе подтвержденной
+	// 	`404`  | Заявка не найдена
 	//
 	// PATCH /events/requests/{event_request_id}
 	UpdateEventRequest(ctx context.Context, request *EventSignupUpdate, params UpdateEventRequestParams) (UpdateEventRequestRes, error)
@@ -659,24 +1389,47 @@ type Invoker interface {
 	// Обновление свойств команды администратором
 	// организатора мероприятия.
 	//
+	// 	Код | Описание
+	// 	-------+-----------------------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является администратором организации
+	// 	`403`  | Команда не связана с мероприятием
+	// 	`404`  | Мероприятие не найдено
+	// 	`404`  | Команда не найдена
+	// 	`409`  | У назначаемого капитаном пользователя уже имеется команда на мероприятии
+	// 	`409`  | Команда с таким названием уже имеется на мероприятии
+	//
 	// PATCH /events/{event_id}/teams/{team_id}
 	UpdateEventTeam(ctx context.Context, request *OrganizationTeamUpdate, params UpdateEventTeamParams) (UpdateEventTeamRes, error)
-	// UpdateEventTeamPerson invokes UpdateEventTeamPerson operation.
-	//
-	// Изменение статуса участника команды администратором
-	// организации мероприятия.
-	//
-	// PATCH /events/{event_id}/teams/{team_id}/persons/{team_person_id}
-	UpdateEventTeamPerson(ctx context.Context, request *OrganizationTeamPersonUpdate, params UpdateEventTeamPersonParams) (*TeamPerson, error)
 	// UpdateFileMeta invokes UpdateFileMeta operation.
 	//
-	// Обновление информации о файле.
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------------
+	// 	`403`  | Файл не принадлежит аутентифицированному пользователю
+	// 	`404`  | Файл не найден
 	//
 	// PATCH /files/{file_id}/meta
 	UpdateFileMeta(ctx context.Context, request *UpdateFileMetaReq, params UpdateFileMetaParams) (*FileMeta, error)
+	// UpdateOrganizationBrand invokes UpdateOrganizationBrand operation.
+	//
+	// Обновление бренда.
+	//
+	// PATCH /organizations/{organization_id}/brands/{brand_id}
+	UpdateOrganizationBrand(ctx context.Context, request *OrganizationBrandUpdate, params UpdateOrganizationBrandParams) (*Brand, error)
 	// UpdateOwnerTeamPerson invokes UpdateOwnerTeamPerson operation.
 	//
 	// Изменение статуса участника команды ее капитаном.
+	//
+	// 	Код | Описание
+	// 	-------+----------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является капитаном команды
+	// 	`403`  | Мероприятие команды завершено
+	// 	`403`  | Отклонение участия пользователя являющегося капитаном команды
+	// 	`404`  | Команда не найдена
+	// 	`404`  | Не найден участник команды
+	// 	`409`  | У пользователя уже имеется команда на мероприятии
+	// 	`422`  | У пользователя отсутствует заявка на мероприятие команды
+	// 	`422`  | Достижение допустимого количества участников команды
+	// 	`422`  | Достижение допустимого количества приглашений в команду
 	//
 	// PATCH /users/me/teams/{team_id}/persons/{team_person_id}
 	UpdateOwnerTeamPerson(ctx context.Context, request *OwnerTeamPersonUpdate, params UpdateOwnerTeamPersonParams) (UpdateOwnerTeamPersonRes, error)
@@ -684,11 +1437,30 @@ type Invoker interface {
 	//
 	// Обновление свойств команды ее капитаном.
 	//
+	// 	Код | Описание
+	// 	-------+--------------------------------------------------------------------------------------------------
+	// 	`403`  | Пользователь не является капитаном команды
+	// 	`403`  | Мероприятие завершено
+	// 	`404`  | Команда не найдена
+	// 	`409`  | У пользователя уже имеется команда на мероприятии
+	// 	`409`  | Команда с таким названием уже имеется на мероприятии
+	//
 	// PATCH /users/me/teams/{team_id}
 	UpdateUserTeam(ctx context.Context, request *OwnerTeamUpdate, params UpdateUserTeamParams) (UpdateUserTeamRes, error)
 	// UpdateUserTeamPerson invokes UpdateUserTeamPerson operation.
 	//
 	// Изменение статуса участия в команде от ее участника.
+	//
+	// 	Код | Описание
+	// 	-------+------------------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Мероприятие команды завершено
+	// 	`403`  | Отклонение участия пользователя являющегося капитаном команды
+	// 	`404`  | Команда не найдена
+	// 	`404`  | Пользователь не является участником команды
+	// 	`409`  | У пользователя уже имеется команда на мероприятии
+	// 	`422`  | У пользователя отсутствует заявка на мероприятие команды
+	// 	`422`  | Достижение допустимого количества участников команды
+	// 	`422`  | Достижение допустимого количества запросов в команды для пользователя
 	//
 	// PATCH /users/me/teams/{team_id}/persons/me
 	UpdateUserTeamPerson(ctx context.Context, request *UserTeamPersonUpdate, params UpdateUserTeamPersonParams) (UpdateUserTeamPersonRes, error)
@@ -698,14 +1470,37 @@ type Invoker interface {
 	// же файла или сформировать ссылку для загрузки новой
 	// версии файла (того же типа, но другого размера).
 	//
+	// 	Код | Описание
+	// 	-------+-------------------------------------------------------------------------------------------------------------------------------------------
+	// 	`403`  | Файл не принадлежит аутентифицированному пользователю
+	// 	`404`  | Файл не найден
+	// 	`413`  | Размер файла с остальными файлами пользователя превышают допустимый лимит
+	// 	`422`  | Файл заблокирован и недоступен для изменения
+	//
 	// PUT /files/{file_id}
 	UploadFile(ctx context.Context, request *UploadFileReq, params UploadFileParams) (*FilePresignedRequest, error)
+	// UserIsValid invokes UserIsValid operation.
+	//
+	// Заполнены ли основные данные пользователя.
+	//
+	// GET /users/me/is-valid
+	UserIsValid(ctx context.Context) (bool, error)
+	// UserPasswordExpiresIn invokes UserPasswordExpiresIn operation.
+	//
+	// Количество оставшихся дней до рекомендуемой даты
+	// смены пароля.
+	//
+	// Если пользователь еще ни разу не устанавливал пароль,
+	// то ответ включает заголовок `X-Password-Unset: true`.
+	//
+	// GET /users/me/password-expires-in
+	UserPasswordExpiresIn(ctx context.Context) (int, error)
 	// ValidateAuthorization invokes ValidateAuthorization operation.
 	//
 	// Валидация авторизационных параметров.
 	//
 	// GET /oauth/authorize
-	ValidateAuthorization(ctx context.Context, params ValidateAuthorizationParams) error
+	ValidateAuthorization(ctx context.Context) (ValidateAuthorizationRes, error)
 	// ValidateTeamContact invokes ValidateTeamContact operation.
 	//
 	// Валидация контактной ссылки.
@@ -757,7 +1552,11 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 
 // AddEventDiplomaRole invokes AddEventDiplomaRole operation.
 //
-// Добавление роли для диплома мероприятия.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Мероприятие не найдено
+//	`404`  | Роль не найдена
 //
 // PUT /events/{event_id}/diploma-role/{role_id}
 func (c *Client) AddEventDiplomaRole(ctx context.Context, params AddEventDiplomaRoleParams) (AddEventDiplomaRoleRes, error) {
@@ -905,9 +1704,402 @@ func (c *Client) sendAddEventDiplomaRole(ctx context.Context, params AddEventDip
 	return result, nil
 }
 
+// AdminCountTeams invokes AdminCountTeams operation.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//
+// HEAD /admin/teams
+func (c *Client) AdminCountTeams(ctx context.Context, params AdminCountTeamsParams) (*AdminCountTeamsOK, error) {
+	res, err := c.sendAdminCountTeams(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendAdminCountTeams(ctx context.Context, params AdminCountTeamsParams) (res *AdminCountTeamsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCountTeams"),
+		semconv.HTTPRequestMethodKey.String("HEAD"),
+		semconv.URLTemplateKey.String("/admin/teams"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCountTeamsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/teams"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "event_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "event_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.EventID.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "user_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "user_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.UserID.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "HEAD", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCountTeamsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCountTeamsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminCreateAchievementRole invokes AdminCreateAchievementRole operation.
+//
+// Создание роли достижений.
+//
+// POST /admin/achievement-roles
+func (c *Client) AdminCreateAchievementRole(ctx context.Context, request *AchievementRoleCreate) (*AchievementRole, error) {
+	res, err := c.sendAdminCreateAchievementRole(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendAdminCreateAchievementRole(ctx context.Context, request *AchievementRoleCreate) (res *AchievementRole, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCreateAchievementRole"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/achievement-roles"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCreateAchievementRoleOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/achievement-roles"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminCreateAchievementRoleRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCreateAchievementRoleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCreateAchievementRoleResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminCreateBrand invokes AdminCreateBrand operation.
+//
+//	Код | Описание
+//	-------+---------------------------------------------------------------------------------------------------------------
+//	`422`  | Бренд с таким названием уже существует
+//	`422`  | Указанная в качестве владельца организация не найдена
+//	`422`  | Указанная в качестве владельца организация не подтверждена
+//
+// POST /admin/brands
+func (c *Client) AdminCreateBrand(ctx context.Context, request *AdminBrandCreate) (*Brand, error) {
+	res, err := c.sendAdminCreateBrand(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendAdminCreateBrand(ctx context.Context, request *AdminBrandCreate) (res *Brand, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCreateBrand"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/brands"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCreateBrandOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/brands"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminCreateBrandRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCreateBrandOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCreateBrandResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // AdminCreateEvent invokes AdminCreateEvent operation.
 //
 // Создание мероприятия администратором платформы.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
 //
 // POST /admin/events
 func (c *Client) AdminCreateEvent(ctx context.Context, request *AdminEventCreate) (AdminCreateEventRes, error) {
@@ -1021,10 +2213,286 @@ func (c *Client) sendAdminCreateEvent(ctx context.Context, request *AdminEventCr
 	return result, nil
 }
 
+// AdminCreateEventAchievementRoles invokes AdminCreateEventAchievementRoles operation.
+//
+// Добавление ролей достижений в мероприятие.
+//
+// POST /admin/events/{event_id}/achievement-roles
+func (c *Client) AdminCreateEventAchievementRoles(ctx context.Context, request []int32, params AdminCreateEventAchievementRolesParams) ([]EventAchievementRole, error) {
+	res, err := c.sendAdminCreateEventAchievementRoles(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendAdminCreateEventAchievementRoles(ctx context.Context, request []int32, params AdminCreateEventAchievementRolesParams) (res []EventAchievementRole, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCreateEventAchievementRoles"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/events/{event_id}/achievement-roles"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCreateEventAchievementRolesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/achievement-roles"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminCreateEventAchievementRolesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCreateEventAchievementRolesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCreateEventAchievementRolesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminCreateEventBrands invokes AdminCreateEventBrands operation.
+//
+// Добавление брендов в мероприятие.
+//
+// POST /admin/events/{event_id}/brands
+func (c *Client) AdminCreateEventBrands(ctx context.Context, request []int32, params AdminCreateEventBrandsParams) ([]EventBrand, error) {
+	res, err := c.sendAdminCreateEventBrands(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendAdminCreateEventBrands(ctx context.Context, request []int32, params AdminCreateEventBrandsParams) (res []EventBrand, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCreateEventBrands"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/events/{event_id}/brands"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCreateEventBrandsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminCreateEventBrandsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCreateEventBrandsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCreateEventBrandsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // AdminCreateEventLimit invokes AdminCreateEventLimit operation.
 //
 // Создание ограничений мероприятия администратором
 // платформы.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Мероприятие не найдено
+//	`409`  | Ограничения для мероприятия уже созданы
 //
 // POST /admin/events/{event_id}/limit
 func (c *Client) AdminCreateEventLimit(ctx context.Context, request *EventLimitWrite, params AdminCreateEventLimitParams) (AdminCreateEventLimitRes, error) {
@@ -1157,10 +2625,1067 @@ func (c *Client) sendAdminCreateEventLimit(ctx context.Context, request *EventLi
 	return result, nil
 }
 
+// AdminCreateEventRoutes invokes AdminCreateEventRoutes operation.
+//
+// Добавление направлений в мероприятие.
+//
+// POST /admin/events/{event_id}/routes
+func (c *Client) AdminCreateEventRoutes(ctx context.Context, request []int32, params AdminCreateEventRoutesParams) ([]EventRoute, error) {
+	res, err := c.sendAdminCreateEventRoutes(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendAdminCreateEventRoutes(ctx context.Context, request []int32, params AdminCreateEventRoutesParams) (res []EventRoute, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCreateEventRoutes"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/events/{event_id}/routes"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCreateEventRoutesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/routes"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminCreateEventRoutesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCreateEventRoutesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCreateEventRoutesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminCreateRoute invokes AdminCreateRoute operation.
+//
+// Создание направления.
+//
+// POST /admin/routes
+func (c *Client) AdminCreateRoute(ctx context.Context, request *RouteCreate) (*TalentRoute, error) {
+	res, err := c.sendAdminCreateRoute(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendAdminCreateRoute(ctx context.Context, request *RouteCreate) (res *TalentRoute, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCreateRoute"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/routes"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCreateRouteOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/routes"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminCreateRouteRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCreateRouteOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCreateRouteResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminCreateTeam invokes AdminCreateTeam operation.
+//
+//	Административная привилегия клиента не
+//	поддерживается
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//
+// POST /admin/teams
+func (c *Client) AdminCreateTeam(ctx context.Context, request *AdminTeamCreate) (AdminCreateTeamRes, error) {
+	res, err := c.sendAdminCreateTeam(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendAdminCreateTeam(ctx context.Context, request *AdminTeamCreate) (res AdminCreateTeamRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCreateTeam"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/teams"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCreateTeamOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/teams"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminCreateTeamRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCreateTeamOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCreateTeamResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminCreateTeamPerson invokes AdminCreateTeamPerson operation.
+//
+// Добавление в команду участника администратором
+// платформы.
+//
+// Участник создается сразу в подтержденном статусе.
+// Если запись с таким пользователем уже существует, то
+// она переводится в статус подтвержденной.
+//
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Команда не найдена
+//	`409`  | У добавляемого пользователя уже имеется команда на мероприятии
+//	`422`  | Невалидный идентификатор пользователя
+//
+// POST /admin/teams/{team_id}/persons
+func (c *Client) AdminCreateTeamPerson(ctx context.Context, request *AdminCreateTeamPersonReq, params AdminCreateTeamPersonParams) (AdminCreateTeamPersonRes, error) {
+	res, err := c.sendAdminCreateTeamPerson(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendAdminCreateTeamPerson(ctx context.Context, request *AdminCreateTeamPersonReq, params AdminCreateTeamPersonParams) (res AdminCreateTeamPersonRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminCreateTeamPerson"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/teams/{team_id}/persons"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminCreateTeamPersonOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/teams/"
+	{
+		// Encode "team_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/persons"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminCreateTeamPersonRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminCreateTeamPersonOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminCreateTeamPersonResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminDeleteAchievementRole invokes AdminDeleteAchievementRole operation.
+//
+// Удаление роли достижений.
+//
+// DELETE /admin/achievement-roles/{achievement_role_id}
+func (c *Client) AdminDeleteAchievementRole(ctx context.Context, params AdminDeleteAchievementRoleParams) error {
+	_, err := c.sendAdminDeleteAchievementRole(ctx, params)
+	return err
+}
+
+func (c *Client) sendAdminDeleteAchievementRole(ctx context.Context, params AdminDeleteAchievementRoleParams) (res *AdminDeleteAchievementRoleNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminDeleteAchievementRole"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/admin/achievement-roles/{achievement_role_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminDeleteAchievementRoleOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/achievement-roles/"
+	{
+		// Encode "achievement_role_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "achievement_role_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.AchievementRoleID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminDeleteAchievementRoleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminDeleteAchievementRoleResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminDeleteBrand invokes AdminDeleteBrand operation.
+//
+// Удаление бренда.
+//
+// DELETE /admin/brands/{brand_id}
+func (c *Client) AdminDeleteBrand(ctx context.Context, params AdminDeleteBrandParams) error {
+	_, err := c.sendAdminDeleteBrand(ctx, params)
+	return err
+}
+
+func (c *Client) sendAdminDeleteBrand(ctx context.Context, params AdminDeleteBrandParams) (res *AdminDeleteBrandNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminDeleteBrand"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/admin/brands/{brand_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminDeleteBrandOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminDeleteBrandOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminDeleteBrandResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminDeleteEventAchievementRoles invokes AdminDeleteEventAchievementRoles operation.
+//
+// Удаление ролей достижений из мероприятия.
+//
+// DELETE /admin/events/{event_id}/achievement-roles
+func (c *Client) AdminDeleteEventAchievementRoles(ctx context.Context, request []int32, params AdminDeleteEventAchievementRolesParams) error {
+	_, err := c.sendAdminDeleteEventAchievementRoles(ctx, request, params)
+	return err
+}
+
+func (c *Client) sendAdminDeleteEventAchievementRoles(ctx context.Context, request []int32, params AdminDeleteEventAchievementRolesParams) (res *AdminDeleteEventAchievementRolesNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminDeleteEventAchievementRoles"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/admin/events/{event_id}/achievement-roles"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminDeleteEventAchievementRolesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/achievement-roles"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminDeleteEventAchievementRolesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminDeleteEventAchievementRolesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminDeleteEventAchievementRolesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminDeleteEventBrands invokes AdminDeleteEventBrands operation.
+//
+// Удаление брендов из мероприятия.
+//
+// DELETE /admin/events/{event_id}/brands
+func (c *Client) AdminDeleteEventBrands(ctx context.Context, request []int32, params AdminDeleteEventBrandsParams) error {
+	_, err := c.sendAdminDeleteEventBrands(ctx, request, params)
+	return err
+}
+
+func (c *Client) sendAdminDeleteEventBrands(ctx context.Context, request []int32, params AdminDeleteEventBrandsParams) (res *AdminDeleteEventBrandsNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminDeleteEventBrands"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/admin/events/{event_id}/brands"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminDeleteEventBrandsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminDeleteEventBrandsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminDeleteEventBrandsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminDeleteEventBrandsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // AdminDeleteEventLimit invokes AdminDeleteEventLimit operation.
 //
 // Удаление ограничений мероприятия администратором
 // платформы.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Мероприятие не найдено
+//	`404`  | Ограничения мероприятия не найдены
 //
 // DELETE /admin/events/{event_id}/limit
 func (c *Client) AdminDeleteEventLimit(ctx context.Context, params AdminDeleteEventLimitParams) error {
@@ -1290,9 +3815,1508 @@ func (c *Client) sendAdminDeleteEventLimit(ctx context.Context, params AdminDele
 	return result, nil
 }
 
+// AdminDeleteEventRoutes invokes AdminDeleteEventRoutes operation.
+//
+// Удаление направлений из мероприятия.
+//
+// DELETE /admin/events/{event_id}/routes
+func (c *Client) AdminDeleteEventRoutes(ctx context.Context, request []int32, params AdminDeleteEventRoutesParams) error {
+	_, err := c.sendAdminDeleteEventRoutes(ctx, request, params)
+	return err
+}
+
+func (c *Client) sendAdminDeleteEventRoutes(ctx context.Context, request []int32, params AdminDeleteEventRoutesParams) (res *AdminDeleteEventRoutesNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminDeleteEventRoutes"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/admin/events/{event_id}/routes"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminDeleteEventRoutesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/routes"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminDeleteEventRoutesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminDeleteEventRoutesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminDeleteEventRoutesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminDeleteRoute invokes AdminDeleteRoute operation.
+//
+// Удаление направления.
+//
+// DELETE /admin/routes/{route_id}
+func (c *Client) AdminDeleteRoute(ctx context.Context, params AdminDeleteRouteParams) error {
+	_, err := c.sendAdminDeleteRoute(ctx, params)
+	return err
+}
+
+func (c *Client) sendAdminDeleteRoute(ctx context.Context, params AdminDeleteRouteParams) (res *AdminDeleteRouteNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminDeleteRoute"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/admin/routes/{route_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminDeleteRouteOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/routes/"
+	{
+		// Encode "route_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "route_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.RouteID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminDeleteRouteOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminDeleteRouteResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminDeleteTeam invokes AdminDeleteTeam operation.
+//
+//	Административная привилегия клиента не
+//	поддерживается
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Команда не найдена
+//
+// DELETE /admin/teams/{team_id}
+func (c *Client) AdminDeleteTeam(ctx context.Context, params AdminDeleteTeamParams) error {
+	_, err := c.sendAdminDeleteTeam(ctx, params)
+	return err
+}
+
+func (c *Client) sendAdminDeleteTeam(ctx context.Context, params AdminDeleteTeamParams) (res *AdminDeleteTeamNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminDeleteTeam"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/admin/teams/{team_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminDeleteTeamOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/teams/"
+	{
+		// Encode "team_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminDeleteTeamOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminDeleteTeamResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminDeleteTeamPerson invokes AdminDeleteTeamPerson operation.
+//
+// Удаление записи из команды не зависимо от статуса ее
+// участия в команде.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Команда не найдена
+//	`404`  | Участник команды не найден
+//
+// DELETE /admin/teams/{team_id}/persons/{team_person_id}
+func (c *Client) AdminDeleteTeamPerson(ctx context.Context, params AdminDeleteTeamPersonParams) error {
+	_, err := c.sendAdminDeleteTeamPerson(ctx, params)
+	return err
+}
+
+func (c *Client) sendAdminDeleteTeamPerson(ctx context.Context, params AdminDeleteTeamPersonParams) (res *AdminDeleteTeamPersonNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminDeleteTeamPerson"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/admin/teams/{team_id}/persons/{team_person_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminDeleteTeamPersonOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [4]string
+	pathParts[0] = "/admin/teams/"
+	{
+		// Encode "team_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/persons/"
+	{
+		// Encode "team_person_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_person_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamPersonID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminDeleteTeamPersonOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminDeleteTeamPersonResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminListTeams invokes AdminListTeams operation.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//
+// GET /admin/teams
+func (c *Client) AdminListTeams(ctx context.Context, params AdminListTeamsParams) (*AdminListTeamsOKHeaders, error) {
+	res, err := c.sendAdminListTeams(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendAdminListTeams(ctx context.Context, params AdminListTeamsParams) (res *AdminListTeamsOKHeaders, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminListTeams"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/admin/teams"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminListTeamsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/teams"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "id_offset" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id_offset",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IDOffset.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.ID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.ID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "order_by" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "order_by",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.OrderBy.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "event_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "event_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.EventID.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "user_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "user_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.UserID.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "x_count" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "x_count",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.XCount.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminListTeamsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminListTeamsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminReadBrandCode invokes AdminReadBrandCode operation.
+//
+// Чтение кода приглашения.
+//
+// GET /admin/brands/{brand_id}/invite/code
+func (c *Client) AdminReadBrandCode(ctx context.Context, params AdminReadBrandCodeParams) (string, error) {
+	res, err := c.sendAdminReadBrandCode(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendAdminReadBrandCode(ctx context.Context, params AdminReadBrandCodeParams) (res string, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminReadBrandCode"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/admin/brands/{brand_id}/invite/code"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminReadBrandCodeOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/invite/code"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminReadBrandCodeOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminReadBrandCodeResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminReadTeam invokes AdminReadTeam operation.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Команда не найдена
+//
+// GET /admin/teams/{team_id}
+func (c *Client) AdminReadTeam(ctx context.Context, params AdminReadTeamParams) (*TeamPrivateWithPersons, error) {
+	res, err := c.sendAdminReadTeam(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendAdminReadTeam(ctx context.Context, params AdminReadTeamParams) (res *TeamPrivateWithPersons, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminReadTeam"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/admin/teams/{team_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminReadTeamOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/teams/"
+	{
+		// Encode "team_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "persons" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "persons",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Persons.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminReadTeamOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminReadTeamResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminRenewBrandCode invokes AdminRenewBrandCode operation.
+//
+// Генерация нового кода приглашения.
+//
+// PATCH /admin/brands/{brand_id}/invite/code
+func (c *Client) AdminRenewBrandCode(ctx context.Context, params AdminRenewBrandCodeParams) (string, error) {
+	res, err := c.sendAdminRenewBrandCode(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendAdminRenewBrandCode(ctx context.Context, params AdminRenewBrandCodeParams) (res string, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminRenewBrandCode"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/admin/brands/{brand_id}/invite/code"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminRenewBrandCodeOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/invite/code"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminRenewBrandCodeOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminRenewBrandCodeResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminUpdateAchievementRole invokes AdminUpdateAchievementRole operation.
+//
+// Обновление роли достижений.
+//
+// PATCH /admin/achievement-roles/{achievement_role_id}
+func (c *Client) AdminUpdateAchievementRole(ctx context.Context, request *AchievementRoleUpdate, params AdminUpdateAchievementRoleParams) (*AchievementRole, error) {
+	res, err := c.sendAdminUpdateAchievementRole(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendAdminUpdateAchievementRole(ctx context.Context, request *AchievementRoleUpdate, params AdminUpdateAchievementRoleParams) (res *AchievementRole, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminUpdateAchievementRole"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/admin/achievement-roles/{achievement_role_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminUpdateAchievementRoleOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/achievement-roles/"
+	{
+		// Encode "achievement_role_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "achievement_role_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.AchievementRoleID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminUpdateAchievementRoleRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminUpdateAchievementRoleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminUpdateAchievementRoleResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminUpdateBrand invokes AdminUpdateBrand operation.
+//
+// Обновление бренда.
+//
+// PATCH /admin/brands/{brand_id}
+func (c *Client) AdminUpdateBrand(ctx context.Context, request *AdminBrandUpdate, params AdminUpdateBrandParams) (*Brand, error) {
+	res, err := c.sendAdminUpdateBrand(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendAdminUpdateBrand(ctx context.Context, request *AdminBrandUpdate, params AdminUpdateBrandParams) (res *Brand, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminUpdateBrand"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/admin/brands/{brand_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminUpdateBrandOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminUpdateBrandRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminUpdateBrandOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminUpdateBrandResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // AdminUpdateEvent invokes AdminUpdateEvent operation.
 //
 // Обновление мероприятия администратором платформы.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Мероприятие не найдено
 //
 // PATCH /admin/events/{event_id}
 func (c *Client) AdminUpdateEvent(ctx context.Context, request *AdminEventUpdate, params AdminUpdateEventParams) (AdminUpdateEventRes, error) {
@@ -1429,6 +5453,12 @@ func (c *Client) sendAdminUpdateEvent(ctx context.Context, request *AdminEventUp
 // Обновление ограничений мероприятия администратором
 // платформы.
 //
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Мероприятие не найдено
+//	`404`  | Ограничения мероприятия не найдены
+//
 // PATCH /admin/events/{event_id}/limit
 func (c *Client) AdminUpdateEventLimit(ctx context.Context, request *EventLimitWrite, params AdminUpdateEventLimitParams) (AdminUpdateEventLimitRes, error) {
 	res, err := c.sendAdminUpdateEventLimit(ctx, request, params)
@@ -1560,10 +5590,289 @@ func (c *Client) sendAdminUpdateEventLimit(ctx context.Context, request *EventLi
 	return result, nil
 }
 
+// AdminUpdateRoute invokes AdminUpdateRoute operation.
+//
+// Обновление направления.
+//
+// PATCH /admin/routes/{route_id}
+func (c *Client) AdminUpdateRoute(ctx context.Context, request *RouteUpdate, params AdminUpdateRouteParams) (*TalentRoute, error) {
+	res, err := c.sendAdminUpdateRoute(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendAdminUpdateRoute(ctx context.Context, request *RouteUpdate, params AdminUpdateRouteParams) (res *TalentRoute, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminUpdateRoute"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/admin/routes/{route_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminUpdateRouteOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/routes/"
+	{
+		// Encode "route_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "route_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.RouteID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminUpdateRouteRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminUpdateRouteOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminUpdateRouteResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// AdminUpdateTeam invokes AdminUpdateTeam operation.
+//
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором платформы
+//	`404`  | Команда не найдена
+//	`409`  | У назначаемого капитаном пользователя уже имеется команда на мероприятии
+//	`409`  | Команда с таким названием уже имеется на мероприятии
+//
+// PATCH /admin/teams/{team_id}
+func (c *Client) AdminUpdateTeam(ctx context.Context, request *AdminTeamUpdate, params AdminUpdateTeamParams) (AdminUpdateTeamRes, error) {
+	res, err := c.sendAdminUpdateTeam(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendAdminUpdateTeam(ctx context.Context, request *AdminTeamUpdate, params AdminUpdateTeamParams) (res AdminUpdateTeamRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("AdminUpdateTeam"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/admin/teams/{team_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AdminUpdateTeamOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/admin/teams/"
+	{
+		// Encode "team_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAdminUpdateTeamRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, AdminUpdateTeamOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAdminUpdateTeamResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ArchiveEventRequestsFiles invokes ArchiveEventRequestsFiles operation.
 //
 // Обязательно нужно указать один из параметров: `field_id`
 // или `request_id`.
+//
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации мероприятия
+//	`404`  | Мероприятие не найдено
+//	`422`  | Обязателен для указания параметр field_id или request_id
 //
 // GET /events/{event_id}/requests-files
 func (c *Client) ArchiveEventRequestsFiles(ctx context.Context, params ArchiveEventRequestsFilesParams) (*ArchiveEventRequestsFilesOKHeaders, error) {
@@ -1736,13 +6045,20 @@ func (c *Client) sendArchiveEventRequestsFiles(ctx context.Context, params Archi
 // Пользователь авторизует доступ клиента к ресурсам
 // пользователя.
 //
+// [RFC 6749]
+//
+// При наличии ошибки, в зависимости от ее причины, она
+// может быть возвращена и как `400` и как `302` ответ.
+//
 // POST /oauth/authorize
-func (c *Client) AuthorizeClient(ctx context.Context) (*AuthorizeClientFound, error) {
+//
+// [RFC 6749]: https://www.rfc-editor.org/info/rfc6749/#section-4.1.1
+func (c *Client) AuthorizeClient(ctx context.Context) (AuthorizeClientRes, error) {
 	res, err := c.sendAuthorizeClient(ctx)
 	return res, err
 }
 
-func (c *Client) sendAuthorizeClient(ctx context.Context) (res *AuthorizeClientFound, err error) {
+func (c *Client) sendAuthorizeClient(ctx context.Context) (res AuthorizeClientRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("AuthorizeClient"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -1851,6 +6167,13 @@ func (c *Client) sendAuthorizeClient(ctx context.Context) (res *AuthorizeClientF
 //
 // Если уведомление в статусе `pending` не найдено, будет
 // возвращен `404` ответ.
+//
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Мероприятие не найдено
+//	`404`  | Уведомление доступное для отмены не найдено
+//	`409`  | Уведомление заблокировано выполнением его отправки
 //
 // DELETE /events/{event_id}/deferred-notification
 func (c *Client) CancelEventDeferredNotification(ctx context.Context, params CancelEventDeferredNotificationParams) (*EventDeferredNotification, error) {
@@ -1982,7 +6305,9 @@ func (c *Client) sendCancelEventDeferredNotification(ctx context.Context, params
 
 // CheckUserConsent invokes CheckUserConsent operation.
 //
-// Проверка наличия согласия пользователя.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Аутентифицированный пользователь не соответствует параметру talent_id
 //
 // HEAD /users/{talent_id}/consents/{kind}
 func (c *Client) CheckUserConsent(ctx context.Context, params CheckUserConsentParams) (CheckUserConsentRes, error) {
@@ -2132,7 +6457,9 @@ func (c *Client) sendCheckUserConsent(ctx context.Context, params CheckUserConse
 
 // CityName invokes CityName operation.
 //
-// Название города по ФИАС ID.
+//	Код | Описание
+//	-------+---------------------------
+//	`404`  | ФИАС не найден
 //
 // GET /geo/fias/city/{fias}
 func (c *Client) CityName(ctx context.Context, params CityNameParams) (*CityNameOK, error) {
@@ -2368,6 +6695,10 @@ func (c *Client) sendCompleteSocialAuth(ctx context.Context, params CompleteSoci
 // Для предварительной валидации запроса, без
 // подтверждения заявки, нужно указать параметр `dry_run=true`.
 //
+//	Код | Описание
+//	-------+-------------------------------------------------------------------
+//	`404`  | Заявка для подтверждения не найдена
+//
 // POST /events/confirm-signup/{event_request_id}/{token}
 func (c *Client) ConfirmEventSignup(ctx context.Context, request OptConfirmEventSignupReq, params ConfirmEventSignupParams) (ConfirmEventSignupRes, error) {
 	res, err := c.sendConfirmEventSignup(ctx, request, params)
@@ -2507,7 +6838,10 @@ func (c *Client) sendConfirmEventSignup(ctx context.Context, request OptConfirmE
 
 // ConfirmFileUpload invokes ConfirmFileUpload operation.
 //
-// Подтверждение загрузки файла.
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------------
+//	`403`  | Файл не принадлежит аутентифицированному пользователю
+//	`404`  | Файл не найден
 //
 // POST /files/{file_id}/confirm-upload
 func (c *Client) ConfirmFileUpload(ctx context.Context, params ConfirmFileUploadParams) (*FileMeta, error) {
@@ -2639,8 +6973,9 @@ func (c *Client) sendConfirmFileUpload(ctx context.Context, params ConfirmFileUp
 
 // ConfirmSignupEmail invokes ConfirmSignupEmail operation.
 //
-// Завершение регистрации пользователя подтверждением
-// почты.
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------------------
+//	`409`  | Конфликт вызванный гонкой регистрации с одинаковыми учетными данными
 //
 // POST /auth/confirm-email/{uid}/{token}
 func (c *Client) ConfirmSignupEmail(ctx context.Context, params ConfirmSignupEmailParams) (ConfirmSignupEmailRes, error) {
@@ -2748,6 +7083,138 @@ func (c *Client) sendConfirmSignupEmail(ctx context.Context, params ConfirmSignu
 
 	stage = "DecodeResponse"
 	result, err := decodeConfirmSignupEmailResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CountEventTeams invokes CountEventTeams operation.
+//
+// Счетчик команд на мероприятии.
+//
+// HEAD /events/{event_id}/teams
+func (c *Client) CountEventTeams(ctx context.Context, params CountEventTeamsParams) (*CountEventTeamsOK, error) {
+	res, err := c.sendCountEventTeams(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendCountEventTeams(ctx context.Context, params CountEventTeamsParams) (res *CountEventTeamsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("CountEventTeams"),
+		semconv.HTTPRequestMethodKey.String("HEAD"),
+		semconv.URLTemplateKey.String("/events/{event_id}/teams"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CountEventTeamsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/teams"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "HEAD", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, CountEventTeamsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCountEventTeamsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -3020,6 +7487,10 @@ func (c *Client) sendCountEvents(ctx context.Context, params CountEventsParams) 
 // Пустой же массив приведет к созданию мероприятия без
 // ролей.
 //
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//
 // POST /events
 func (c *Client) CreateEvent(ctx context.Context, request *OrganizationEventCreate) (CreateEventRes, error) {
 	res, err := c.sendCreateEvent(ctx, request)
@@ -3132,9 +7603,283 @@ func (c *Client) sendCreateEvent(ctx context.Context, request *OrganizationEvent
 	return result, nil
 }
 
+// CreateEventAchievementRoles invokes CreateEventAchievementRoles operation.
+//
+// Добавление ролей достижений в мероприятие.
+//
+// POST /events/{event_id}/achievement-roles
+func (c *Client) CreateEventAchievementRoles(ctx context.Context, request []int32, params CreateEventAchievementRolesParams) ([]EventAchievementRole, error) {
+	res, err := c.sendCreateEventAchievementRoles(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendCreateEventAchievementRoles(ctx context.Context, request []int32, params CreateEventAchievementRolesParams) (res []EventAchievementRole, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("CreateEventAchievementRoles"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/events/{event_id}/achievement-roles"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CreateEventAchievementRolesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/achievement-roles"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateEventAchievementRolesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, CreateEventAchievementRolesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCreateEventAchievementRolesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CreateEventBrands invokes CreateEventBrands operation.
+//
+// Добавление брендов в мероприятие.
+//
+// POST /events/{event_id}/brands
+func (c *Client) CreateEventBrands(ctx context.Context, request []int32, params CreateEventBrandsParams) ([]EventBrand, error) {
+	res, err := c.sendCreateEventBrands(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendCreateEventBrands(ctx context.Context, request []int32, params CreateEventBrandsParams) (res []EventBrand, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("CreateEventBrands"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/events/{event_id}/brands"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CreateEventBrandsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateEventBrandsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, CreateEventBrandsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCreateEventBrandsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // CreateEventDeferredNotification invokes CreateEventDeferredNotification operation.
 //
-// Создание отложенного уведомления.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Мероприятие не найдено
+//	`409`  | Уведомление для мероприятия уже существует
 //
 // POST /events/{event_id}/deferred-notification
 func (c *Client) CreateEventDeferredNotification(ctx context.Context, request *CreateEventDeferredNotificationReq, params CreateEventDeferredNotificationParams) (*EventDeferredNotification, error) {
@@ -3269,7 +8014,11 @@ func (c *Client) sendCreateEventDeferredNotification(ctx context.Context, reques
 
 // CreateEventDiplomaSettings invokes CreateEventDiplomaSettings operation.
 //
-// Создание настроек дипломов мероприятия.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Мероприятие не найдено
+//	`409`  | Настройки дипломов для мероприятия уже существуют
 //
 // POST /events/{event_id}/diploma-settings
 func (c *Client) CreateEventDiplomaSettings(ctx context.Context, request *CreateEventDiplomaSettingsReq, params CreateEventDiplomaSettingsParams) (*EventDiplomaSettings, error) {
@@ -3407,6 +8156,12 @@ func (c *Client) sendCreateEventDiplomaSettings(ctx context.Context, request *Cr
 // Создание ограничений мероприятия администратором его
 // организации.
 //
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации мероприятия
+//	`404`  | Мероприятие не найдено
+//	`409`  | Ограничения для мероприятия уже созданы
+//
 // POST /events/{event_id}/limit
 func (c *Client) CreateEventLimit(ctx context.Context, request *EventLimitWrite, params CreateEventLimitParams) (CreateEventLimitRes, error) {
 	res, err := c.sendCreateEventLimit(ctx, request, params)
@@ -3538,11 +8293,144 @@ func (c *Client) sendCreateEventLimit(ctx context.Context, request *EventLimitWr
 	return result, nil
 }
 
+// CreateEventRoutes invokes CreateEventRoutes operation.
+//
+// Добавление направлений в мероприятие.
+//
+// POST /events/{event_id}/routes
+func (c *Client) CreateEventRoutes(ctx context.Context, request []int32, params CreateEventRoutesParams) ([]EventRoute, error) {
+	res, err := c.sendCreateEventRoutes(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendCreateEventRoutes(ctx context.Context, request []int32, params CreateEventRoutesParams) (res []EventRoute, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("CreateEventRoutes"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/events/{event_id}/routes"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CreateEventRoutesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/routes"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateEventRoutesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, CreateEventRoutesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCreateEventRoutesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // CreateEventTeam invokes CreateEventTeam operation.
 //
 // Администратор организации создает команду на
-// мероприятие. В качестве капитана команды и участников
-// указываются пользователи, имеющие заявку на это
 // мероприятие.
 //
 // POST /events/{event_id}/teams
@@ -3679,7 +8567,19 @@ func (c *Client) sendCreateEventTeam(ctx context.Context, request *OrganizationT
 // CreateEventTeamPerson invokes CreateEventTeamPerson operation.
 //
 // Добавление в команду участника мероприятия
-// администратором организации.
+// администратором организации. Участник создается
+// сразу в подтержденном статусе. Если запись с таким
+// пользователем уже существует, то она переводится в
+// статус подтвержденной.
+//
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`403`  | Команда не связана с мероприятием
+//	`404`  | Мероприятие не найдено
+//	`404`  | Команда не найдена
+//	`409`  | У добавляемого пользователя уже имеется команда на мероприятии
+//	`422`  | Невалидный идентификатор пользователя
 //
 // POST /events/{event_id}/teams/{team_id}/persons
 func (c *Client) CreateEventTeamPerson(ctx context.Context, request *CreateEventTeamPersonReq, params CreateEventTeamPersonParams) (CreateEventTeamPersonRes, error) {
@@ -3833,7 +8733,10 @@ func (c *Client) sendCreateEventTeamPerson(ctx context.Context, request *CreateE
 
 // CreateFileMeta invokes CreateFileMeta operation.
 //
-// Создание файла.
+//	Код | Описание
+//	-------+---------------------------------------------------------------------------
+//	`413`  | Размер файла превышает допустимый лимит
+//	`422`  | Некорректный content_type
 //
 // POST /files
 func (c *Client) CreateFileMeta(ctx context.Context, request *CreateFileMetaReq) (*CreateFileMetaCreated, error) {
@@ -3949,7 +8852,11 @@ func (c *Client) sendCreateFileMeta(ctx context.Context, request *CreateFileMeta
 
 // CreateFileReference invokes CreateFileReference operation.
 //
-// Добавление ссылки на файл.
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------------
+//	`403`  | Файл не принадлежит аутентифицированному пользователю
+//	`404`  | Файл не найден
+//	`409`  | Связь файла с объектом уже существует
 //
 // PUT /files/{file_id}/references/{object_id}
 func (c *Client) CreateFileReference(ctx context.Context, params CreateFileReferenceParams) (*FileReference, error) {
@@ -4259,6 +9166,11 @@ func (c *Client) sendCreateMutationLock(ctx context.Context, request []uuid.UUID
 //	организации, указываемой в свойстве `organization_id` тела
 //	запроса.
 //
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`409`  | Тематика уже добавлена в организацию
+//
 // POST /organization-subjects
 func (c *Client) CreateOrganizationSubject(ctx context.Context, request *OrganizationSubjectBody) (*OrganizationSubject, error) {
 	res, err := c.sendCreateOrganizationSubject(ctx, request)
@@ -4376,6 +9288,19 @@ func (c *Client) sendCreateOrganizationSubject(ctx context.Context, request *Org
 // Создание команды от аутентифицированного
 // пользователя. Пользователь становится и ее капитаном
 // и ее первым участником.
+//
+//	Код | Описание
+//	-------+--------------------------------------------------------------------------------------------------------------------
+//	`403`  | Мероприятие завершено
+//	`404`  | Команда не найдена
+//	`409`  | У пользователя уже имеется команда на мероприятии
+//	`409`  | Команда с таким названием уже имеется на мероприятии
+//	`422`  | Невалидный идентификатор мероприятия
+//	`422`  | Невалидная контактная ссылка
+//	`422`  | Невалидное название команды
+//	`422`  | Мероприятие не допускает командного участия
+//	`422`  | Мероприятие не допускает управления параметром `assignment_participation`
+//	`422`  | Название команды уже занято на мероприятии
 //
 // POST /users/me/teams
 func (c *Client) CreateUserTeam(ctx context.Context, request *OwnerTeamCreate) (CreateUserTeamRes, error) {
@@ -4504,8 +9429,22 @@ func (c *Client) sendCreateUserTeam(ctx context.Context, request *OwnerTeamCreat
 //
 //   - на запрос от капитана, может вернуться участник,
 //     отклонивший свое участие
+//
 //   - на запрос от самого участника, может вернуться уже
 //     имеющаяся заявка на участие, отклоненная капитаном.
+//
+//     Код | Описание
+//     -------+------------------------------------------------------------------------------------------------------------------------------------
+//     `403`  | Пользователь не является капитаном команды
+//     `403`  | Мероприятие команды завершено
+//     `404`  | Команда не найдена
+//     `409`  | У добавляемого пользователя уже имеется команда на мероприятии
+//     `422`  | Указан невалидный ID пользователя
+//     `422`  | Указан неправильный инвайт-код
+//     `422`  | У добавляемого пользователя отсутствует заявка на мероприятие команды
+//     `422`  | Достижение допустимого количества участников команды
+//     `422`  | Достижение допустимого количества приглашений в команду
+//     `422`  | Достижение допустимого количества запросов в команды для пользователя
 //
 // POST /users/me/teams/{team_id}/persons
 func (c *Client) CreateUserTeamPerson(ctx context.Context, request CreateUserTeamPersonReq, params CreateUserTeamPersonParams) (CreateUserTeamPersonRes, error) {
@@ -4631,6 +9570,276 @@ func (c *Client) sendCreateUserTeamPerson(ctx context.Context, request CreateUse
 
 	stage = "DecodeResponse"
 	result, err := decodeCreateUserTeamPersonResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DeleteEventAchievementRoles invokes DeleteEventAchievementRoles operation.
+//
+// Удаление ролей достижений из мероприятия.
+//
+// DELETE /events/{event_id}/achievement-roles
+func (c *Client) DeleteEventAchievementRoles(ctx context.Context, request []int32, params DeleteEventAchievementRolesParams) error {
+	_, err := c.sendDeleteEventAchievementRoles(ctx, request, params)
+	return err
+}
+
+func (c *Client) sendDeleteEventAchievementRoles(ctx context.Context, request []int32, params DeleteEventAchievementRolesParams) (res *DeleteEventAchievementRolesNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("DeleteEventAchievementRoles"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/events/{event_id}/achievement-roles"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DeleteEventAchievementRolesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/achievement-roles"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDeleteEventAchievementRolesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, DeleteEventAchievementRolesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDeleteEventAchievementRolesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DeleteEventBrands invokes DeleteEventBrands operation.
+//
+// Удаление брендов из мероприятия.
+//
+// DELETE /events/{event_id}/brands
+func (c *Client) DeleteEventBrands(ctx context.Context, request []int32, params DeleteEventBrandsParams) error {
+	_, err := c.sendDeleteEventBrands(ctx, request, params)
+	return err
+}
+
+func (c *Client) sendDeleteEventBrands(ctx context.Context, request []int32, params DeleteEventBrandsParams) (res *DeleteEventBrandsNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("DeleteEventBrands"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/events/{event_id}/brands"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DeleteEventBrandsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDeleteEventBrandsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, DeleteEventBrandsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDeleteEventBrandsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -4793,6 +10002,12 @@ func (c *Client) sendDeleteEventDiplomaRole(ctx context.Context, params DeleteEv
 // Удаление ограничений мероприятия администратором его
 // организации.
 //
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации мероприятия
+//	`404`  | Мероприятие не найдено
+//	`404`  | Ограничения мероприятия не найдены
+//
 // DELETE /events/{event_id}/limit
 func (c *Client) DeleteEventLimit(ctx context.Context, params DeleteEventLimitParams) error {
 	_, err := c.sendDeleteEventLimit(ctx, params)
@@ -4921,9 +10136,487 @@ func (c *Client) sendDeleteEventLimit(ctx context.Context, params DeleteEventLim
 	return result, nil
 }
 
+// DeleteEventRoutes invokes DeleteEventRoutes operation.
+//
+// Удаление направлений из мероприятия.
+//
+// DELETE /events/{event_id}/routes
+func (c *Client) DeleteEventRoutes(ctx context.Context, request []int32, params DeleteEventRoutesParams) error {
+	_, err := c.sendDeleteEventRoutes(ctx, request, params)
+	return err
+}
+
+func (c *Client) sendDeleteEventRoutes(ctx context.Context, request []int32, params DeleteEventRoutesParams) (res *DeleteEventRoutesNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("DeleteEventRoutes"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/events/{event_id}/routes"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DeleteEventRoutesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/routes"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDeleteEventRoutesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, DeleteEventRoutesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDeleteEventRoutesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DeleteEventTeam invokes DeleteEventTeam operation.
+//
+// Удаление команды администратором организатора
+// мероприятия.
+//
+// Команда удаляется не смотря на наличие в ней
+// участников.
+//
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`403`  | Команда не связана с мероприятием
+//	`404`  | Мероприятие не найдено
+//	`404`  | Команда не найдена
+//
+// DELETE /events/{event_id}/teams/{team_id}
+func (c *Client) DeleteEventTeam(ctx context.Context, params DeleteEventTeamParams) error {
+	_, err := c.sendDeleteEventTeam(ctx, params)
+	return err
+}
+
+func (c *Client) sendDeleteEventTeam(ctx context.Context, params DeleteEventTeamParams) (res *DeleteEventTeamNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("DeleteEventTeam"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/events/{event_id}/teams/{team_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DeleteEventTeamOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [4]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/teams/"
+	{
+		// Encode "team_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, DeleteEventTeamOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDeleteEventTeamResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DeleteEventTeamPerson invokes DeleteEventTeamPerson operation.
+//
+// Удаление записи из команды не зависимо от статуса ее
+// участия в команде.
+//
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`403`  | Команда не связана с мероприятием
+//	`404`  | Мероприятие не найдено
+//	`404`  | Команда не найдена
+//	`404`  | Участник команды не найден
+//
+// DELETE /events/{event_id}/teams/{team_id}/persons/{team_person_id}
+func (c *Client) DeleteEventTeamPerson(ctx context.Context, params DeleteEventTeamPersonParams) error {
+	_, err := c.sendDeleteEventTeamPerson(ctx, params)
+	return err
+}
+
+func (c *Client) sendDeleteEventTeamPerson(ctx context.Context, params DeleteEventTeamPersonParams) (res *DeleteEventTeamPersonNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("DeleteEventTeamPerson"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/events/{event_id}/teams/{team_id}/persons/{team_person_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DeleteEventTeamPersonOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [6]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/teams/"
+	{
+		// Encode "team_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/persons/"
+	{
+		// Encode "team_person_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "team_person_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.TeamPersonID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[5] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, DeleteEventTeamPersonOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDeleteEventTeamPersonResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // DeleteFileReference invokes DeleteFileReference operation.
 //
-// Удаление ссылки на файл.
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------------
+//	`403`  | Файл не принадлежит аутентифицированному пользователю
+//	`404`  | Файл не найден
+//	`404`  | Ссылка не найдена
 //
 // DELETE /files/{file_id}/references/{object_id}
 func (c *Client) DeleteFileReference(ctx context.Context, params DeleteFileReferenceParams) error {
@@ -5073,7 +10766,10 @@ func (c *Client) sendDeleteFileReference(ctx context.Context, params DeleteFileR
 
 // DeleteMutationLock invokes DeleteMutationLock operation.
 //
-// Удаление блокировки.
+//	Код | Описание
+//	-------+---------------------------------------------------------------------------------------------------
+//	`403`  | У клиента отсутствует доступ на изменение блокировки
+//	`404`  | Блокировка не найдена
 //
 // DELETE /mutation-locks/{object_namespace}/{object_key}
 func (c *Client) DeleteMutationLock(ctx context.Context, params DeleteMutationLockParams) error {
@@ -5228,6 +10924,13 @@ func (c *Client) sendDeleteMutationLock(ctx context.Context, params DeleteMutati
 // К удалению доступны только команды не содержащие
 // других, помимо капитана, участников.
 //
+//	Код | Описание
+//	-------+---------------------------------------------------------------------------------
+//	`403`  | Пользователь не является капитаном команды
+//	`403`  | Мероприятие завершено
+//	`403`  | В команде имеются участники
+//	`404`  | Команда не найдена
+//
 // DELETE /users/me/teams/{team_id}
 func (c *Client) DeleteUserTeam(ctx context.Context, params DeleteUserTeamParams) error {
 	_, err := c.sendDeleteUserTeam(ctx, params)
@@ -5364,6 +11067,11 @@ func (c *Client) sendDeleteUserTeam(ctx context.Context, params DeleteUserTeamPa
 // Не допускается параллельная обработка запросов на
 // удаление, в случае появления такой гонки, будет
 // возвращен 409 ответ.
+//
+//	Код | Описание
+//	-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Удаляемая авторизация является единственным способом аутентификации для пользователя
+//	`409`  | Конфликт с конкурирующим запросом внесения изменений в учетные данные пользователя
 //
 // POST /auth/disconnect/{provider}/{uid}
 func (c *Client) DisconnectSocialAuth(ctx context.Context, params DisconnectSocialAuthParams) error {
@@ -5511,9 +11219,162 @@ func (c *Client) sendDisconnectSocialAuth(ctx context.Context, params Disconnect
 	return result, nil
 }
 
+// EnterOrganizationBrand invokes EnterOrganizationBrand operation.
+//
+// Вступление организации в публичный бренд.
+//
+// POST /organizations/{organization_id}/brands/{brand_id}/enter
+func (c *Client) EnterOrganizationBrand(ctx context.Context, params EnterOrganizationBrandParams) error {
+	_, err := c.sendEnterOrganizationBrand(ctx, params)
+	return err
+}
+
+func (c *Client) sendEnterOrganizationBrand(ctx context.Context, params EnterOrganizationBrandParams) (res *EnterOrganizationBrandNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("EnterOrganizationBrand"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/organizations/{organization_id}/brands/{brand_id}/enter"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, EnterOrganizationBrandOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [5]string
+	pathParts[0] = "/organizations/"
+	{
+		// Encode "organization_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "organization_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.OrganizationID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/enter"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, EnterOrganizationBrandOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeEnterOrganizationBrandResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // EventDeferredNotificationTemplateID invokes EventDeferredNotificationTemplateID operation.
 //
-// Идентификатор шаблона отложенного уведомления.
+//	Код | Описание
+//	-------+------------------------------------------------------
+//	`404`  | Шаблон уведомления не найден
 //
 // GET /event-deferred-notification-templates/{name}
 func (c *Client) EventDeferredNotificationTemplateID(ctx context.Context, params EventDeferredNotificationTemplateIDParams) (EventDeferredNotificationTemplateID, error) {
@@ -5622,6 +11483,11 @@ func (c *Client) sendEventDeferredNotificationTemplateID(ctx context.Context, pa
 //
 // Параметр `email` недопускается в аутентифицированных
 // запросах.
+//
+//	Код | Описание
+//	-------+----------------------------------------------------------
+//	`403`  | Доступ к мероприятию ограничен
+//	`404`  | Мероприятие не найдено
 //
 // POST /events/{event_id}/signup
 func (c *Client) EventSignup(ctx context.Context, request *EventSignup, params EventSignupParams) (EventSignupRes, error) {
@@ -5928,6 +11794,304 @@ func (c *Client) sendExistsEventDeferredNotification(ctx context.Context, params
 	return result, nil
 }
 
+// IntrospectToken invokes IntrospectToken operation.
+//
+// Запрос информации о состоянии токена.
+//
+// Реализация отличается от [RFC7662] возможностью проверки
+// авторизационного токена.
+//
+// В стандартном режиме передается тело запроса в
+// формате `application/x-www-form-urlencoded`. В этом теле обязательно
+// дожен быть указан параметр `token`.
+//
+// В альтернативном режиме тело запроса не передается
+// вовсе, заголовок `Content-Type` отсутствует. Проверяется
+// токен использованный для авторизации запроса, тот, что
+// указан в заголовке `Authorization`. Следовательно, если
+// запрос прошел авторизацию, то токен в ответе всегда
+// будет иметь активный статус.
+//
+// POST /oauth/introspect
+//
+// [RFC7662]: https://www.rfc-editor.org/info/rfc7662/
+func (c *Client) IntrospectToken(ctx context.Context) (*OAuthToken, error) {
+	res, err := c.sendIntrospectToken(ctx)
+	return res, err
+}
+
+func (c *Client) sendIntrospectToken(ctx context.Context) (res *OAuthToken, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("IntrospectToken"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/oauth/introspect"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, IntrospectTokenOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/oauth/introspect"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, IntrospectTokenOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeIntrospectTokenResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// InviteOrganizationBrand invokes InviteOrganizationBrand operation.
+//
+// Вступление организации в бренд по приглашению.
+//
+// POST /organizations/{organization_id}/brands/{brand_id}/invite
+func (c *Client) InviteOrganizationBrand(ctx context.Context, params InviteOrganizationBrandParams) error {
+	_, err := c.sendInviteOrganizationBrand(ctx, params)
+	return err
+}
+
+func (c *Client) sendInviteOrganizationBrand(ctx context.Context, params InviteOrganizationBrandParams) (res *InviteOrganizationBrandNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("InviteOrganizationBrand"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/organizations/{organization_id}/brands/{brand_id}/invite"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, InviteOrganizationBrandOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [5]string
+	pathParts[0] = "/organizations/"
+	{
+		// Encode "organization_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "organization_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.OrganizationID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/invite"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "code" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "code",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			return e.EncodeValue(conv.StringToString(params.Code))
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, InviteOrganizationBrandOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeInviteOrganizationBrandResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // IsOrganizationAdmin invokes IsOrganizationAdmin operation.
 //
 // Проверка наличия административных прав в организации.
@@ -6085,6 +12249,11 @@ func (c *Client) sendIsOrganizationAdmin(ctx context.Context, params IsOrganizat
 //
 // Является ли пользователь капитаном указанной команды.
 //
+//	Код | Описание
+//	-------+---------------------------------------------------------------------------------
+//	`403`  | Пользователь не является капитаном команды
+//	`404`  | Команда не найдена
+//
 // POST /users/me/teams/{team_id}/is-owner
 func (c *Client) IsTeamOwner(ctx context.Context, params IsTeamOwnerParams) error {
 	_, err := c.sendIsTeamOwner(ctx, params)
@@ -6224,14 +12393,22 @@ func (c *Client) sendIsTeamOwner(ctx context.Context, params IsTeamOwnerParams) 
 //
 // Реализованные гранты:
 //
+//   - [authorization_code]
+//   - [authorization_code + PKCE]
 //   - [client_credentials]
+//   - [refresh_token]
 //
-// Скоупы, указанные в мета-данных сервера, не
-// поддерживаются грантом `client_credentials`.
+// # Особенности реализации `client_credentials`
+//
+//   - Не поддерживаются скоупы.
+//   - Не возвращается `refresh_token`, только `access_token`.
 //
 // POST /oauth/issue-token
 //
-// [client_credentials]: https://tools.ietf.org/html/rfc6749#section-4.4
+// [authorization_code]: https://www.rfc-editor.org/info/rfc6749/#section-4.1
+// [authorization_code + PKCE]: https://www.rfc-editor.org/info/rfc7636/
+// [client_credentials]: https://www.rfc-editor.org/info/rfc6749/#section-4.4
+// [refresh_token]: https://www.rfc-editor.org/info/rfc6749/#section-6
 func (c *Client) IssueAccessToken(ctx context.Context) (IssueAccessTokenRes, error) {
 	res, err := c.sendIssueAccessToken(ctx)
 	return res, err
@@ -6300,6 +12477,116 @@ func (c *Client) sendIssueAccessToken(ctx context.Context) (res IssueAccessToken
 
 	stage = "DecodeResponse"
 	result, err := decodeIssueAccessTokenResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListAchievementRoles invokes ListAchievementRoles operation.
+//
+// Список ролей достижений.
+//
+// GET /achievement-roles
+func (c *Client) ListAchievementRoles(ctx context.Context, params ListAchievementRolesParams) ([]AchievementRole, error) {
+	res, err := c.sendListAchievementRoles(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListAchievementRoles(ctx context.Context, params ListAchievementRolesParams) (res []AchievementRole, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListAchievementRoles"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/achievement-roles"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListAchievementRolesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/achievement-roles"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.ID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.ID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListAchievementRolesResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -6589,6 +12876,266 @@ func (c *Client) sendListAddAchievementEvents(ctx context.Context, params ListAd
 	return result, nil
 }
 
+// ListBrandUsingOrganizations invokes ListBrandUsingOrganizations operation.
+//
+// Список организаций, использующих бренд.
+//
+// GET /brands/{brand_id}/used_by
+func (c *Client) ListBrandUsingOrganizations(ctx context.Context, params ListBrandUsingOrganizationsParams) ([]OrganizationMeta, error) {
+	res, err := c.sendListBrandUsingOrganizations(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListBrandUsingOrganizations(ctx context.Context, params ListBrandUsingOrganizationsParams) (res []OrganizationMeta, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListBrandUsingOrganizations"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/brands/{brand_id}/used_by"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListBrandUsingOrganizationsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/used_by"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListBrandUsingOrganizationsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListBrands invokes ListBrands operation.
+//
+// Список брендов.
+//
+// GET /brands
+func (c *Client) ListBrands(ctx context.Context, params ListBrandsParams) ([]Brand, error) {
+	res, err := c.sendListBrands(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListBrands(ctx context.Context, params ListBrandsParams) (res []Brand, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListBrands"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/brands"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListBrandsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/brands"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "title" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "title",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Title.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "order_by" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "order_by",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.OrderBy.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.ID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.ID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "owner" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "owner",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Owner.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListBrandsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ListCalendarEvents invokes ListCalendarEvents operation.
 //
 // Список мероприятий для календаря.
@@ -6724,21 +13271,120 @@ func (c *Client) sendListCalendarEvents(ctx context.Context, params ListCalendar
 	return result, nil
 }
 
+// ListEventAchievementRoles invokes ListEventAchievementRoles operation.
+//
+// Список ролей достижений мероприятия.
+//
+// GET /events/{event_id}/achievement-roles
+func (c *Client) ListEventAchievementRoles(ctx context.Context, params ListEventAchievementRolesParams) ([]EventAchievementRole, error) {
+	res, err := c.sendListEventAchievementRoles(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListEventAchievementRoles(ctx context.Context, params ListEventAchievementRolesParams) (res []EventAchievementRole, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListEventAchievementRoles"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/events/{event_id}/achievement-roles"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListEventAchievementRolesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/achievement-roles"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListEventAchievementRolesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ListEventBrands invokes ListEventBrands operation.
 //
-// Список брендированных мероприятий.
+// Список брендов мероприятия.
 //
-// GET /event-brands
-func (c *Client) ListEventBrands(ctx context.Context, params ListEventBrandsParams) (*ListEventBrandsHeaders, error) {
+// GET /events/{event_id}/brands
+func (c *Client) ListEventBrands(ctx context.Context, params ListEventBrandsParams) ([]EventBrand, error) {
 	res, err := c.sendListEventBrands(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendListEventBrands(ctx context.Context, params ListEventBrandsParams) (res *ListEventBrandsHeaders, err error) {
+func (c *Client) sendListEventBrands(ctx context.Context, params ListEventBrandsParams) (res []EventBrand, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("ListEventBrands"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.URLTemplateKey.String("/event-brands"),
+		semconv.URLTemplateKey.String("/events/{event_id}/brands"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -6771,116 +13417,28 @@ func (c *Client) sendListEventBrands(ctx context.Context, params ListEventBrands
 
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/event-brands"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	stage = "EncodeQueryParams"
-	q := uri.NewQueryEncoder()
+	var pathParts [3]string
+	pathParts[0] = "/events/"
 	{
 		// Encode "event_id" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "event_id",
-			Style:   uri.QueryStyleForm,
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
 			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
 		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if params.EventID != nil {
-				return e.EncodeArray(func(e uri.Encoder) error {
-					for i, item := range params.EventID {
-						if err := func() error {
-							return e.EncodeValue(conv.Int32ToString(item))
-						}(); err != nil {
-							return errors.Wrapf(err, "[%d]", i)
-						}
-					}
-					return nil
-				})
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
 		}
+		pathParts[1] = encoded
 	}
-	{
-		// Encode "brand_id" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "brand_id",
-			Style:   uri.QueryStyleForm,
-			Explode: false,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if params.BrandID != nil {
-				return e.EncodeArray(func(e uri.Encoder) error {
-					for i, item := range params.BrandID {
-						if err := func() error {
-							return e.EncodeValue(conv.Int32ToString(item))
-						}(); err != nil {
-							return errors.Wrapf(err, "[%d]", i)
-						}
-					}
-					return nil
-				})
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "id_offset" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "id_offset",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.IDOffset.Get(); ok {
-				return e.EncodeValue(conv.Int32ToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "offset" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "offset",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.Offset.Get(); ok {
-				return e.EncodeValue(conv.Int32ToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "limit" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "limit",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.Limit.Get(); ok {
-				return e.EncodeValue(conv.Int32ToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	u.RawQuery = q.Values().Encode()
+	pathParts[2] = "/brands"
+	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
 	r, err := ht.NewRequest(ctx, "GET", u)
@@ -7204,21 +13762,295 @@ func (c *Client) sendListEventFields(ctx context.Context, params ListEventFields
 	return result, nil
 }
 
+// ListEventRequestsMeta invokes ListEventRequestsMeta operation.
+//
+// Обобщенный список заявок на мероприятия.
+//
+// Требуется указать по меньшей мере один из параметров:
+//
+//   - `event_id`
+//
+//   - `team_id`
+//
+//   - `user_id`
+//
+//     Код | Описание
+//     -------+-----------------------------------------------------------------------------------
+//     `400`  | Отсутствует один из обязательных параметров
+//
+// GET /events/requests
+func (c *Client) ListEventRequestsMeta(ctx context.Context, params ListEventRequestsMetaParams) (*ListEventRequestsMetaOKHeaders, error) {
+	res, err := c.sendListEventRequestsMeta(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListEventRequestsMeta(ctx context.Context, params ListEventRequestsMetaParams) (res *ListEventRequestsMetaOKHeaders, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListEventRequestsMeta"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/events/requests"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListEventRequestsMetaOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/events/requests"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "id_offset" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id_offset",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IDOffset.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.ID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.ID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "event_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "event_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.EventID.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "team_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "team_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.TeamID.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "user_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "user_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.UserID.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "status" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "status",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Status.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(int32(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "order_by" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "order_by",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.OrderBy.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, ListEventRequestsMetaOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListEventRequestsMetaResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ListEventRoutes invokes ListEventRoutes operation.
 //
-// Список направлений мероприятий.
+// Список направлений мероприятия.
 //
-// GET /event-routes
-func (c *Client) ListEventRoutes(ctx context.Context, params ListEventRoutesParams) (*ListEventRoutesOKHeaders, error) {
+// GET /events/{event_id}/routes
+func (c *Client) ListEventRoutes(ctx context.Context, params ListEventRoutesParams) ([]EventRoute, error) {
 	res, err := c.sendListEventRoutes(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendListEventRoutes(ctx context.Context, params ListEventRoutesParams) (res *ListEventRoutesOKHeaders, err error) {
+func (c *Client) sendListEventRoutes(ctx context.Context, params ListEventRoutesParams) (res []EventRoute, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("ListEventRoutes"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.URLTemplateKey.String("/event-routes"),
+		semconv.URLTemplateKey.String("/events/{event_id}/routes"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -7251,116 +14083,28 @@ func (c *Client) sendListEventRoutes(ctx context.Context, params ListEventRoutes
 
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/event-routes"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	stage = "EncodeQueryParams"
-	q := uri.NewQueryEncoder()
+	var pathParts [3]string
+	pathParts[0] = "/events/"
 	{
 		// Encode "event_id" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "event_id",
-			Style:   uri.QueryStyleForm,
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
 			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
 		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if params.EventID != nil {
-				return e.EncodeArray(func(e uri.Encoder) error {
-					for i, item := range params.EventID {
-						if err := func() error {
-							return e.EncodeValue(conv.Int32ToString(item))
-						}(); err != nil {
-							return errors.Wrapf(err, "[%d]", i)
-						}
-					}
-					return nil
-				})
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
 		}
+		pathParts[1] = encoded
 	}
-	{
-		// Encode "route_id" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "route_id",
-			Style:   uri.QueryStyleForm,
-			Explode: false,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if params.RouteID != nil {
-				return e.EncodeArray(func(e uri.Encoder) error {
-					for i, item := range params.RouteID {
-						if err := func() error {
-							return e.EncodeValue(conv.Int32ToString(item))
-						}(); err != nil {
-							return errors.Wrapf(err, "[%d]", i)
-						}
-					}
-					return nil
-				})
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "id_offset" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "id_offset",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.IDOffset.Get(); ok {
-				return e.EncodeValue(conv.Int32ToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "offset" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "offset",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.Offset.Get(); ok {
-				return e.EncodeValue(conv.Int32ToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "limit" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "limit",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.Limit.Get(); ok {
-				return e.EncodeValue(conv.Int32ToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	u.RawQuery = q.Values().Encode()
+	pathParts[2] = "/routes"
+	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
 	r, err := ht.NewRequest(ctx, "GET", u)
@@ -7391,6 +14135,219 @@ func (c *Client) sendListEventRoutes(ctx context.Context, params ListEventRoutes
 	return result, nil
 }
 
+// ListEventTeams invokes ListEventTeams operation.
+//
+// Список команд на мероприятии.
+//
+// GET /events/{event_id}/teams
+func (c *Client) ListEventTeams(ctx context.Context, params ListEventTeamsParams) ([]TeamPublicWithPersonsCount, error) {
+	res, err := c.sendListEventTeams(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListEventTeams(ctx context.Context, params ListEventTeamsParams) (res []TeamPublicWithPersonsCount, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListEventTeams"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/events/{event_id}/teams"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListEventTeamsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/events/"
+	{
+		// Encode "event_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/teams"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "id_offset" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id_offset",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IDOffset.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.ID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.ID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "order_by" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "order_by",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.OrderBy.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, ListEventTeamsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListEventTeamsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ListEvents invokes ListEvents operation.
 //
 // Если не указан критерий сортировки результатов `order_by`,
@@ -7407,8 +14364,13 @@ func (c *Client) sendListEventRoutes(ctx context.Context, params ListEventRoutes
 // соответствовать требованиям:
 //
 //   - с параметром `id_offset` допускается только `order_by=id_asc`
+//
 //   - вариант `order_by=relevant` доступен только при указании
 //     параметра `search`.
+//
+//     Код | Описание
+//     -------+--------------------------------------------------------------------------------------------------
+//     `422`  | Параметр id_offset недопустим с указанным значением order_by
 //
 // GET /events
 func (c *Client) ListEvents(ctx context.Context, params ListEventsParams) (*ListEventsHeaders, error) {
@@ -7730,6 +14692,380 @@ func (c *Client) sendListEvents(ctx context.Context, params ListEventsParams) (r
 	return result, nil
 }
 
+// ListEventsBrands invokes ListEventsBrands operation.
+//
+// Список брендированных мероприятий.
+//
+// GET /event-brands
+func (c *Client) ListEventsBrands(ctx context.Context, params ListEventsBrandsParams) (*ListEventsBrandsOKHeaders, error) {
+	res, err := c.sendListEventsBrands(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListEventsBrands(ctx context.Context, params ListEventsBrandsParams) (res *ListEventsBrandsOKHeaders, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListEventsBrands"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/event-brands"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListEventsBrandsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/event-brands"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "event_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "event_id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.EventID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.EventID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "brand_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "brand_id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.BrandID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.BrandID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "id_offset" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id_offset",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IDOffset.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "offset" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "offset",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Offset.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListEventsBrandsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListEventsRoutes invokes ListEventsRoutes operation.
+//
+// Список направлений мероприятий.
+//
+// GET /event-routes
+func (c *Client) ListEventsRoutes(ctx context.Context, params ListEventsRoutesParams) (*ListEventsRoutesOKHeaders, error) {
+	res, err := c.sendListEventsRoutes(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListEventsRoutes(ctx context.Context, params ListEventsRoutesParams) (res *ListEventsRoutesOKHeaders, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListEventsRoutes"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/event-routes"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListEventsRoutesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/event-routes"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "event_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "event_id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.EventID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.EventID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "route_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "route_id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.RouteID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.RouteID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "id_offset" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id_offset",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IDOffset.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "offset" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "offset",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Offset.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.Int32ToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListEventsRoutesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ListFileMeta invokes ListFileMeta operation.
 //
 // # Неаутентифицированный запрос публичных файлов
@@ -7742,6 +15078,11 @@ func (c *Client) sendListEvents(ctx context.Context, params ListEventsParams) (r
 //
 // При несоблюдении какого-либо из условий, возвращается
 // `401` ответ.
+//
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------------------------
+//	`401`  | Для запроса без file_id необходимо пройти аутентификацию
+//	`401`  | Для запроса приватных файлов требуется пройти аутентификацию
 //
 // GET /files
 func (c *Client) ListFileMeta(ctx context.Context, params ListFileMetaParams) (*ListFileMetaOKHeaders, error) {
@@ -8012,6 +15353,194 @@ func (c *Client) sendListFileMeta(ctx context.Context, params ListFileMetaParams
 
 	stage = "DecodeResponse"
 	result, err := decodeListFileMetaResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListOrganizationBrands invokes ListOrganizationBrands operation.
+//
+// Список брендов, как управляемых организацией, так и в
+// которые она вступила.
+//
+// GET /organizations/{organization_id}/brands
+func (c *Client) ListOrganizationBrands(ctx context.Context, params ListOrganizationBrandsParams) ([]Brand, error) {
+	res, err := c.sendListOrganizationBrands(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListOrganizationBrands(ctx context.Context, params ListOrganizationBrandsParams) (res []Brand, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListOrganizationBrands"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/organizations/{organization_id}/brands"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListOrganizationBrandsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/organizations/"
+	{
+		// Encode "organization_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "organization_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.OrganizationID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "title" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "title",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Title.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "order_by" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "order_by",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.OrderBy.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "owned" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "owned",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Owned.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, ListOrganizationBrandsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListOrganizationBrandsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -8472,7 +16001,9 @@ func (c *Client) sendListOrganizationSubjects(ctx context.Context, params ListOr
 
 // ListOrganizations invokes ListOrganizations operation.
 //
-// Список организаций.
+//	Код | Описание
+//	-------+--------------------------------------------------------------------------------------------------
+//	`422`  | Параметр id_offset недопустим с указанным значением order_by
 //
 // GET /organizations
 func (c *Client) ListOrganizations(ctx context.Context, params ListOrganizationsParams) (*ListOrganizationsHeaders, error) {
@@ -8665,9 +16196,122 @@ func (c *Client) sendListOrganizations(ctx context.Context, params ListOrganizat
 	return result, nil
 }
 
+// ListRoutes invokes ListRoutes operation.
+//
+// Список направлений.
+//
+// GET /routes
+func (c *Client) ListRoutes(ctx context.Context, params ListRoutesParams) ([]TalentRoute, error) {
+	res, err := c.sendListRoutes(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListRoutes(ctx context.Context, params ListRoutesParams) (res []TalentRoute, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListRoutes"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/routes"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListRoutesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/routes"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if params.ID != nil {
+				return e.EncodeArray(func(e uri.Encoder) error {
+					for i, item := range params.ID {
+						if err := func() error {
+							return e.EncodeValue(conv.Int32ToString(item))
+						}(); err != nil {
+							return errors.Wrapf(err, "[%d]", i)
+						}
+					}
+					return nil
+				})
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListRoutesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ListSocialAuths invokes ListSocialAuths operation.
 //
-// Список авторизаций пользователя в соц. сетях.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Аутентифицированный пользователь не соответствует параметру talent_id
+//	`403`  | У клиента отсутствуют привилегии для совершения запроса
 //
 // GET /social-auths/{talent_id}
 func (c *Client) ListSocialAuths(ctx context.Context, params ListSocialAuthsParams) (*ListSocialAuthsOKHeaders, error) {
@@ -9211,7 +16855,9 @@ func (c *Client) sendListTeams(ctx context.Context, params ListTeamsParams) (res
 
 // ListUserConsents invokes ListUserConsents operation.
 //
-// Список согласий пользователя.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Аутентифицированный пользователь не соответствует параметру talent_id
 //
 // GET /users/{talent_id}/consents
 func (c *Client) ListUserConsents(ctx context.Context, params ListUserConsentsParams) ([]ListUserConsentsItem, error) {
@@ -9346,9 +16992,17 @@ func (c *Client) sendListUserConsents(ctx context.Context, params ListUserConsen
 // Список участий в команде во всех статусах:
 //
 //   - подтвержденные участники
+//
 //   - приглашения в команду от капитана
+//
 //   - запросы на вступление от участников
+//
 //   - отклоненные (какой-либо из сторон) участия
+//
+//     Код | Описание
+//     -------+----------------------------------------------------------------------------------------------------------------
+//     `403`  | Пользователь не является ни капитаном ни участником команды
+//     `404`  | Команда не найдена
 //
 // GET /users/me/teams/{team_id}/persons
 func (c *Client) ListUserTeamPersons(ctx context.Context, params ListUserTeamPersonsParams) ([]TeamPersonWithUser, error) {
@@ -9826,6 +17480,146 @@ func (c *Client) sendListUserTeams(ctx context.Context, params ListUserTeamsPara
 	return result, nil
 }
 
+// ListUsers invokes ListUsers operation.
+//
+// Список пользователей.
+//
+// GET /users
+func (c *Client) ListUsers(ctx context.Context, params ListUsersParams) ([]UserPublicInfo, error) {
+	res, err := c.sendListUsers(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListUsers(ctx context.Context, params ListUsersParams) (res []UserPublicInfo, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ListUsers"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/users"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListUsersOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/users"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			return e.EncodeArray(func(e uri.Encoder) error {
+				for i, item := range params.ID {
+					if err := func() error {
+						return e.EncodeValue(conv.Int32ToString(item))
+					}(); err != nil {
+						return errors.Wrapf(err, "[%d]", i)
+					}
+				}
+				return nil
+			})
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, ListUsersOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListUsersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // LoginSocialAuth invokes LoginSocialAuth operation.
 //
 // Авторизация во внешнем провайдере.
@@ -9979,6 +17773,119 @@ func (c *Client) sendLoginSocialAuth(ctx context.Context, params LoginSocialAuth
 	return result, nil
 }
 
+// LogoutAuthenticatedUser invokes LogoutAuthenticatedUser operation.
+//
+// Логаут пользователя.
+//
+// POST /oauth/logout
+func (c *Client) LogoutAuthenticatedUser(ctx context.Context) error {
+	_, err := c.sendLogoutAuthenticatedUser(ctx)
+	return err
+}
+
+func (c *Client) sendLogoutAuthenticatedUser(ctx context.Context) (res *LogoutAuthenticatedUserNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("LogoutAuthenticatedUser"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/oauth/logout"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, LogoutAuthenticatedUserOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/oauth/logout"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, LogoutAuthenticatedUserOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeLogoutAuthenticatedUserResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // PatchMutationLock invokes PatchMutationLock operation.
 //
 // Изначально блокировка создается в состоянии активной.
@@ -9986,6 +17893,11 @@ func (c *Client) sendLoginSocialAuth(ctx context.Context, params LoginSocialAuth
 // активировать обратно.
 //
 //	Неактивная блокировка равнозначна ее отсутствию.
+//
+//	Код | Описание
+//	-------+---------------------------------------------------------------------------------------------------
+//	`403`  | У клиента отсутствует доступ на изменение блокировки
+//	`404`  | Блокировка не найдена
 //
 // PATCH /mutation-locks/{object_namespace}/{object_key}
 func (c *Client) PatchMutationLock(ctx context.Context, request *PatchMutationLockReq, params PatchMutationLockParams) (*MutationLockPatched, error) {
@@ -10136,11 +18048,345 @@ func (c *Client) sendPatchMutationLock(ctx context.Context, request *PatchMutati
 	return result, nil
 }
 
+// ReadAchievementRole invokes ReadAchievementRole operation.
+//
+// Чтение роли достижений.
+//
+// GET /achievement-roles/{achievement_role_id}
+func (c *Client) ReadAchievementRole(ctx context.Context, params ReadAchievementRoleParams) (*AchievementRole, error) {
+	res, err := c.sendReadAchievementRole(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendReadAchievementRole(ctx context.Context, params ReadAchievementRoleParams) (res *AchievementRole, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ReadAchievementRole"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/achievement-roles/{achievement_role_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadAchievementRoleOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/achievement-roles/"
+	{
+		// Encode "achievement_role_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "achievement_role_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.AchievementRoleID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadAchievementRoleResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadAuthenticatedUser invokes ReadAuthenticatedUser operation.
+//
+// Чтение персональных данных.
+//
+// GET /users/me
+func (c *Client) ReadAuthenticatedUser(ctx context.Context, params ReadAuthenticatedUserParams) (ReadAuthenticatedUserOK, error) {
+	res, err := c.sendReadAuthenticatedUser(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendReadAuthenticatedUser(ctx context.Context, params ReadAuthenticatedUserParams) (res ReadAuthenticatedUserOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ReadAuthenticatedUser"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/users/me"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadAuthenticatedUserOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/users/me"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "extend" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "extend",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Extend.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, ReadAuthenticatedUserOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadAuthenticatedUserResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadBrand invokes ReadBrand operation.
+//
+// Чтение бренда.
+//
+// GET /brands/{brand_id}
+func (c *Client) ReadBrand(ctx context.Context, params ReadBrandParams) (*Brand, error) {
+	res, err := c.sendReadBrand(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendReadBrand(ctx context.Context, params ReadBrandParams) (res *Brand, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ReadBrand"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/brands/{brand_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadBrandOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadBrandResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ReadEvent invokes ReadEvent operation.
 //
 // По умолчанию возвращаются только метаданные. Для
 // получения полного набора свойств используйте
 // параметр `extend`.
+//
+//	Код | Описание
+//	-------+-------------------------------------------
+//	`404`  | Мероприятие не найдено
 //
 // GET /events/{event_id}
 func (c *Client) ReadEvent(ctx context.Context, params ReadEventParams) (ReadEventOK, error) {
@@ -10259,7 +18505,10 @@ func (c *Client) sendReadEvent(ctx context.Context, params ReadEventParams) (res
 
 // ReadEventDeferredNotification invokes ReadEventDeferredNotification operation.
 //
-// Чтение отложенного уведомления.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Уведомление не найдено
 //
 // GET /events/{event_id}/deferred-notification
 func (c *Client) ReadEventDeferredNotification(ctx context.Context, params ReadEventDeferredNotificationParams) (*EventDeferredNotification, error) {
@@ -10391,7 +18640,9 @@ func (c *Client) sendReadEventDeferredNotification(ctx context.Context, params R
 
 // ReadEventDiplomaSettings invokes ReadEventDiplomaSettings operation.
 //
-// Чтение настроек дипломов мероприятия.
+//	Код | Описание
+//	-------+-------------------------------------------
+//	`404`  | Мероприятие не найдено
 //
 // GET /events/{event_id}/diploma-settings
 func (c *Client) ReadEventDiplomaSettings(ctx context.Context, params ReadEventDiplomaSettingsParams) (ReadEventDiplomaSettingsRes, error) {
@@ -10525,6 +18776,11 @@ func (c *Client) sendReadEventDiplomaSettings(ctx context.Context, params ReadEv
 //
 // Публичное чтение ограничений мероприятия.
 //
+//	Код | Описание
+//	-------+------------------------------------------------------------------------
+//	`404`  | Мероприятие не найдено
+//	`404`  | У мероприятия отсутствуют ограничения
+//
 // GET /events/{event_id}/limit
 func (c *Client) ReadEventLimit(ctx context.Context, params ReadEventLimitParams) (*EventLimit, error) {
 	res, err := c.sendReadEventLimit(ctx, params)
@@ -10625,13 +18881,18 @@ func (c *Client) sendReadEventLimit(ctx context.Context, params ReadEventLimitPa
 // Ответ дополняется значениями заполненных в заявке
 // полей при указании параметра `fields=true`.
 //
+//	Код | Описание
+//	-------+------------------------------------------------------------------
+//	`403`  | Заявка не принадлежит пользователю
+//	`404`  | Заявка не найдена
+//
 // GET /events/requests/{event_request_id}
-func (c *Client) ReadEventRequest(ctx context.Context, params ReadEventRequestParams) (*EventRequest, error) {
+func (c *Client) ReadEventRequest(ctx context.Context, params ReadEventRequestParams) (*EventRequestWithFields, error) {
 	res, err := c.sendReadEventRequest(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendReadEventRequest(ctx context.Context, params ReadEventRequestParams) (res *EventRequest, err error) {
+func (c *Client) sendReadEventRequest(ctx context.Context, params ReadEventRequestParams) (res *EventRequestWithFields, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("ReadEventRequest"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -10776,8 +19037,17 @@ func (c *Client) sendReadEventRequest(ctx context.Context, params ReadEventReque
 // ReadEventTeam invokes ReadEventTeam operation.
 //
 // Команда на мероприятие для администратора его
-// организации. Включает проверку наличия актуального
-// соглашения с организацией.
+// организации.
+//
+// Включает проверку наличия актуального соглашения с
+// организацией, при запросе участников команды от
+// владельца организации.
+//
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Мероприятие не найдено
+//	`404`  | Команда не найдена
 //
 // GET /events/{event_id}/teams/{team_id}
 func (c *Client) ReadEventTeam(ctx context.Context, params ReadEventTeamParams) (*TeamPrivateWithPersons, error) {
@@ -10956,6 +19226,12 @@ func (c *Client) sendReadEventTeam(ctx context.Context, params ReadEventTeamPara
 // быть владельцем файла. Токен должен иметь скоуп
 // `files:read`.
 //
+//	Код | Описание
+//	-------+--------------------------------------------------------------------------------------------------------------------------
+//	`401`  | Для запроса приватного файла требуется пройти аутентификацию
+//	`403`  | Приватный файл не принадлежит аутентифицированному пользователю
+//	`404`  | Файл не найден
+//
 // GET /files/{file_id}
 func (c *Client) ReadFile(ctx context.Context, params ReadFileParams) (ReadFileRes, error) {
 	res, err := c.sendReadFile(ctx, params)
@@ -11112,6 +19388,12 @@ func (c *Client) sendReadFile(ctx context.Context, params ReadFileParams) (res R
 // быть владельцем файла. Токен должен иметь скоуп
 // `files:read`.
 //
+//	Код | Описание
+//	-------+--------------------------------------------------------------------------------------------------------------------------
+//	`401`  | Для запроса приватного файла требуется пройти аутентификацию
+//	`403`  | Приватный файл не принадлежит аутентифицированному пользователю
+//	`404`  | Файл не найден
+//
 // GET /files/{file_id}/meta
 func (c *Client) ReadFileMeta(ctx context.Context, params ReadFileMetaParams) (*FileMeta, error) {
 	res, err := c.sendReadFileMeta(ctx, params)
@@ -11246,6 +19528,10 @@ func (c *Client) sendReadFileMeta(ctx context.Context, params ReadFileMetaParams
 // Все свойства, кроме отмеченных как `nullable`, могут
 // содержать пустые строки в значениях.
 //
+//	Код | Описание
+//	-------+---------------------------------------
+//	`404`  | Геоданные не найдены
+//
 // GET /geo/{geodata_id}
 func (c *Client) ReadGeoData(ctx context.Context, params ReadGeoDataParams) (*GeoData, error) {
 	res, err := c.sendReadGeoData(ctx, params)
@@ -11340,10 +19626,265 @@ func (c *Client) sendReadGeoData(ctx context.Context, params ReadGeoDataParams) 
 	return result, nil
 }
 
+// ReadOrganization invokes ReadOrganization operation.
+//
+//	Код | Описание
+//	-------+-------------------------------------------
+//	`404`  | Организация не найдена
+//
+// GET /organizations/{organization_id}
+func (c *Client) ReadOrganization(ctx context.Context, params ReadOrganizationParams) (*OrganizationMeta, error) {
+	res, err := c.sendReadOrganization(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendReadOrganization(ctx context.Context, params ReadOrganizationParams) (res *OrganizationMeta, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ReadOrganization"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/organizations/{organization_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadOrganizationOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/organizations/"
+	{
+		// Encode "organization_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "organization_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.OrganizationID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadOrganizationResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadOrganizationBrandCode invokes ReadOrganizationBrandCode operation.
+//
+// Чтение кода приглашения.
+//
+// GET /organizations/{organization_id}/brands/{brand_id}/invite/code
+func (c *Client) ReadOrganizationBrandCode(ctx context.Context, params ReadOrganizationBrandCodeParams) (string, error) {
+	res, err := c.sendReadOrganizationBrandCode(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendReadOrganizationBrandCode(ctx context.Context, params ReadOrganizationBrandCodeParams) (res string, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ReadOrganizationBrandCode"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/organizations/{organization_id}/brands/{brand_id}/invite/code"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadOrganizationBrandCodeOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [5]string
+	pathParts[0] = "/organizations/"
+	{
+		// Encode "organization_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "organization_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.OrganizationID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/invite/code"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, ReadOrganizationBrandCodeOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadOrganizationBrandCodeResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ReadPerson invokes ReadPerson operation.
 //
 // Чтение персоны, опционально ассоциированной с
 // пользователем.
+//
+//	Код | Описание
+//	-------+-----------------------------------
+//	`404`  | Персона не найдена
 //
 // GET /persons/{person_id}
 func (c *Client) ReadPerson(ctx context.Context, params ReadPersonParams) (*ReadPersonOK, error) {
@@ -11439,12 +19980,114 @@ func (c *Client) sendReadPerson(ctx context.Context, params ReadPersonParams) (r
 	return result, nil
 }
 
+// ReadRoute invokes ReadRoute operation.
+//
+// Чтение направления.
+//
+// GET /routes/{route_id}
+func (c *Client) ReadRoute(ctx context.Context, params ReadRouteParams) (*TalentRoute, error) {
+	res, err := c.sendReadRoute(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendReadRoute(ctx context.Context, params ReadRouteParams) (res *TalentRoute, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ReadRoute"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/routes/{route_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadRouteOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/routes/"
+	{
+		// Encode "route_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "route_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.RouteID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadRouteResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ReadTeam invokes ReadTeam operation.
 //
 // Чтение публичных свойств команды.
 //
 // Опциональный массив `persons` включает в себя только
 // подтвержденных участников.
+//
+//	Код | Описание
+//	-------+-----------------------------------
+//	`404`  | Команда не найдена
 //
 // GET /teams/{team_id}
 func (c *Client) ReadTeam(ctx context.Context, params ReadTeamParams) (*TeamPublicWithPersons, error) {
@@ -11595,12 +20238,169 @@ func (c *Client) sendReadTeam(ctx context.Context, params ReadTeamParams) (res *
 	return result, nil
 }
 
+// ReadTeamAssignmentField invokes ReadTeamAssignmentField operation.
+//
+//	Код | Описание
+//	-------+------------------------------------------------------------------
+//	`404`  | Не найдены заявка или значение поля
+//
+// GET /events/requests/{event_request_id}/team-assignment-fields/{field_name}
+func (c *Client) ReadTeamAssignmentField(ctx context.Context, params ReadTeamAssignmentFieldParams) (*TeamAssignmentField, error) {
+	res, err := c.sendReadTeamAssignmentField(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendReadTeamAssignmentField(ctx context.Context, params ReadTeamAssignmentFieldParams) (res *TeamAssignmentField, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("ReadTeamAssignmentField"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/events/requests/{event_request_id}/team-assignment-fields/{field_name}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadTeamAssignmentFieldOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [4]string
+	pathParts[0] = "/events/requests/"
+	{
+		// Encode "event_request_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "event_request_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.EventRequestID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/team-assignment-fields/"
+	{
+		// Encode "field_name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "field_name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.FieldName))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, ReadTeamAssignmentFieldOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadTeamAssignmentFieldResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ReadUserTeam invokes ReadUserTeam operation.
 //
 // Чтение команды ее участником или капитаном.
 //
 // Опциональный массив `persons` включает в себя только
 // подтвержденных участников.
+//
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является ни участником, ни капитаном команды
+//	`404`  | Команда не найдена
 //
 // GET /users/me/teams/{team_id}
 func (c *Client) ReadUserTeam(ctx context.Context, params ReadUserTeamParams) (*TeamPrivateWithPersons, error) {
@@ -11752,7 +20552,9 @@ func (c *Client) sendReadUserTeam(ctx context.Context, params ReadUserTeamParams
 
 // RegionName invokes RegionName operation.
 //
-// Название региона по ФИАС ID.
+//	Код | Описание
+//	-------+---------------------------
+//	`404`  | ФИАС не найден
 //
 // GET /geo/fias/region/{fias}
 func (c *Client) RegionName(ctx context.Context, params RegionNameParams) (*RegionNameOK, error) {
@@ -11848,9 +20650,162 @@ func (c *Client) sendRegionName(ctx context.Context, params RegionNameParams) (r
 	return result, nil
 }
 
+// RenewOrganizationBrandCode invokes RenewOrganizationBrandCode operation.
+//
+// Генерация нового кода приглашения.
+//
+// PATCH /organizations/{organization_id}/brands/{brand_id}/invite/code
+func (c *Client) RenewOrganizationBrandCode(ctx context.Context, params RenewOrganizationBrandCodeParams) (string, error) {
+	res, err := c.sendRenewOrganizationBrandCode(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendRenewOrganizationBrandCode(ctx context.Context, params RenewOrganizationBrandCodeParams) (res string, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("RenewOrganizationBrandCode"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/organizations/{organization_id}/brands/{brand_id}/invite/code"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RenewOrganizationBrandCodeOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [5]string
+	pathParts[0] = "/organizations/"
+	{
+		// Encode "organization_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "organization_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.OrganizationID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/invite/code"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, RenewOrganizationBrandCodeOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRenewOrganizationBrandCodeResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // Signup invokes Signup operation.
 //
-// Регистрация пользователя.
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------------------
+//	`409`  | Конфликт вызванный гонкой регистрации с одинаковыми учетными данными
 //
 // POST /auth/signup
 func (c *Client) Signup(ctx context.Context, request *Signup, params SignupParams) (SignupRes, error) {
@@ -12071,7 +21026,9 @@ func (c *Client) sendSignupInitialData(ctx context.Context, params SignupInitial
 
 // SubmitUserConsent invokes SubmitUserConsent operation.
 //
-// Фиксация согласия пользователя.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Аутентифицированный пользователь не соответствует параметру talent_id
 //
 // POST /users/{talent_id}/consents/{kind}
 func (c *Client) SubmitUserConsent(ctx context.Context, params SubmitUserConsentParams) (SubmitUserConsentRes, error) {
@@ -12339,6 +21296,11 @@ func (c *Client) sendSuggestGeoField(ctx context.Context, params SuggestGeoField
 //
 // Обновление мероприятия администратором организации.
 //
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Мероприятие не найдено
+//
 // PATCH /events/{event_id}
 func (c *Client) UpdateEvent(ctx context.Context, request *OrganizationEventUpdate, params UpdateEventParams) (UpdateEventRes, error) {
 	res, err := c.sendUpdateEvent(ctx, request, params)
@@ -12474,6 +21436,13 @@ func (c *Client) sendUpdateEvent(ctx context.Context, request *OrganizationEvent
 // Если уведомление уже существует и оно находится в
 // статусе `canceled`, оно будет переведено в статус `pending`.
 //
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Мероприятие не найдено
+//	`404`  | Уведомление доступное для обновления не найдено
+//	`409`  | Уведомление заблокировано выполнением его отправки
+//
 // PATCH /events/{event_id}/deferred-notification
 func (c *Client) UpdateEventDeferredNotification(ctx context.Context, request *UpdateEventDeferredNotificationReq, params UpdateEventDeferredNotificationParams) (*EventDeferredNotification, error) {
 	res, err := c.sendUpdateEventDeferredNotification(ctx, request, params)
@@ -12607,7 +21576,11 @@ func (c *Client) sendUpdateEventDeferredNotification(ctx context.Context, reques
 
 // UpdateEventDiplomaSettings invokes UpdateEventDiplomaSettings operation.
 //
-// Обновление настроек дипломов мероприятия.
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`404`  | Мероприятие не найдено
+//	`404`  | Настройки дипломов не найдены
 //
 // PATCH /events/{event_id}/diploma-settings
 func (c *Client) UpdateEventDiplomaSettings(ctx context.Context, request *UpdateEventDiplomaSettingsReq, params UpdateEventDiplomaSettingsParams) (*EventDiplomaSettings, error) {
@@ -12745,6 +21718,12 @@ func (c *Client) sendUpdateEventDiplomaSettings(ctx context.Context, request *Up
 // Обновление ограничений мероприятия администратором
 // его организации.
 //
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации мероприятия
+//	`404`  | Мероприятие не найдено
+//	`404`  | Ограничения мероприятия не найдены
+//
 // PATCH /events/{event_id}/limit
 func (c *Client) UpdateEventLimit(ctx context.Context, request *EventLimitWrite, params UpdateEventLimitParams) (UpdateEventLimitRes, error) {
 	res, err := c.sendUpdateEventLimit(ctx, request, params)
@@ -12880,6 +21859,12 @@ func (c *Client) sendUpdateEventLimit(ctx context.Context, request *EventLimitWr
 //
 // Ответ дополняется значениями заполненных в заявке
 // полей при указании параметра `fields=true`.
+//
+//	Код | Описание
+//	-------+------------------------------------------------------------------
+//	`403`  | Заявка не принадлежит пользователю
+//	`403`  | Заявка в статусе подтвержденной
+//	`404`  | Заявка не найдена
 //
 // PATCH /events/requests/{event_request_id}
 func (c *Client) UpdateEventRequest(ctx context.Context, request *EventSignupUpdate, params UpdateEventRequestParams) (UpdateEventRequestRes, error) {
@@ -13037,6 +22022,15 @@ func (c *Client) sendUpdateEventRequest(ctx context.Context, request *EventSignu
 // Обновление свойств команды администратором
 // организатора мероприятия.
 //
+//	Код | Описание
+//	-------+-----------------------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является администратором организации
+//	`403`  | Команда не связана с мероприятием
+//	`404`  | Мероприятие не найдено
+//	`404`  | Команда не найдена
+//	`409`  | У назначаемого капитаном пользователя уже имеется команда на мероприятии
+//	`409`  | Команда с таким названием уже имеется на мероприятии
+//
 // PATCH /events/{event_id}/teams/{team_id}
 func (c *Client) UpdateEventTeam(ctx context.Context, request *OrganizationTeamUpdate, params UpdateEventTeamParams) (UpdateEventTeamRes, error) {
 	res, err := c.sendUpdateEventTeam(ctx, request, params)
@@ -13186,182 +22180,12 @@ func (c *Client) sendUpdateEventTeam(ctx context.Context, request *OrganizationT
 	return result, nil
 }
 
-// UpdateEventTeamPerson invokes UpdateEventTeamPerson operation.
-//
-// Изменение статуса участника команды администратором
-// организации мероприятия.
-//
-// PATCH /events/{event_id}/teams/{team_id}/persons/{team_person_id}
-func (c *Client) UpdateEventTeamPerson(ctx context.Context, request *OrganizationTeamPersonUpdate, params UpdateEventTeamPersonParams) (*TeamPerson, error) {
-	res, err := c.sendUpdateEventTeamPerson(ctx, request, params)
-	return res, err
-}
-
-func (c *Client) sendUpdateEventTeamPerson(ctx context.Context, request *OrganizationTeamPersonUpdate, params UpdateEventTeamPersonParams) (res *TeamPerson, err error) {
-	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("UpdateEventTeamPerson"),
-		semconv.HTTPRequestMethodKey.String("PATCH"),
-		semconv.URLTemplateKey.String("/events/{event_id}/teams/{team_id}/persons/{team_person_id}"),
-	}
-	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
-
-	// Run stopwatch.
-	startTime := time.Now()
-	defer func() {
-		// Use floating point division here for higher precision (instead of Millisecond method).
-		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
-	}()
-
-	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-
-	// Start a span for this request.
-	ctx, span := c.cfg.Tracer.Start(ctx, UpdateEventTeamPersonOperation,
-		trace.WithAttributes(otelAttrs...),
-		clientSpanKind,
-	)
-	// Track stage for error reporting.
-	var stage string
-	defer func() {
-		if err != nil {
-			span.RecordError(err)
-			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-		}
-		span.End()
-	}()
-
-	stage = "BuildURL"
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [6]string
-	pathParts[0] = "/events/"
-	{
-		// Encode "event_id" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "event_id",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.Int32ToString(params.EventID))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/teams/"
-	{
-		// Encode "team_id" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "team_id",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.Int32ToString(params.TeamID))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[3] = encoded
-	}
-	pathParts[4] = "/persons/"
-	{
-		// Encode "team_person_id" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "team_person_id",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.Int32ToString(params.TeamPersonID))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[5] = encoded
-	}
-	uri.AddPathParts(u, pathParts[:]...)
-
-	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PATCH", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-	if err := encodeUpdateEventTeamPersonRequest(request, r); err != nil {
-		return res, errors.Wrap(err, "encode request")
-	}
-
-	{
-		type bitset = [1]uint8
-		var satisfied bitset
-		{
-			stage = "Security:TalentOAuth"
-			switch err := c.securityTalentOAuth(ctx, UpdateEventTeamPersonOperation, r); {
-			case err == nil: // if NO error
-				satisfied[0] |= 1 << 0
-			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
-				// Skip this security.
-			default:
-				return res, errors.Wrap(err, "security \"TalentOAuth\"")
-			}
-		}
-
-		if ok := func() bool {
-		nextRequirement:
-			for _, requirement := range []bitset{
-				{0b00000001},
-			} {
-				for i, mask := range requirement {
-					if satisfied[i]&mask != mask {
-						continue nextRequirement
-					}
-				}
-				return true
-			}
-			return false
-		}(); !ok {
-			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
-		}
-	}
-
-	stage = "SendRequest"
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	body := resp.Body
-	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
-	}()
-
-	stage = "DecodeResponse"
-	result, err := decodeUpdateEventTeamPersonResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
 // UpdateFileMeta invokes UpdateFileMeta operation.
 //
-// Обновление информации о файле.
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------------
+//	`403`  | Файл не принадлежит аутентифицированному пользователю
+//	`404`  | Файл не найден
 //
 // PATCH /files/{file_id}/meta
 func (c *Client) UpdateFileMeta(ctx context.Context, request *UpdateFileMetaReq, params UpdateFileMetaParams) (*FileMeta, error) {
@@ -13494,9 +22318,174 @@ func (c *Client) sendUpdateFileMeta(ctx context.Context, request *UpdateFileMeta
 	return result, nil
 }
 
+// UpdateOrganizationBrand invokes UpdateOrganizationBrand operation.
+//
+// Обновление бренда.
+//
+// PATCH /organizations/{organization_id}/brands/{brand_id}
+func (c *Client) UpdateOrganizationBrand(ctx context.Context, request *OrganizationBrandUpdate, params UpdateOrganizationBrandParams) (*Brand, error) {
+	res, err := c.sendUpdateOrganizationBrand(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendUpdateOrganizationBrand(ctx context.Context, request *OrganizationBrandUpdate, params UpdateOrganizationBrandParams) (res *Brand, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("UpdateOrganizationBrand"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/organizations/{organization_id}/brands/{brand_id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, UpdateOrganizationBrandOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [4]string
+	pathParts[0] = "/organizations/"
+	{
+		// Encode "organization_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "organization_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.OrganizationID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/brands/"
+	{
+		// Encode "brand_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "brand_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.Int32ToString(params.BrandID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateOrganizationBrandRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, UpdateOrganizationBrandOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeUpdateOrganizationBrandResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // UpdateOwnerTeamPerson invokes UpdateOwnerTeamPerson operation.
 //
 // Изменение статуса участника команды ее капитаном.
+//
+//	Код | Описание
+//	-------+----------------------------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является капитаном команды
+//	`403`  | Мероприятие команды завершено
+//	`403`  | Отклонение участия пользователя являющегося капитаном команды
+//	`404`  | Команда не найдена
+//	`404`  | Не найден участник команды
+//	`409`  | У пользователя уже имеется команда на мероприятии
+//	`422`  | У пользователя отсутствует заявка на мероприятие команды
+//	`422`  | Достижение допустимого количества участников команды
+//	`422`  | Достижение допустимого количества приглашений в команду
 //
 // PATCH /users/me/teams/{team_id}/persons/{team_person_id}
 func (c *Client) UpdateOwnerTeamPerson(ctx context.Context, request *OwnerTeamPersonUpdate, params UpdateOwnerTeamPersonParams) (UpdateOwnerTeamPersonRes, error) {
@@ -13651,6 +22640,14 @@ func (c *Client) sendUpdateOwnerTeamPerson(ctx context.Context, request *OwnerTe
 //
 // Обновление свойств команды ее капитаном.
 //
+//	Код | Описание
+//	-------+--------------------------------------------------------------------------------------------------
+//	`403`  | Пользователь не является капитаном команды
+//	`403`  | Мероприятие завершено
+//	`404`  | Команда не найдена
+//	`409`  | У пользователя уже имеется команда на мероприятии
+//	`409`  | Команда с таким названием уже имеется на мероприятии
+//
 // PATCH /users/me/teams/{team_id}
 func (c *Client) UpdateUserTeam(ctx context.Context, request *OwnerTeamUpdate, params UpdateUserTeamParams) (UpdateUserTeamRes, error) {
 	res, err := c.sendUpdateUserTeam(ctx, request, params)
@@ -13784,6 +22781,17 @@ func (c *Client) sendUpdateUserTeam(ctx context.Context, request *OwnerTeamUpdat
 // UpdateUserTeamPerson invokes UpdateUserTeamPerson operation.
 //
 // Изменение статуса участия в команде от ее участника.
+//
+//	Код | Описание
+//	-------+------------------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Мероприятие команды завершено
+//	`403`  | Отклонение участия пользователя являющегося капитаном команды
+//	`404`  | Команда не найдена
+//	`404`  | Пользователь не является участником команды
+//	`409`  | У пользователя уже имеется команда на мероприятии
+//	`422`  | У пользователя отсутствует заявка на мероприятие команды
+//	`422`  | Достижение допустимого количества участников команды
+//	`422`  | Достижение допустимого количества запросов в команды для пользователя
 //
 // PATCH /users/me/teams/{team_id}/persons/me
 func (c *Client) UpdateUserTeamPerson(ctx context.Context, request *UserTeamPersonUpdate, params UpdateUserTeamPersonParams) (UpdateUserTeamPersonRes, error) {
@@ -13922,6 +22930,13 @@ func (c *Client) sendUpdateUserTeamPerson(ctx context.Context, request *UserTeam
 // же файла или сформировать ссылку для загрузки новой
 // версии файла (того же типа, но другого размера).
 //
+//	Код | Описание
+//	-------+-------------------------------------------------------------------------------------------------------------------------------------------
+//	`403`  | Файл не принадлежит аутентифицированному пользователю
+//	`404`  | Файл не найден
+//	`413`  | Размер файла с остальными файлами пользователя превышают допустимый лимит
+//	`422`  | Файл заблокирован и недоступен для изменения
+//
 // PUT /files/{file_id}
 func (c *Client) UploadFile(ctx context.Context, request *UploadFileReq, params UploadFileParams) (*FilePresignedRequest, error) {
 	res, err := c.sendUploadFile(ctx, request, params)
@@ -14052,17 +23067,247 @@ func (c *Client) sendUploadFile(ctx context.Context, request *UploadFileReq, par
 	return result, nil
 }
 
+// UserIsValid invokes UserIsValid operation.
+//
+// Заполнены ли основные данные пользователя.
+//
+// GET /users/me/is-valid
+func (c *Client) UserIsValid(ctx context.Context) (bool, error) {
+	res, err := c.sendUserIsValid(ctx)
+	return res, err
+}
+
+func (c *Client) sendUserIsValid(ctx context.Context) (res bool, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("UserIsValid"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/users/me/is-valid"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, UserIsValidOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/users/me/is-valid"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, UserIsValidOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeUserIsValidResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// UserPasswordExpiresIn invokes UserPasswordExpiresIn operation.
+//
+// Количество оставшихся дней до рекомендуемой даты
+// смены пароля.
+//
+// Если пользователь еще ни разу не устанавливал пароль,
+// то ответ включает заголовок `X-Password-Unset: true`.
+//
+// GET /users/me/password-expires-in
+func (c *Client) UserPasswordExpiresIn(ctx context.Context) (int, error) {
+	res, err := c.sendUserPasswordExpiresIn(ctx)
+	return res, err
+}
+
+func (c *Client) sendUserPasswordExpiresIn(ctx context.Context) (res int, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("UserPasswordExpiresIn"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/users/me/password-expires-in"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, UserPasswordExpiresInOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/users/me/password-expires-in"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:TalentOAuth"
+			switch err := c.securityTalentOAuth(ctx, UserPasswordExpiresInOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"TalentOAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeUserPasswordExpiresInResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ValidateAuthorization invokes ValidateAuthorization operation.
 //
 // Валидация авторизационных параметров.
 //
 // GET /oauth/authorize
-func (c *Client) ValidateAuthorization(ctx context.Context, params ValidateAuthorizationParams) error {
-	_, err := c.sendValidateAuthorization(ctx, params)
-	return err
+func (c *Client) ValidateAuthorization(ctx context.Context) (ValidateAuthorizationRes, error) {
+	res, err := c.sendValidateAuthorization(ctx)
+	return res, err
 }
 
-func (c *Client) sendValidateAuthorization(ctx context.Context, params ValidateAuthorizationParams) (res *ValidateAuthorizationOK, err error) {
+func (c *Client) sendValidateAuthorization(ctx context.Context) (res ValidateAuthorizationRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("ValidateAuthorization"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -14102,86 +23347,6 @@ func (c *Client) sendValidateAuthorization(ctx context.Context, params ValidateA
 	var pathParts [1]string
 	pathParts[0] = "/oauth/authorize"
 	uri.AddPathParts(u, pathParts[:]...)
-
-	stage = "EncodeQueryParams"
-	q := uri.NewQueryEncoder()
-	{
-		// Encode "response_type" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "response_type",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.StringToString(params.ResponseType))
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "redirect_uri" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "redirect_uri",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.StringToString(params.RedirectURI))
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "client_id" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "client_id",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.StringToString(params.ClientID))
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "scope" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "scope",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.Scope.Get(); ok {
-				return e.EncodeValue(conv.StringToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	{
-		// Encode "auto_renew" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "auto_renew",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.AutoRenew.Get(); ok {
-				return e.EncodeValue(conv.BoolToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	u.RawQuery = q.Values().Encode()
 
 	stage = "EncodeRequest"
 	r, err := ht.NewRequest(ctx, "GET", u)
